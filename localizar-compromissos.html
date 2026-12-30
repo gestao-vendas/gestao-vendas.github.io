@@ -8,7 +8,9 @@
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
-<title>Compromissos</title>
+<meta name="theme-color" content="#a21caf">
+
+<title>Compromissos - Minhas Vendas</title>
 
 <link rel="apple-touch-icon"
 href="apple-touch-icon.png">
@@ -34,6 +36,8 @@ body {
     min-height: 100vh;
 }
 
+/* CABEÇALHO */
+
 header {
     color: white;
     background: #a21caf;
@@ -50,8 +54,8 @@ header h1 {
 }
 
 .voltar {
-    text-decoration: none;
     color: white;
+    text-decoration: none;
     background: #ffffff20;
     border: 1px solid #ffffff30;
     padding: 8px 12px;
@@ -60,13 +64,18 @@ header h1 {
     white-space: nowrap;
 }
 
+/* ÁREA PRINCIPAL */
+
 main {
-    max-width: 760px;
+    width: 100%;
+    max-width: 700px;
     margin: auto;
     padding: 30px 18px;
 }
 
 .painel {
+    width: 100%;
+    min-width: 0;
     background: white;
     border-radius: 15px;
     padding: 25px;
@@ -76,8 +85,14 @@ main {
 
 .campos {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+}
+
+.campos > div {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .total {
@@ -87,32 +102,126 @@ main {
 label {
     display: block;
     font-weight: bold;
-    font-size: 13px;
+    font-size: 14px;
     margin-bottom: 8px;
 }
 
+/* CAMPOS */
+
 input, select {
+    display: block;
     width: 100%;
+    max-width: 100%;
     min-width: 0;
+    height: 46px;
     padding: 12px;
+    margin: 0;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 16px;
     font-family: inherit;
+    font-size: 16px;
     background: white;
     color: #334155;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
     outline: none;
     border-color: #9333ea;
-    box-shadow: 0 0 0 3px #f3e8ff;
 }
 
+/* DATAS E HORÁRIOS */
+
+input[type="date"],
+input[type="time"] {
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    box-sizing: border-box !important;
+
+    display: block;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    -webkit-min-logical-width: 0;
+
+    height: 46px;
+
+    padding: 12px;
+    margin: 0;
+
+    background: white;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 16px;
+
+}
+
+input::-webkit-date-and-time-value {
+
+    text-align: left;
+
+    margin: 0;
+
+    min-height: 1.2em;
+
+}
+
+/* BOTÕES */
+
+button {
+    font-family: inherit;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.salvar {
+    width: 100%;
+    background: #9333ea;
+    margin-top: 25px;
+}
+
+.salvar:hover {
+    background: #7e22ce;
+}
+
+.cancelar {
+    width: 100%;
+    background: #64748b;
+    margin-top: 10px;
+}
+
+.editar {
+    background: #2563eb;
+    margin-top: 14px;
+}
+
+.excluir {
+    background: #dc2626;
+    margin-top: 14px;
+}
+
+/* REGISTROS */
+
 .registro {
+    background: #fafafa;
     border: 1px solid #e2e8f0;
     border-left: 5px solid #9333ea;
-    background: #fafafa;
     border-radius: 10px;
     padding: 18px;
     margin-top: 18px;
@@ -128,7 +237,7 @@ input:focus, select:focus {
 .registro p {
     font-size: 14px;
     line-height: 1.6;
-    margin: 4px 0;
+    margin: 5px 0;
 }
 
 .pendente {
@@ -143,44 +252,6 @@ input:focus, select:focus {
     border-left-color: #dc2626;
 }
 
-button {
-    border: none;
-    border-radius: 8px;
-    padding: 12px 18px;
-    font-size: 14px;
-    font-family: inherit;
-    font-weight: bold;
-    color: white;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.editar {
-    background: #2563eb;
-    margin-top: 12px;
-}
-
-.excluir {
-    background: #dc2626;
-    margin-top: 12px;
-}
-
-.salvar {
-    background: #9333ea;
-    width: 100%;
-    margin-top: 25px;
-}
-
-.cancelar {
-    background: #64748b;
-    width: 100%;
-    margin-top: 10px;
-}
-
 .mensagem {
     text-align: center;
     font-size: 13px;
@@ -190,30 +261,106 @@ button:disabled {
 
 #loading {
     color: white;
-    padding: 30px;
     text-align: center;
+    padding: 30px;
 }
 
-@media(max-width: 500px) {
+/* RESPONSIVIDADE PARA CELULAR E IPHONE */
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 18px 12px;
+    }
 
     header h1 {
-        font-size: 19px;
+        font-size: 18px;
+    }
+
+    main {
+        width: 100%;
+        padding: 20px 12px;
     }
 
     .painel {
+        width: 100%;
+        max-width: 100%;
         padding: 18px;
+        overflow: hidden;
     }
 
     .campos {
-        gap: 15px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .campos > div {
+
+        width: 100%;
+
+        min-width: 0;
+
+        max-width: 100%;
+
+        overflow: hidden;
+
+        padding: 1px;
+
     }
 
     input, select {
-        padding: 10px;
+
+        display: block;
+
+        box-sizing: border-box !important;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        height: 46px;
+
+        padding: 12px;
+
+        font-size: 16px;
+
+    }
+
+    input[type="date"],
+    input[type="time"] {
+
+        -webkit-appearance: none;
+
+        appearance: none;
+
+        -webkit-min-logical-width: 0;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        height: 46px;
+
+        margin: 0;
+
+        padding: 12px;
+
+    }
+
+    input::-webkit-date-and-time-value {
+
+        text-align: left;
+
+        margin: 0;
+
     }
 
     label {
-        font-size: 12px;
+        font-size: 13px;
     }
 
 }
@@ -246,7 +393,9 @@ button:disabled {
 
 <!-- PESQUISA -->
 
-<section class="painel">
+<section class="painel"
+         id="painelPesquisa"
+         hidden>
 
     <div class="campos">
 
@@ -309,15 +458,17 @@ button:disabled {
 
 </section>
 
-<!-- FORMULÁRIO DE EDIÇÃO -->
+<!-- FORMULÁRIO -->
 
 <section class="painel"
-         id="painelEdicao"
+         id="painelFormulario"
          hidden>
 
 <form id="formulario">
 
     <div class="campos">
+
+        <!-- NOME -->
 
         <div class="total">
 
@@ -328,9 +479,12 @@ button:disabled {
             <input type="text"
                    id="nome"
                    maxlength="180"
+                   placeholder="Digite o nome do compromisso"
                    required>
 
         </div>
+
+        <!-- DATA INICIAL -->
 
         <div>
 
@@ -344,6 +498,8 @@ button:disabled {
 
         </div>
 
+        <!-- DATA FINAL -->
+
         <div>
 
             <label for="dataFinal">
@@ -355,6 +511,8 @@ button:disabled {
                    required>
 
         </div>
+
+        <!-- HORÁRIO INICIAL -->
 
         <div>
 
@@ -368,6 +526,8 @@ button:disabled {
 
         </div>
 
+        <!-- HORÁRIO FINAL -->
+
         <div>
 
             <label for="horarioFinal">
@@ -380,6 +540,8 @@ button:disabled {
 
         </div>
 
+        <!-- LOCAL -->
+
         <div class="total">
 
             <label for="local">
@@ -388,11 +550,16 @@ button:disabled {
 
             <input type="text"
                    id="local"
+                   placeholder="Digite o local do compromisso"
                    required>
 
         </div>
 
-        <div class="total">
+        <!-- SITUAÇÃO SOMENTE NA EDIÇÃO -->
+
+        <div class="total"
+             id="campoSituacao"
+             hidden>
 
             <label for="situacao">
                 Situação
@@ -422,19 +589,20 @@ button:disabled {
             class="salvar"
             id="botaoSalvar">
 
-        Salvar alterações
+        Salvar compromisso
 
     </button>
 
     <button type="button"
             class="cancelar"
-            id="botaoCancelar">
+            id="botaoCancelar"
+            hidden>
 
         Cancelar edição
 
     </button>
 
-    <p id="mensagemEdicao"
+    <p id="mensagemFormulario"
        class="mensagem"
        role="status"></p>
 
@@ -448,7 +616,7 @@ button:disabled {
 
 <script>
 
-/* CONEXÃO SUPABASE */
+/* CONEXÃO COM SUPABASE */
 
 const SUPABASE_URL =
 "https://dmvjxxhrqbxlzrmbndaa.supabase.co";
@@ -460,18 +628,24 @@ const ADMIN_UID =
 "e104f507-f151-4b34-81be-f0df4bdbfcd3";
 
 const client = window.supabase.createClient(
+
     SUPABASE_URL,
+
     SUPABASE_KEY
+
 );
 
-const $ = id => document.getElementById(id);
+const $ = id =>
+    document.getElementById(id);
 
-/* IDENTIFICAR PÁGINA */
+/* IDENTIFICAR ARQUIVO */
 
 const arquivo =
     location.pathname.split("/").pop();
 
 const modos = {
+
+    "cadastro-compromissos.html": "cadastro",
 
     "editar-compromissos.html": "editar",
 
@@ -484,6 +658,8 @@ const modos = {
 const modo = modos[arquivo];
 
 const titulos = {
+
+    cadastro: "Cadastrar Compromisso",
 
     editar: "Editar Compromissos",
 
@@ -509,25 +685,344 @@ let idSelecionado = null;
 
 let salvando = false;
 
-/* FORMATAR DATA */
+/* DATA ATUAL */
 
-function dataBR(data) {
+function hoje() {
 
-    if (!data) return "Não informada";
+    const partes = new Intl.DateTimeFormat(
 
-    return data.split("-").reverse().join("/");
+        "en-CA",
+
+        {
+
+            timeZone: "America/Sao_Paulo",
+
+            year: "numeric",
+
+            month: "2-digit",
+
+            day: "2-digit"
+
+        }
+
+    ).formatToParts(new Date());
+
+    const p = Object.fromEntries(
+
+        partes.map(x => [x.type, x.value])
+
+    );
+
+    return p.year + "-" + p.month + "-" + p.day;
 
 }
 
-/* FORMATAR HORÁRIO */
+/* DEFINIR DATAS */
+
+function definirDatas() {
+
+    $("dataInicial").value =
+        hoje();
+
+    $("dataFinal").value =
+        hoje();
+
+    $("dataFinal").min =
+        hoje();
+
+}
+
+/* FORMATAR DATAS */
+
+function dataBR(data) {
+
+    return data
+
+        ? data.split("-").reverse().join("/")
+
+        : "Não informada";
+
+}
 
 function horaBR(hora) {
 
     return hora
+
         ? hora.slice(0, 5)
+
         : "Não informado";
 
 }
+
+/* MENSAGEM */
+
+function mensagem(texto, sucesso = false) {
+
+    $("mensagemFormulario").textContent =
+        texto;
+
+    $("mensagemFormulario").style.color =
+
+        sucesso ? "#16a34a" : "#dc2626";
+
+}
+
+/* AJUSTAR DATA FINAL */
+
+$("dataInicial").addEventListener(
+
+    "change",
+
+    () => {
+
+        $("dataFinal").min =
+            $("dataInicial").value;
+
+        if (
+
+            $("dataFinal").value <
+            $("dataInicial").value
+
+        ) {
+
+            $("dataFinal").value =
+                $("dataInicial").value;
+
+        }
+
+    }
+
+);
+
+/* CADASTRAR OU EDITAR */
+
+$("formulario").addEventListener(
+
+    "submit",
+
+    async event => {
+
+        event.preventDefault();
+
+        if (salvando) return;
+
+        if (
+
+            modo !== "cadastro" &&
+
+            modo !== "editar"
+
+        ) return;
+
+        if (
+
+            modo === "editar" &&
+
+            !idSelecionado
+
+        ) return;
+
+        const nome =
+            $("nome").value.trim();
+
+        const dataInicial =
+            $("dataInicial").value;
+
+        const dataFinal =
+            $("dataFinal").value;
+
+        const horarioInicial =
+            $("horarioInicial").value;
+
+        const horarioFinal =
+            $("horarioFinal").value;
+
+        const local =
+            $("local").value.trim();
+
+        /* VALIDAÇÕES */
+
+        if (
+
+            !nome ||
+
+            !local ||
+
+            !dataInicial ||
+
+            !dataFinal ||
+
+            !horarioInicial ||
+
+            !horarioFinal
+
+        ) {
+
+            mensagem(
+                "Preencha todos os campos."
+            );
+
+            return;
+
+        }
+
+        if (dataFinal < dataInicial) {
+
+            mensagem(
+                "A data final não pode ser anterior à inicial."
+            );
+
+            return;
+
+        }
+
+        if (
+
+            dataInicial === dataFinal &&
+
+            horarioFinal <= horarioInicial
+
+        ) {
+
+            mensagem(
+                "O horário final deve ser posterior ao inicial."
+            );
+
+            return;
+
+        }
+
+        const dados = {
+
+            titulo: nome,
+
+            data_compromisso: dataInicial,
+
+            data_final: dataFinal,
+
+            horario: horarioInicial,
+
+            horario_final: horarioFinal,
+
+            local: local,
+
+            situacao:
+
+                modo === "cadastro"
+
+                ? "pendente"
+
+                : $("situacao").value
+
+        };
+
+        salvando = true;
+
+        $("botaoSalvar").disabled = true;
+
+        $("botaoCancelar").disabled = true;
+
+        $("botaoSalvar").textContent =
+            "Salvando...";
+
+        try {
+
+            let resultado;
+
+            if (modo === "cadastro") {
+
+                resultado = await client
+
+                    .from("compromissos")
+
+                    .insert(dados)
+
+                    .select("id");
+
+            } else {
+
+                resultado = await client
+
+                    .from("compromissos")
+
+                    .update(dados)
+
+                    .eq("id", idSelecionado)
+
+                    .select("id");
+
+            }
+
+            if (
+
+                resultado.error ||
+
+                !resultado.data?.length
+
+            ) {
+
+                throw resultado.error ||
+                    new Error("Registro não salvo.");
+
+            }
+
+            if (modo === "cadastro") {
+
+                mensagem(
+
+                    "Compromisso cadastrado com sucesso!",
+
+                    true
+
+                );
+
+                $("formulario").reset();
+
+                definirDatas();
+
+            } else {
+
+                idSelecionado = null;
+
+                $("painelFormulario").hidden = true;
+
+                await carregarCompromissos();
+
+                alert(
+                    "Compromisso atualizado com sucesso!"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            mensagem(
+                "Não foi possível salvar o compromisso."
+            );
+
+        } finally {
+
+            salvando = false;
+
+            $("botaoSalvar").disabled = false;
+
+            $("botaoCancelar").disabled = false;
+
+            $("botaoSalvar").textContent =
+
+                modo === "cadastro"
+
+                ? "Salvar compromisso"
+
+                : "Salvar alterações";
+
+        }
+
+    }
+
+);
 
 /* CARREGAR COMPROMISSOS */
 
@@ -585,11 +1080,12 @@ async function carregarCompromissos() {
 
 }
 
-/* EXIBIR COMPROMISSOS */
+/* LOCALIZAR */
 
 function exibirRegistros() {
 
     const busca =
+
         $("busca").value.trim().toLowerCase();
 
     const data =
@@ -612,18 +1108,33 @@ function exibirRegistros() {
             texto.includes(busca);
 
         const correspondeData =
+
             !data ||
+
             (
+
                 item.data_compromisso <= data &&
-                (item.data_final || item.data_compromisso) >= data
+
+                (
+
+                    item.data_final ||
+
+                    item.data_compromisso
+
+                ) >= data
+
             );
 
         const correspondeSituacao =
+
             !situacao ||
+
             item.situacao === situacao;
 
         return correspondeNome &&
+
                correspondeData &&
+
                correspondeSituacao;
 
     });
@@ -631,36 +1142,60 @@ function exibirRegistros() {
     $("lista").replaceChildren();
 
     $("mensagemLista").textContent =
+
         resultados.length
+
         ? resultados.length + " compromisso(s) encontrado(s)."
+
         : "Nenhum compromisso encontrado.";
 
     for (const item of resultados) {
 
-        const card = document.createElement("article");
+        const card =
+            document.createElement("article");
 
         card.className =
             "registro " + item.situacao;
 
-        const titulo = document.createElement("h3");
+        const titulo =
+            document.createElement("h3");
 
-        titulo.textContent = item.titulo;
+        titulo.textContent =
+            item.titulo;
 
         card.append(titulo);
 
         const campos = [
 
-            ["Data inicial", dataBR(item.data_compromisso)],
+            [
+                "Data inicial",
+                dataBR(item.data_compromisso)
+            ],
 
-            ["Data final", dataBR(item.data_final)],
+            [
+                "Data final",
+                dataBR(item.data_final)
+            ],
 
-            ["Horário inicial", horaBR(item.horario)],
+            [
+                "Horário inicial",
+                horaBR(item.horario)
+            ],
 
-            ["Horário final", horaBR(item.horario_final)],
+            [
+                "Horário final",
+                horaBR(item.horario_final)
+            ],
 
-            ["Local", item.local || "Não informado"],
+            [
+                "Local",
+                item.local || "Não informado"
+            ],
 
-            ["Situação", situacoes[item.situacao] || item.situacao]
+            [
+                "Situação",
+                situacoes[item.situacao] || item.situacao
+            ]
 
         ];
 
@@ -672,18 +1207,22 @@ function exibirRegistros() {
             const rotulo =
                 document.createElement("strong");
 
-            rotulo.textContent = nome + ": ";
+            rotulo.textContent =
+                nome + ": ";
 
             linha.append(
+
                 rotulo,
+
                 document.createTextNode(valor)
+
             );
 
             card.append(linha);
 
         }
 
-        /* BOTÃO EDITAR */
+        /* EDITAR */
 
         if (modo === "editar") {
 
@@ -695,13 +1234,14 @@ function exibirRegistros() {
             botao.textContent = "Editar";
 
             botao.onclick = () =>
-                selecionarCompromisso(item);
+
+                selecionarRegistro(item);
 
             card.append(botao);
 
         }
 
-        /* BOTÃO EXCLUIR */
+        /* EXCLUIR */
 
         if (modo === "excluir") {
 
@@ -713,7 +1253,8 @@ function exibirRegistros() {
             botao.textContent = "Excluir";
 
             botao.onclick = () =>
-                excluirCompromisso(item, botao);
+
+                excluirRegistro(item, botao);
 
             card.append(botao);
 
@@ -727,7 +1268,7 @@ function exibirRegistros() {
 
 /* SELECIONAR PARA EDIÇÃO */
 
-function selecionarCompromisso(item) {
+function selecionarRegistro(item) {
 
     if (salvando) return;
 
@@ -740,19 +1281,28 @@ function selecionarCompromisso(item) {
         item.data_compromisso;
 
     $("dataFinal").value =
-        item.data_final || item.data_compromisso;
+
+        item.data_final ||
+
+        item.data_compromisso;
 
     $("dataFinal").min =
         item.data_compromisso;
 
     $("horarioInicial").value =
+
         item.horario
+
         ? item.horario.slice(0, 5)
+
         : "";
 
     $("horarioFinal").value =
+
         item.horario_final
+
         ? item.horario_final.slice(0, 5)
+
         : "";
 
     $("local").value =
@@ -761,179 +1311,24 @@ function selecionarCompromisso(item) {
     $("situacao").value =
         item.situacao;
 
-    $("mensagemEdicao").textContent = "";
+    $("mensagemFormulario").textContent = "";
 
-    $("painelEdicao").hidden = false;
+    $("painelFormulario").hidden = false;
 
-    $("painelEdicao").scrollIntoView({
+    $("campoSituacao").hidden = false;
+
+    $("botaoCancelar").hidden = false;
+
+    $("botaoSalvar").textContent =
+        "Salvar alterações";
+
+    $("painelFormulario").scrollIntoView({
 
         behavior: "smooth"
 
     });
 
 }
-
-/* AJUSTAR DATA FINAL */
-
-$("dataInicial").addEventListener(
-    "change",
-    () => {
-
-        $("dataFinal").min =
-            $("dataInicial").value;
-
-        if (
-            $("dataFinal").value <
-            $("dataInicial").value
-        ) {
-
-            $("dataFinal").value =
-                $("dataInicial").value;
-
-        }
-
-    }
-);
-
-/* SALVAR EDIÇÃO */
-
-$("formulario").addEventListener(
-
-    "submit",
-
-    async event => {
-
-        event.preventDefault();
-
-        if (
-            modo !== "editar" ||
-            !idSelecionado ||
-            salvando
-        ) return;
-
-        const nome =
-            $("nome").value.trim();
-
-        const dataInicial =
-            $("dataInicial").value;
-
-        const dataFinal =
-            $("dataFinal").value;
-
-        const horarioInicial =
-            $("horarioInicial").value;
-
-        const horarioFinal =
-            $("horarioFinal").value;
-
-        const local =
-            $("local").value.trim();
-
-        const situacao =
-            $("situacao").value;
-
-        if (!nome || !local) {
-
-            $("mensagemEdicao").style.color =
-                "#dc2626";
-
-            $("mensagemEdicao").textContent =
-                "Preencha todos os campos.";
-
-            return;
-
-        }
-
-        if (
-            dataFinal < dataInicial ||
-            (
-                dataInicial === dataFinal &&
-                horarioFinal <= horarioInicial
-            )
-        ) {
-
-            $("mensagemEdicao").style.color =
-                "#dc2626";
-
-            $("mensagemEdicao").textContent =
-                "A data e o horário final devem ser posteriores ao início.";
-
-            return;
-
-        }
-
-        salvando = true;
-
-        $("botaoSalvar").disabled = true;
-
-        $("botaoCancelar").disabled = true;
-
-        try {
-
-            const { data, error } = await client
-
-                .from("compromissos")
-
-                .update({
-
-                    titulo: nome,
-
-                    data_compromisso: dataInicial,
-
-                    data_final: dataFinal,
-
-                    horario: horarioInicial,
-
-                    horario_final: horarioFinal,
-
-                    local: local,
-
-                    situacao: situacao
-
-                })
-
-                .eq("id", idSelecionado)
-
-                .select("id");
-
-            if (error || !data?.length) {
-
-                throw error ||
-                    new Error("Registro não atualizado.");
-
-            }
-
-            idSelecionado = null;
-
-            $("painelEdicao").hidden = true;
-
-            await carregarCompromissos();
-
-            alert("Compromisso atualizado com sucesso!");
-
-        } catch (error) {
-
-            console.error(error);
-
-            $("mensagemEdicao").style.color =
-                "#dc2626";
-
-            $("mensagemEdicao").textContent =
-                "Não foi possível salvar as alterações.";
-
-        } finally {
-
-            salvando = false;
-
-            $("botaoSalvar").disabled = false;
-
-            $("botaoCancelar").disabled = false;
-
-        }
-
-    }
-
-);
 
 /* CANCELAR EDIÇÃO */
 
@@ -943,9 +1338,9 @@ $("botaoCancelar").onclick = () => {
 
     idSelecionado = null;
 
-    $("painelEdicao").hidden = true;
-
     $("formulario").reset();
+
+    $("painelFormulario").hidden = true;
 
     window.scrollTo({
 
@@ -957,9 +1352,9 @@ $("botaoCancelar").onclick = () => {
 
 };
 
-/* EXCLUIR COMPROMISSO */
+/* EXCLUIR REGISTRO */
 
-async function excluirCompromisso(item, botao) {
+async function excluirRegistro(item, botao) {
 
     if (modo !== "excluir") return;
 
@@ -1002,7 +1397,9 @@ async function excluirCompromisso(item, botao) {
 
         console.error(error);
 
-        alert("Não foi possível excluir o compromisso.");
+        alert(
+            "Não foi possível excluir o compromisso."
+        );
 
         botao.disabled = false;
 
@@ -1010,7 +1407,7 @@ async function excluirCompromisso(item, botao) {
 
 }
 
-/* FILTROS DE PESQUISA */
+/* PESQUISAS AUTOMÁTICAS */
 
 $("busca").addEventListener(
 
@@ -1036,7 +1433,7 @@ $("filtroSituacao").addEventListener(
 
 );
 
-/* VERIFICAR ACESSO */
+/* SEGURANÇA E INICIALIZAÇÃO */
 
 async function iniciar() {
 
@@ -1052,6 +1449,7 @@ async function iniciar() {
         }
 
         const { data, error } =
+
             await client.auth.getUser();
 
         if (
@@ -1068,22 +1466,16 @@ async function iniciar() {
 
         }
 
-        $("tituloPagina").textContent =
-            titulos[modo];
-
-        document.title =
-            titulos[modo];
-
-        $("loading").hidden = true;
-
-        $("conteudo").hidden = false;
-
         client.auth.onAuthStateChange(
+
             (event, session) => {
 
                 if (
+
                     !session ||
+
                     session.user.id !== ADMIN_UID
+
                 ) {
 
                     location.replace("index.html");
@@ -1091,11 +1483,38 @@ async function iniciar() {
                 }
 
             }
+
         );
 
-        await carregarCompromissos();
+        $("tituloPagina").textContent =
+            titulos[modo];
+
+        document.title =
+            titulos[modo] + " - Minhas Vendas";
+
+        $("loading").hidden = true;
+
+        $("conteudo").hidden = false;
+
+        if (modo === "cadastro") {
+
+            $("painelFormulario").hidden = false;
+
+            $("campoSituacao").hidden = true;
+
+            definirDatas();
+
+        } else {
+
+            $("painelPesquisa").hidden = false;
+
+            await carregarCompromissos();
+
+        }
 
     } catch (error) {
+
+        $("loading").hidden = false;
 
         $("loading").textContent =
             "Não foi possível conectar ao sistema.";
