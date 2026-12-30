@@ -1,1 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Compromissos</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #a21caf;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    border-bottom: 1px solid #ffffff30;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+.voltar {
+    background: #ffffff20;
+    color: white;
+    border: 1px solid #ffffff30;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+main {
+    max-width: 550px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.caixa {
+    height: 110px;
+    background: white;
+    border-radius: 13px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px #0002;
+    transition: .2s;
+}
+
+.caixa:hover {
+    transform: translateY(-4px);
+}
+
+.caixa svg {
+    width: 30px;
+    height: 30px;
+}
+
+.caixa h3 {
+    font-size: 15px;
+}
+
+.roxo {
+    color: #9333ea;
+}
+
+.azul {
+    color: #2563eb;
+}
+
+.amarelo {
+    color: #a16207;
+}
+
+.laranja {
+    color: #ea580c;
+}
+
+#loading {
+    text-align: center;
+    color: white;
+    padding: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<p id="loading">
+    Verificando acesso...
+</p>
+
+<div id="conteudo" hidden>
+
+<header>
+
+    <h1>Compromissos</h1>
+
+    <a href="index.html" class="voltar">
+        ← Voltar
+    </a>
+
+</header>
+
+<main>
+
+    <div class="menu">
+
+        <a href="cadastro-compromissos.html"
+           class="caixa roxo">
+
+            <i data-lucide="calendar-plus"></i>
+            <h3>Cadastrar</h3>
+
+        </a>
+
+        <a href="editar-compromissos.html"
+           class="caixa azul">
+
+            <i data-lucide="square-pen"></i>
+            <h3>Editar</h3>
+
+        </a>
+
+        <a href="localizar-compromissos.html"
+           class="caixa amarelo">
+
+            <i data-lucide="search"></i>
+            <h3>Localizar</h3>
+
+        </a>
+
+        <a href="excluir-compromissos.html"
+           class="caixa laranja">
+
+            <i data-lucide="trash-2"></i>
+            <h3>Excluir</h3>
+
+        </a>
+
+    </div>
+
+</main>
+
+</div>
+
+<script>
+
+const client = window.supabase.createClient(
+
+    "https://dmvjxxhrqbxlzrmbndaa.supabase.co",
+
+    "sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3"
+
+);
+
+const ADMIN_UID =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
+
+async function iniciar() {
+
+    try {
+
+        const { data, error } =
+            await client.auth.getUser();
+
+        if (error || data.user?.id !== ADMIN_UID) {
+
+            location.replace("index.html");
+
+            return;
+        }
+
+        document.getElementById("loading").hidden = true;
+
+        document.getElementById("conteudo").hidden = false;
+
+        client.auth.onAuthStateChange((event, session) => {
+
+            if (!session || session.user.id !== ADMIN_UID) {
+
+                location.replace("index.html");
+
+            }
+
+        });
+
+        if (window.lucide) lucide.createIcons();
+
+    } catch (error) {
+
+        document.getElementById("loading").textContent =
+            "Não foi possível conectar ao sistema.";
+
+    }
+
+}
+
+iniciar();
+
+</script>
+
+</body>
+</html>
