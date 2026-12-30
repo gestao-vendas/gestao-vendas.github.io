@@ -1,1 +1,917 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6d28d9">
+
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<title>Excluir Clientes - Gestão de Vendas</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+
+body{
+margin:0;
+font:15px Arial,sans-serif;
+background:#6d28d9;
+color:#1e293b;
+}
+
+header,footer{
+color:white;
+padding:22px 5%;
+border-bottom:1px solid #ffffff30;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+h1{font-size:25px;margin:0}
+
+header p,footer p{
+font-size:13px;
+color:#ede9fe;
+margin:6px 0;
+}
+
+main{
+max-width:950px;
+margin:auto;
+padding:30px 15px;
+min-height:78vh;
+}
+
+nav{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+nav a{
+color:white;
+background:#ffffff20;
+padding:12px;
+border-radius:8px;
+text-decoration:none;
+}
+
+.card{
+background:white;
+border-radius:15px;
+border-top:5px solid #ea580c;
+padding:24px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #0002;
+}
+
+h2{
+color:#ea580c;
+font-size:22px;
+margin:0 0 20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:16px;
+}
+
+label{
+display:block;
+font-weight:bold;
+font-size:13px;
+margin-bottom:7px;
+}
+
+input,select{
+width:100%;
+min-width:0;
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+font:16px Arial;
+}
+
+button{
+border:0;
+border-radius:8px;
+padding:12px 16px;
+font-weight:bold;
+cursor:pointer;
+background:#ea580c;
+color:white;
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.gray{
+background:#e2e8f0;
+color:#334155;
+}
+
+.red{
+background:#dc2626;
+color:white;
+}
+
+.search,.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:15px 0;
+align-items:center;
+}
+
+.search input{
+flex:1;
+min-width:150px;
+}
+
+.search select{width:auto}
+
+.result{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+border:1px solid #e2e8f0;
+padding:14px;
+border-radius:8px;
+margin:10px 0;
+}
+
+.result p{
+font-size:13px;
+color:#64748b;
+margin:6px 0;
+}
+
+.datum{
+background:#f8fafc;
+border:1px solid #e2e8f0;
+padding:14px;
+border-radius:8px;
+overflow-wrap:anywhere;
+}
+
+.datum small{
+display:block;
+color:#64748b;
+margin-bottom:8px;
+}
+
+.warning{
+background:#fff7ed;
+color:#9a3412;
+padding:16px;
+border:1px solid #fdba74;
+border-radius:8px;
+margin:20px 0;
+line-height:1.6;
+}
+
+.message{
+padding:14px;
+border-radius:8px;
+margin:15px 0;
+}
+
+.error{
+background:#fee2e2;
+color:#991b1b;
+}
+
+.success{
+background:#dcfce7;
+color:#166534;
+}
+
+footer{
+text-align:center;
+border-top:1px solid #ffffff30;
+}
+
+#loading{
+color:white;
+text-align:center;
+padding:40vh 15px;
+}
+
+@media(max-width:600px){
+
+.grid{grid-template-columns:1fr}
+.card{padding:16px}
+.search select{width:100%}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading">Verificando acesso...</div>
+
+<div id="conteudo" hidden>
+
+<header>
+
+<div>
+
+<h1>Excluir Clientes</h1>
+
+<p>Sistema de Gestão Minhas Vendas</p>
+
+</div>
+
+<div>
+
+<strong>Suzana Conceição Enrique Bordim</strong>
+
+<p>Administradora</p>
+
+</div>
+
+</header>
+
+<main>
+
+<nav>
+
+<a href="clientes.html">← Voltar para Clientes</a>
+
+<a href="index.html">Painel principal</a>
+
+</nav>
+
+<div id="mensagem" role="status" hidden></div>
+
+<section class="card">
+
+<h2>Localizar cliente para exclusão</h2>
+
+<form id="pesquisa" class="search">
+
+<select id="filtro" aria-label="Pesquisar por">
+
+<option value="nome_completo">Nome completo</option>
+<option value="cpf">CPF</option>
+<option value="telefone">Telefone</option>
+<option value="celular">Celular</option>
+<option value="whatsapp">WhatsApp</option>
+<option value="cidade">Cidade</option>
+<option value="uf">UF</option>
+
+</select>
+
+<input id="busca" type="search"
+placeholder="Digite sua pesquisa"
+aria-label="Pesquisa">
+
+<button>Pesquisar</button>
+
+</form>
+
+<button id="listar" class="gray">
+Listar todos
+</button>
+
+<p id="total"></p>
+
+<div id="resultados"></div>
+
+<div class="actions">
+
+<button id="anterior" class="gray" disabled>
+Anterior
+</button>
+
+<span id="pagina">Página 1</span>
+
+<button id="proxima" class="gray" disabled>
+Próxima
+</button>
+
+</div>
+
+</section>
+
+<section class="card" id="painel" hidden>
+
+<h2>Cliente selecionado para exclusão</h2>
+
+<div id="dados" class="grid"></div>
+
+<div class="warning">
+
+<strong>Atenção!</strong>
+
+<p>
+A exclusão deste cadastro é permanente.
+Confira todos os dados do cliente antes
+de continuar.
+</p>
+
+<p>
+Caso existam vendas vinculadas ao cliente,
+a exclusão poderá ser impedida pelo banco
+de dados.
+</p>
+
+</div>
+
+<label for="confirmacao">
+
+Digite EXCLUIR para confirmar
+
+</label>
+
+<input id="confirmacao"
+placeholder="EXCLUIR"
+autocomplete="off">
+
+<div class="actions">
+
+<button id="excluir" class="red" disabled>
+Excluir definitivamente
+</button>
+
+<button id="cancelar" class="gray">
+Cancelar
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<strong>Gestão de Vendas</strong>
+
+<p>Sistema de Gestão Minhas Vendas</p>
+
+<p>Suzana Conceição Enrique Bordim</p>
+
+<p>Área de acesso administrativo</p>
+
+</footer>
+
+</div>
+
+<script>
+
+const URL_SUPABASE =
+"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
+
+const KEY =
+"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
+
+const ADMIN =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
+
+const $=id=>document.getElementById(id);
+
+let client;
+let selecionado=null;
+let ocupado=false;
+let pagina=0;
+let total=0;
+let termo="";
+let filtro="nome_completo";
+
+const limite=50;
+
+const numeros=v=>
+String(v??"").replace(/\D/g,"");
+
+function cpfMask(v){
+
+return numeros(v)
+.slice(0,11)
+.replace(/(\d{3})(\d)/,"$1.$2")
+.replace(/(\d{3})(\d)/,"$1.$2")
+.replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+
+}
+
+function tel(v){
+
+const n=numeros(v);
+
+if(n.length===10){
+
+return "("+n.slice(0,2)+") "+
+n.slice(2,6)+"-"+n.slice(6);
+
+}
+
+if(n.length===11){
+
+return "("+n.slice(0,2)+") "+
+n.slice(2,7)+"-"+n.slice(7);
+
+}
+
+return v||"Não informado";
+
+}
+
+function dataBR(v){
+
+return v?
+v.slice(0,10).split("-").reverse().join("/"):
+"Não informado";
+
+}
+
+function idade(v){
+
+if(!v) return "Não informado";
+
+const n=new Date(v+"T00:00:00Z");
+const d=new Date();
+
+const h=new Date(Date.UTC(
+d.getFullYear(),
+d.getMonth(),
+d.getDate()
+));
+
+if(isNaN(n)||n>h){
+
+return "Data inválida";
+
+}
+
+let a=h.getUTCFullYear()-n.getUTCFullYear();
+
+let b=new Date(Date.UTC(
+n.getUTCFullYear()+a,
+n.getUTCMonth(),
+n.getUTCDate()
+));
+
+if(b>h){
+
+a--;
+
+b=new Date(Date.UTC(
+n.getUTCFullYear()+a,
+n.getUTCMonth(),
+n.getUTCDate()
+));
+
+}
+
+return a+" anos e "+
+Math.floor((h-b)/86400000)+" dias";
+
+}
+
+function msg(t,tipo="error"){
+
+$("mensagem").textContent=t;
+$("mensagem").className="message "+tipo;
+$("mensagem").hidden=false;
+
+$("mensagem").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+async function autorizado(){
+
+const {data,error}=await client.auth.getUser();
+
+if(error||data.user?.id!==ADMIN){
+
+$("conteudo").hidden=true;
+location.replace("index.html");
+
+return false;
+
+}
+
+return true;
+
+}
+
+function fechar(){
+
+selecionado=null;
+
+$("painel").hidden=true;
+$("confirmacao").value="";
+$("excluir").disabled=true;
+
+}
+
+async function pesquisar(){
+
+if(ocupado) return;
+
+ocupado=true;
+
+fechar();
+
+$("resultados").textContent="Pesquisando...";
+$("anterior").disabled=true;
+$("proxima").disabled=true;
+
+try{
+
+if(!await autorizado()) return;
+
+let q=client.from("clientes")
+.select("*",{count:"exact"})
+.order("nome_completo")
+.order("id")
+.range(
+pagina*limite,
+(pagina+1)*limite-1
+);
+
+if(termo){
+
+let t=termo;
+
+if(["cpf","telefone","celular","whatsapp"]
+.includes(filtro)){
+
+t=numeros(t);
+
+if(!t){
+
+throw new Error("Informe números para pesquisar.");
+
+}
+
+}
+
+q=q.ilike(filtro,"%"+t+"%");
+
+}
+
+const {data,error,count}=await q;
+
+if(error) throw error;
+
+total=count??0;
+
+$("total").textContent=total+" cliente(s)";
+$("pagina").textContent="Página "+(pagina+1);
+
+const lista=$("resultados");
+
+lista.replaceChildren();
+
+if(!data.length){
+
+lista.textContent="Nenhum cliente encontrado.";
+
+}
+
+for(const c of data){
+
+const linha=document.createElement("div");
+linha.className="result";
+
+const info=document.createElement("div");
+const nome=document.createElement("strong");
+const det=document.createElement("p");
+
+nome.textContent=c.nome_completo;
+
+det.textContent=
+"CPF: "+(cpfMask(c.cpf)||"Não informado")+
+" | "+c.cidade+" - "+c.uf+
+" | "+tel(c.whatsapp||c.celular||c.telefone);
+
+info.append(nome,det);
+
+const b=document.createElement("button");
+
+b.textContent="Selecionar";
+b.onclick=()=>abrir(c);
+
+linha.append(info,b);
+lista.append(linha);
+
+}
+
+$("anterior").disabled=pagina===0;
+
+$("proxima").disabled=
+(pagina+1)*limite>=total;
+
+}catch(e){
+
+$("resultados").textContent=
+"Erro na pesquisa: "+e.message;
+
+$("total").textContent="";
+
+}finally{
+
+ocupado=false;
+
+}
+
+}
+
+function abrir(c){
+
+if(ocupado) return;
+
+selecionado=c;
+
+const box=$("dados");
+
+box.replaceChildren();
+
+const campos=[
+
+["Nome completo",c.nome_completo],
+
+["CPF",cpfMask(c.cpf)],
+
+["Gênero",c.genero],
+
+["Data de nascimento",
+dataBR(c.data_nascimento)],
+
+["Idade",idade(c.data_nascimento)],
+
+["Telefone",tel(c.telefone)],
+
+["Celular",tel(c.celular)],
+
+["WhatsApp",tel(c.whatsapp)],
+
+["Primeira compra comigo",
+c.primeira_compra===true?"Sim":
+c.primeira_compra===false?"Não":
+"Não informado"],
+
+["Data da primeira compra comigo",
+c.primeira_compra===true?
+dataBR(c.data_primeira_compra):
+"Não se aplica"],
+
+["Cidade",c.cidade],
+
+["UF",c.uf],
+
+["Data do cadastro",
+c.criado_em?
+new Date(c.criado_em).toLocaleString("pt-BR"):
+"Não informado"]
+
+];
+
+for(const [k,v] of campos){
+
+const d=document.createElement("div");
+const l=document.createElement("small");
+const s=document.createElement("strong");
+
+d.className="datum";
+
+l.textContent=k;
+s.textContent=v||"Não informado";
+
+d.append(l,s);
+box.append(d);
+
+}
+
+$("mensagem").hidden=true;
+$("confirmacao").value="";
+$("excluir").disabled=true;
+$("painel").hidden=false;
+
+$("painel").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+$("pesquisa").onsubmit=e=>{
+
+e.preventDefault();
+
+if(ocupado) return;
+
+pagina=0;
+termo=$("busca").value.trim();
+filtro=$("filtro").value;
+
+pesquisar();
+
+};
+
+$("listar").onclick=()=>{
+
+if(ocupado) return;
+
+$("busca").value=termo="";
+pagina=0;
+
+pesquisar();
+
+};
+
+$("anterior").onclick=()=>{
+
+if(!ocupado&&pagina>0){
+
+pagina--;
+pesquisar();
+
+}
+
+};
+
+$("proxima").onclick=()=>{
+
+if(!ocupado&&(pagina+1)*limite<total){
+
+pagina++;
+pesquisar();
+
+}
+
+};
+
+$("confirmacao").oninput=()=>{
+
+$("excluir").disabled=
+ocupado||
+!selecionado||
+$("confirmacao").value.trim()!=="EXCLUIR";
+
+};
+
+$("cancelar").onclick=()=>{
+
+if(!ocupado) fechar();
+
+};
+
+$("excluir").onclick=async()=>{
+
+if(
+ocupado||
+!selecionado||
+$("confirmacao").value.trim()!=="EXCLUIR"
+){
+
+return;
+
+}
+
+const alvo=selecionado;
+
+const confirmar=window.confirm(
+
+"Confirma a exclusão definitiva de "+
+alvo.nome_completo+
+"\nCPF: "+
+(cpfMask(alvo.cpf)||"Não informado")+
+"?"
+
+);
+
+if(!confirmar) return;
+
+ocupado=true;
+
+$("excluir").disabled=true;
+$("cancelar").disabled=true;
+$("confirmacao").disabled=true;
+
+try{
+
+if(!await autorizado()) return;
+
+const {data,error}=await client
+.from("clientes")
+.delete()
+.eq("id",alvo.id)
+.select("id");
+
+if(error) throw error;
+
+if(data.length!==1){
+
+throw new Error("Nenhum registro foi excluído.");
+
+}
+
+fechar();
+
+msg(
+"Cliente "+alvo.nome_completo+
+" excluído com sucesso!",
+"success"
+);
+
+if(total-1<=pagina*limite&&pagina>0){
+
+pagina--;
+
+}
+
+ocupado=false;
+
+await pesquisar();
+
+}catch(e){
+
+if(e.code==="23503"){
+
+msg(
+"Não foi possível excluir o cliente porque existem registros vinculados."
+);
+
+}else{
+
+msg("Erro ao excluir: "+e.message);
+
+}
+
+}finally{
+
+ocupado=false;
+
+$("cancelar").disabled=false;
+$("confirmacao").disabled=false;
+
+$("excluir").disabled=
+!selecionado||
+$("confirmacao").value.trim()!=="EXCLUIR";
+
+}
+
+};
+
+async function iniciar(){
+
+try{
+
+client=window.supabase.createClient(
+URL_SUPABASE,KEY
+);
+
+if(!await autorizado()) return;
+
+$("loading").hidden=true;
+$("conteudo").hidden=false;
+
+client.auth.onAuthStateChange((e,s)=>{
+
+if(!s||s.user.id!==ADMIN){
+
+$("conteudo").hidden=true;
+location.replace("index.html");
+
+}
+
+});
+
+await pesquisar();
+
+}catch(e){
+
+$("loading").textContent=
+"Não foi possível verificar o acesso.";
+
+}
+
+}
+
+iniciar();
+
+</script>
+</body>
+</html>
