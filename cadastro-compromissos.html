@@ -1,1 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
 
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Cadastrar Compromisso</title>
+
+<link rel="apple-touch-icon"
+href="apple-touch-icon.png">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #a21caf;
+    color: #334155;
+    min-height: 100vh;
+}
+
+header {
+    background: #a21caf;
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #ffffff30;
+}
+
+header h1 {
+    font-size: 23px;
+}
+
+.voltar {
+    text-decoration: none;
+    color: white;
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+main {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+.painel {
+    background: white;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.total {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    font-family: inherit;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #334155;
+}
+
+input:focus {
+    outline: none;
+    border-color: #9333ea;
+    box-shadow: 0 0 0 3px #f3e8ff;
+}
+
+.salvar {
+    width: 100%;
+    background: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    margin-top: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.salvar:hover {
+    background: #7e22ce;
+}
+
+.salvar:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#mensagem {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#loading {
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+@media(max-width: 500px) {
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .painel {
+        padding: 20px;
+    }
+
+    .campos {
+        gap: 15px;
+    }
+
+    input {
+        padding: 10px;
+    }
+
+    label {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<p id="loading">
+    Verificando acesso...
+</p>
+
+<div id="conteudo" hidden>
+
+<header>
+
+    <h1>Cadastrar Compromisso</h1>
+
+    <a href="compromissos.html" class="voltar">
+        ← Voltar
+    </a>
+
+</header>
+
+<main>
+
+<div class="painel">
+
+<form id="formulario">
+
+    <div class="campos">
+
+        <!-- NOME DO COMPROMISSO -->
+
+        <div class="total">
+
+            <label for="nome">
+                Nome do compromisso
+            </label>
+
+            <input type="text"
+                   id="nome"
+                   placeholder="Digite o nome do compromisso"
+                   maxlength="180"
+                   required>
+
+        </div>
+
+        <!-- DATA INICIAL -->
+
+        <div>
+
+            <label for="dataInicial">
+                Data inicial
+            </label>
+
+            <input type="date"
+                   id="dataInicial"
+                   required>
+
+        </div>
+
+        <!-- DATA FINAL -->
+
+        <div>
+
+            <label for="dataFinal">
+                Data final
+            </label>
+
+            <input type="date"
+                   id="dataFinal"
+                   required>
+
+        </div>
+
+        <!-- HORÁRIO INICIAL -->
+
+        <div>
+
+            <label for="horarioInicial">
+                Horário inicial
+            </label>
+
+            <input type="time"
+                   id="horarioInicial"
+                   required>
+
+        </div>
+
+        <!-- HORÁRIO FINAL -->
+
+        <div>
+
+            <label for="horarioFinal">
+                Horário final
+            </label>
+
+            <input type="time"
+                   id="horarioFinal"
+                   required>
+
+        </div>
+
+        <!-- LOCAL -->
+
+        <div class="total">
+
+            <label for="local">
+                Local
+            </label>
+
+            <input type="text"
+                   id="local"
+                   placeholder="Digite o local do compromisso"
+                   required>
+
+        </div>
+
+    </div>
+
+    <button type="submit"
+            class="salvar"
+            id="botaoSalvar">
+
+        Salvar compromisso
+
+    </button>
+
+    <p id="mensagem" role="status"></p>
+
+</form>
+
+</div>
+
+</main>
+
+</div>
+
+<script>
+
+/* CONEXÃO COM SUPABASE */
+
+const SUPABASE_URL =
+"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
+
+const ADMIN_UID =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
+
+const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+/* DATA ATUAL */
+
+function hoje() {
+
+    const partes = new Intl.DateTimeFormat(
+        "en-CA",
+        {
+            timeZone: "America/Sao_Paulo",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }
+    ).formatToParts(new Date());
+
+    const p = Object.fromEntries(
+        partes.map(x => [x.type, x.value])
+    );
+
+    return p.year + "-" + p.month + "-" + p.day;
+
+}
+
+/* DEFINIR DATAS INICIAIS */
+
+function definirDatas() {
+
+    $("dataInicial").value = hoje();
+
+    $("dataFinal").value = hoje();
+
+    $("dataFinal").min = hoje();
+
+}
+
+/* ATUALIZAR DATA FINAL */
+
+$("dataInicial").addEventListener(
+    "change",
+    () => {
+
+        $("dataFinal").min =
+            $("dataInicial").value;
+
+        if (
+            $("dataFinal").value <
+            $("dataInicial").value
+        ) {
+
+            $("dataFinal").value =
+                $("dataInicial").value;
+
+        }
+
+    }
+);
+
+/* MENSAGENS */
+
+function mensagem(texto, sucesso = false) {
+
+    $("mensagem").textContent = texto;
+
+    $("mensagem").style.color =
+        sucesso ? "#16a34a" : "#dc2626";
+
+}
+
+/* CADASTRAR COMPROMISSO */
+
+$("formulario").addEventListener(
+    "submit",
+
+    async event => {
+
+        event.preventDefault();
+
+        const nome =
+            $("nome").value.trim();
+
+        const dataInicial =
+            $("dataInicial").value;
+
+        const dataFinal =
+            $("dataFinal").value;
+
+        const horarioInicial =
+            $("horarioInicial").value;
+
+        const horarioFinal =
+            $("horarioFinal").value;
+
+        const local =
+            $("local").value.trim();
+
+        /* VALIDAÇÃO */
+
+        if (!nome || !local) {
+
+            mensagem(
+                "Preencha todos os campos."
+            );
+
+            return;
+        }
+
+        if (dataFinal < dataInicial) {
+
+            mensagem(
+                "A data final não pode ser anterior à data inicial."
+            );
+
+            return;
+
+        }
+
+        if (
+            dataInicial === dataFinal &&
+            horarioFinal <= horarioInicial
+        ) {
+
+            mensagem(
+                "O horário final deve ser posterior ao horário inicial."
+            );
+
+            return;
+
+        }
+
+        $("botaoSalvar").disabled = true;
+
+        $("botaoSalvar").textContent =
+            "Salvando...";
+
+        try {
+
+            const { data, error } = await client
+
+                .from("compromissos")
+
+                .insert({
+
+                    titulo: nome,
+
+                    data_compromisso: dataInicial,
+
+                    data_final: dataFinal,
+
+                    horario: horarioInicial,
+
+                    horario_final: horarioFinal,
+
+                    local: local,
+
+                    situacao: "pendente"
+
+                })
+
+                .select("id");
+
+            if (error || !data?.length) {
+
+                throw error ||
+                    new Error("Registro não salvo.");
+
+            }
+
+            mensagem(
+                "Compromisso cadastrado com sucesso!",
+                true
+            );
+
+            $("formulario").reset();
+
+            definirDatas();
+
+        } catch (error) {
+
+            console.error(error);
+
+            mensagem(
+                "Erro ao cadastrar o compromisso."
+            );
+
+        } finally {
+
+            $("botaoSalvar").disabled = false;
+
+            $("botaoSalvar").textContent =
+                "Salvar compromisso";
+
+        }
+
+    }
+
+);
+
+/* SEGURANÇA */
+
+async function iniciar() {
+
+    try {
+
+        const { data, error } =
+            await client.auth.getUser();
+
+        if (
+            error ||
+            data.user?.id !== ADMIN_UID
+        ) {
+
+            location.replace("index.html");
+
+            return;
+
+        }
+
+        $("loading").hidden = true;
+
+        $("conteudo").hidden = false;
+
+        definirDatas();
+
+        client.auth.onAuthStateChange(
+            (event, session) => {
+
+                if (
+                    !session ||
+                    session.user.id !== ADMIN_UID
+                ) {
+
+                    location.replace("index.html");
+
+                }
+
+            }
+        );
+
+    } catch (error) {
+
+        $("loading").textContent =
+            "Não foi possível conectar ao sistema.";
+
+    }
+
+}
+
+iniciar();
+
+</script>
+
+</body>
+
+</html>
