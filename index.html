@@ -3,11 +3,11 @@
 <html lang="pt-BR">
 <head>
 
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#6d28d9">
+
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <title>Gestão de Vendas</title>
 
@@ -54,12 +54,7 @@ button:disabled{
     justify-content:center;
     align-items:center;
     padding:20px;
-    background:linear-gradient(
-        135deg,
-        #3b0764,
-        #6d28d9,
-        #9333ea
-    );
+    background:linear-gradient(135deg,#3b0764,#6d28d9,#9333ea);
 }
 
 .login-card{
@@ -229,7 +224,7 @@ header{
 }
 
 .admin-info strong{
-    color:#ffffff;
+    color:white;
     font-size:14px;
 }
 
@@ -269,7 +264,7 @@ main{
 
 .welcome h2{
     font-size:25px;
-    color:#ffffff;
+    color:white;
     margin-bottom:10px;
 }
 
@@ -277,8 +272,6 @@ main{
     font-size:14px;
     color:#ede9fe;
 }
-
-/* ORGANIZAÇÃO DOS MÓDULOS */
 
 .modules{
     display:grid;
@@ -407,6 +400,11 @@ main{
     --light:#fee2e2;
 }
 
+.teal{
+    --color:#0d9488;
+    --light:#ccfbf1;
+}
+
 /* RODAPÉ */
 
 footer{
@@ -423,25 +421,21 @@ footer strong{
     color:white;
 }
 
-/* CARREGAMENTO */
-
 #loading{
     min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    color:#ffffff;
+    color:white;
     font-size:16px;
 }
 
 /* RESPONSIVIDADE */
 
 @media(max-width:900px){
-
     .modules{
         grid-template-columns:repeat(2,minmax(0,1fr));
     }
-
 }
 
 @media(max-width:500px){
@@ -505,8 +499,6 @@ footer strong{
 
 <body>
 
-<!-- CARREGAMENTO -->
-
 <div id="loading">
     Verificando acesso...
 </div>
@@ -515,82 +507,81 @@ footer strong{
 
 <div id="loginScreen" class="login-container" hidden>
 
-<div class="login-card">
+    <div class="login-card">
 
-    <div class="login-icon">
-        <i data-lucide="shopping-cart"></i>
-    </div>
-
-    <h1>Gestão de Vendas</h1>
-
-    <p class="login-subtitle">
-        Sistema de Gestão Minhas Vendas
-    </p>
-
-    <form id="loginForm">
-
-        <div class="form-group">
-
-            <label for="email">
-                E-mail da administradora
-            </label>
-
-            <input
-                type="email"
-                id="email"
-                placeholder="Digite seu e-mail"
-                autocomplete="username"
-                required
-            >
-
+        <div class="login-icon">
+            <i data-lucide="shopping-cart"></i>
         </div>
 
-        <div class="form-group">
+        <h1>Gestão de Vendas</h1>
 
-            <label for="password">
-                Senha
-            </label>
+        <p class="login-subtitle">
+            Sistema de Gestão Minhas Vendas
+        </p>
 
-            <div class="password-container">
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label for="email">
+                    E-mail da administradora
+                </label>
 
                 <input
-                    type="password"
-                    id="password"
-                    placeholder="Digite sua senha"
-                    autocomplete="current-password"
+                    type="email"
+                    id="email"
+                    placeholder="Digite seu e-mail"
+                    autocomplete="username"
                     required
                 >
 
-                <button
-                    type="button"
-                    class="show-password"
-                    id="showPassword"
-                    aria-label="Mostrar ou ocultar senha"
-                >
-                    <i data-lucide="eye"></i>
-                </button>
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Senha</label>
+
+                <div class="password-container">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        id="showPassword"
+                        aria-label="Mostrar ou ocultar senha"
+                    >
+                        <i data-lucide="eye"></i>
+                    </button>
+
+                </div>
 
             </div>
 
-        </div>
+            <button
+                type="submit"
+                class="login-button"
+                id="loginButton"
+            >
+                Entrar no sistema
+            </button>
 
-        <button
-            type="submit"
-            class="login-button"
-            id="loginButton"
-        >
-            Entrar no sistema
-        </button>
+        </form>
 
-    </form>
+        <p id="loginMessage" role="status"></p>
 
-    <p id="loginMessage" role="status"></p>
+        <p class="restricted">
+            Acesso exclusivo à administradora
+        </p>
 
-    <p class="restricted">
-        Acesso exclusivo à administradora
-    </p>
+    </div>
 
-</div>
 </div>
 
 <!-- PAINEL ADMINISTRATIVO -->
@@ -606,11 +597,8 @@ footer strong{
         </div>
 
         <div>
-
             <h1>Gestão de Vendas</h1>
-
             <p>Sistema de Gestão Minhas Vendas</p>
-
         </div>
 
     </div>
@@ -628,11 +616,8 @@ footer strong{
         </div>
 
         <button class="logout" id="logoutButton">
-
             <i data-lucide="log-out"></i>
-
             Sair
-
         </button>
 
     </div>
@@ -645,15 +630,13 @@ footer strong{
 
         <h2>Painel Administrativo</h2>
 
-        <p>
-            Selecione o módulo que deseja acessar.
-        </p>
+        <p>Selecione o módulo que deseja acessar.</p>
 
     </div>
 
     <div class="modules">
 
-        <!-- 01 - CADASTRO CLIENTES -->
+        <!-- 01 - CLIENTES -->
 
         <div class="module blue">
 
@@ -661,21 +644,21 @@ footer strong{
                 <i data-lucide="users"></i>
             </div>
 
-            <h3>Cadastro Clientes</h3>
+            <h3>Clientes</h3>
 
             <p>
                 Cadastro e gerenciamento das
                 informações dos clientes.
             </p>
 
-            <a href="cadastro-clientes.html">
+            <a href="clientes.html">
                 Acessar módulo
                 <i data-lucide="arrow-right"></i>
             </a>
 
         </div>
 
-        <!-- 02 - CADASTRO VENDAS -->
+        <!-- 02 - VENDAS -->
 
         <div class="module green">
 
@@ -683,21 +666,21 @@ footer strong{
                 <i data-lucide="shopping-cart"></i>
             </div>
 
-            <h3>Cadastro Vendas</h3>
+            <h3>Vendas</h3>
 
             <p>
                 Registro e acompanhamento
                 das vendas realizadas.
             </p>
 
-            <a href="cadastro-vendas.html">
+            <a href="vendas.html">
                 Acessar módulo
                 <i data-lucide="arrow-right"></i>
             </a>
 
         </div>
 
-        <!-- 03 - CADASTRO OFERTAS -->
+        <!-- 03 - OFERTAS -->
 
         <div class="module purple">
 
@@ -705,14 +688,14 @@ footer strong{
                 <i data-lucide="tags"></i>
             </div>
 
-            <h3>Cadastro Ofertas</h3>
+            <h3>Ofertas</h3>
 
             <p>
                 Cadastro e gerenciamento
                 de ofertas e promoções.
             </p>
 
-            <a href="cadastro-ofertas.html">
+            <a href="ofertas.html">
                 Acessar módulo
                 <i data-lucide="arrow-right"></i>
             </a>
@@ -851,11 +834,32 @@ footer strong{
 
         </div>
 
+        <!-- 10 - PERFIL DO CLIENTE -->
+
+        <div class="module teal">
+
+            <div class="module-icon">
+                <i data-lucide="contact"></i>
+            </div>
+
+            <h3>Perfil do Cliente</h3>
+
+            <p>
+                Análise individual do cliente,
+                histórico de compras, preferências
+                e indicadores de consumo.
+            </p>
+
+            <a href="perfil-cliente.html">
+                Acessar módulo
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
+
     </div>
 
 </main>
-
-<!-- RODAPÉ -->
 
 <footer>
 
@@ -873,9 +877,7 @@ footer strong{
 
 <script>
 
-/* ===================================
-   CONFIGURAÇÃO DO SUPABASE
-=================================== */
+/* CONFIGURAÇÃO DO SUPABASE */
 
 const SUPABASE_URL =
 "https://dmvjxxhrqbxlzrmbndaa.supabase.co";
@@ -883,51 +885,29 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
 
-/* ===================================
-   UID DA ADMINISTRADORA
-=================================== */
-
 const ADMIN_UID =
 "e104f507-f151-4b34-81be-f0df4bdbfcd3";
-
-/* ===================================
-   VARIÁVEIS DO SISTEMA
-=================================== */
 
 const $ = id => document.getElementById(id);
 
 let client;
 
-/* ===================================
-   ATUALIZAR ÍCONES
-=================================== */
-
 function atualizarIcones(){
 
     if(window.lucide){
-
         lucide.createIcons();
-
     }
 
 }
 
-/* ===================================
-   MOSTRAR LOGIN
-=================================== */
-
 function mostrarLogin(mensagem = ""){
 
     $("loading").hidden = true;
-
     $("dashboard").hidden = true;
-
     $("loginScreen").hidden = false;
 
     $("loginMessage").textContent = mensagem;
-
     $("password").value = "";
-
     $("password").type = "password";
 
     $("showPassword").innerHTML =
@@ -937,38 +917,24 @@ function mostrarLogin(mensagem = ""){
 
 }
 
-/* ===================================
-   MOSTRAR PAINEL
-=================================== */
-
 function mostrarPainel(){
 
     $("loading").hidden = true;
-
     $("loginScreen").hidden = true;
-
     $("dashboard").hidden = false;
 
     $("password").value = "";
-
     $("loginMessage").textContent = "";
 
     atualizarIcones();
 
 }
 
-/* ===================================
-   VALIDAR ADMINISTRADORA
-=================================== */
-
 async function validarAcesso(user){
 
     if(!user){
-
         mostrarLogin();
-
         return;
-
     }
 
     if(user.id !== ADMIN_UID){
@@ -987,76 +953,42 @@ async function validarAcesso(user){
 
 }
 
-/* ===================================
-   INICIALIZAR SISTEMA
-=================================== */
-
 async function iniciar(){
 
     try{
 
         client = window.supabase.createClient(
-
             SUPABASE_URL,
-
             SUPABASE_KEY
-
         );
-
-        if(
-            ADMIN_UID ===
-            "COLE_AQUI_O_UID_DO_ADMIN"
-        ){
-
-            mostrarLogin(
-                "Configure o UID da administradora no index.html."
-            );
-
-            $("loginButton").disabled = true;
-
-            return;
-
-        }
 
         const {data,error} =
         await client.auth.getUser();
 
         if(error || !data.user){
-
             mostrarLogin();
-
         }else{
-
             await validarAcesso(data.user);
-
         }
 
         client.auth.onAuthStateChange(
-
             (event,session)=>{
 
                 if(!session){
 
                     mostrarLogin();
 
-                }else if(
-                    session.user.id !== ADMIN_UID
-                ){
+                }else if(session.user.id !== ADMIN_UID){
 
-                    mostrarLogin(
-                        "Acesso não autorizado."
-                    );
+                    mostrarLogin("Acesso não autorizado.");
 
                     setTimeout(()=>{
-
                         client.auth.signOut();
-
                     },0);
 
                 }
 
             }
-
         );
 
     }catch(error){
@@ -1069,41 +1001,24 @@ async function iniciar(){
 
 }
 
-/* ===================================
-   REALIZAR LOGIN
-=================================== */
+/* REALIZAR LOGIN */
 
-$("loginForm").addEventListener(
-
-"submit",async event=>{
+$("loginForm").addEventListener("submit",async event=>{
 
     event.preventDefault();
 
-    if(!client) return;
-
-    if(
-        ADMIN_UID ===
-        "COLE_AQUI_O_UID_DO_ADMIN"
-    ){
-
-        mostrarLogin(
-            "Configure o UID da administradora."
-        );
-
+    if(!client){
+        mostrarLogin("Conexão indisponível. Atualize a página.");
         return;
-
     }
 
-    const email =
-    $("email").value.trim();
+    const email = $("email").value.trim();
 
-    const password =
-    $("password").value;
+    const password = $("password").value;
 
     $("loginButton").disabled = true;
 
-    $("loginButton").textContent =
-    "Entrando...";
+    $("loginButton").textContent = "Entrando...";
 
     $("loginMessage").textContent = "";
 
@@ -1111,11 +1026,8 @@ $("loginForm").addEventListener(
 
         const {data,error} =
         await client.auth.signInWithPassword({
-
             email:email,
-
             password:password
-
         });
 
         if(error) throw error;
@@ -1139,19 +1051,15 @@ $("loginForm").addEventListener(
 
 });
 
-/* ===================================
-   MOSTRAR OU OCULTAR SENHA
-=================================== */
+/* MOSTRAR OU OCULTAR SENHA */
 
 $("showPassword").onclick = ()=>{
 
     const campo = $("password");
 
-    const mostrar =
-    campo.type === "password";
+    const mostrar = campo.type === "password";
 
-    campo.type =
-    mostrar ? "text" : "password";
+    campo.type = mostrar ? "text" : "password";
 
     $("showPassword").innerHTML = mostrar
 
@@ -1163,9 +1071,7 @@ $("showPassword").onclick = ()=>{
 
 };
 
-/* ===================================
-   ENCERRAR SESSÃO
-=================================== */
+/* ENCERRAR SESSÃO */
 
 $("logoutButton").onclick = async ()=>{
 
@@ -1173,8 +1079,7 @@ $("logoutButton").onclick = async ()=>{
 
     try{
 
-        const {error} =
-        await client.auth.signOut();
+        const {error} = await client.auth.signOut();
 
         if(error) throw error;
 
@@ -1182,9 +1087,7 @@ $("logoutButton").onclick = async ()=>{
 
     }catch(error){
 
-        alert(
-            "Não foi possível encerrar a sessão."
-        );
+        alert("Não foi possível encerrar a sessão.");
 
     }finally{
 
@@ -1194,10 +1097,6 @@ $("logoutButton").onclick = async ()=>{
 
 };
 
-/* ===================================
-   INICIAR SISTEMA
-=================================== */
-
 atualizarIcones();
 
 iniciar();
@@ -1206,5 +1105,6 @@ iniciar();
 
 </body>
 </html>
+
 
 
