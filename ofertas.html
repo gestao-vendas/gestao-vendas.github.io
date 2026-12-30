@@ -1,1 +1,525 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6d28d9">
+
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<title>Ofertas - Gestão de Vendas</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#6d28d9;
+    color:#1e293b;
+    min-height:100vh;
+}
+
+header{
+    background:#6d28d9;
+    color:white;
+    padding:22px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    border-bottom:1px solid #ffffff30;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.brand-icon{
+    width:55px;
+    height:55px;
+    background:#ffffff20;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.brand-icon svg{
+    width:30px;
+    height:30px;
+}
+
+.brand h1{
+    font-size:25px;
+}
+
+.brand p{
+    color:#ede9fe;
+    font-size:13px;
+    margin-top:6px;
+}
+
+.admin-info{
+    text-align:right;
+    font-size:13px;
+}
+
+.admin-info small{
+    display:block;
+    color:#ede9fe;
+    margin-top:5px;
+}
+
+main{
+    max-width:1000px;
+    margin:auto;
+    padding:35px 20px;
+    min-height:78vh;
+}
+
+.voltar{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#ffffff20;
+    border:1px solid #ffffff40;
+    color:white;
+    padding:12px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.voltar:hover{
+    background:#ffffff40;
+}
+
+.welcome{
+    color:white;
+    margin-bottom:25px;
+}
+
+.welcome h2{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.welcome p{
+    color:#ede9fe;
+    font-size:14px;
+}
+
+.modules{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+}
+
+.module{
+    background:white;
+    border-radius:15px;
+    border-top:5px solid var(--color);
+    padding:30px 20px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    box-shadow:0 5px 15px #0002;
+    transition:.2s;
+}
+
+.module:hover{
+    transform:translateY(-5px);
+}
+
+.module-icon{
+    width:75px;
+    height:75px;
+    border-radius:18px;
+    background:var(--light);
+    color:var(--color);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+.module-icon svg{
+    width:38px;
+    height:38px;
+}
+
+.module h3{
+    font-size:18px;
+    color:var(--color);
+    margin-bottom:12px;
+}
+
+.module p{
+    font-size:13px;
+    line-height:1.6;
+    color:#64748b;
+    margin-bottom:25px;
+    flex:1;
+}
+
+.module a{
+    width:100%;
+    padding:13px;
+    background:var(--color);
+    color:var(--text,white);
+    border-radius:8px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+}
+
+.module a:hover{
+    filter:brightness(.9);
+}
+
+.module a svg{
+    width:16px;
+    height:16px;
+}
+
+.cadastrar{
+    --color:#9333ea;
+    --light:#f3e8ff;
+}
+
+.editar{
+    --color:#2563eb;
+    --light:#dbeafe;
+}
+
+.localizar{
+    --color:#facc15;
+    --light:#fef9c3;
+    --text:#422006;
+}
+
+.localizar h3,
+.localizar .module-icon{
+    color:#a16207;
+}
+
+.excluir{
+    --color:#ea580c;
+    --light:#ffedd5;
+}
+
+footer{
+    background:#6d28d9;
+    color:#ede9fe;
+    padding:22px;
+    text-align:center;
+    font-size:12px;
+    line-height:1.8;
+    border-top:1px solid #ffffff30;
+}
+
+footer strong{
+    color:white;
+}
+
+#loading{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+@media(max-width:500px){
+
+    .modules{
+        gap:12px;
+    }
+
+    .module{
+        padding:20px 10px;
+    }
+
+    .module h3{
+        font-size:15px;
+    }
+
+    .module p{
+        font-size:12px;
+    }
+
+    .module-icon{
+        width:58px;
+        height:58px;
+    }
+
+    .module-icon svg{
+        width:30px;
+        height:30px;
+    }
+
+    .brand h1{
+        font-size:20px;
+    }
+
+    .admin-info{
+        text-align:left;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+    Verificando acesso...
+</div>
+
+<div id="conteudo" hidden>
+
+<header>
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i data-lucide="tags"></i>
+        </div>
+
+        <div>
+            <h1>Ofertas</h1>
+            <p>Sistema de Gestão Minhas Vendas</p>
+        </div>
+
+    </div>
+
+    <div class="admin-info">
+
+        <strong>
+            Suzana Conceição Enrique Bordim
+        </strong>
+
+        <small>Administradora</small>
+
+    </div>
+
+</header>
+
+<main>
+
+    <a href="index.html" class="voltar">
+        <i data-lucide="arrow-left"></i>
+        Voltar ao painel
+    </a>
+
+    <div class="welcome">
+
+        <h2>Gerenciamento de Ofertas</h2>
+
+        <p>Selecione a operação desejada.</p>
+
+    </div>
+
+    <div class="modules">
+
+        <!-- CADASTRAR OFERTA -->
+
+        <div class="module cadastrar">
+
+            <div class="module-icon">
+                <i data-lucide="plus-circle"></i>
+            </div>
+
+            <h3>Cadastrar Oferta</h3>
+
+            <p>
+                Registrar novas ofertas,
+                promoções, descontos e validade.
+            </p>
+
+            <a href="cadastro-ofertas.html">
+                Acessar
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- EDITAR OFERTA -->
+
+        <div class="module editar">
+
+            <div class="module-icon">
+                <i data-lucide="pencil"></i>
+            </div>
+
+            <h3>Editar Oferta</h3>
+
+            <p>
+                Atualizar valores, descontos
+                e informações das ofertas.
+            </p>
+
+            <a href="editar-ofertas.html">
+                Acessar
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- LOCALIZAR OFERTA -->
+
+        <div class="module localizar">
+
+            <div class="module-icon">
+                <i data-lucide="search"></i>
+            </div>
+
+            <h3>Localizar Oferta</h3>
+
+            <p>
+                Pesquisar e consultar
+                as ofertas cadastradas.
+            </p>
+
+            <a href="localizar-ofertas.html">
+                Acessar
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- EXCLUIR OFERTA -->
+
+        <div class="module excluir">
+
+            <div class="module-icon">
+                <i data-lucide="trash-2"></i>
+            </div>
+
+            <h3>Excluir Oferta</h3>
+
+            <p>
+                Localizar e excluir registros
+                de ofertas cadastradas.
+            </p>
+
+            <a href="excluir-ofertas.html">
+                Acessar
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <strong>Gestão de Vendas</strong>
+
+    <p>Sistema de Gestão Minhas Vendas</p>
+
+    <p>Suzana Conceição Enrique Bordim</p>
+
+    <p>Área de acesso administrativo</p>
+
+</footer>
+
+</div>
+
+<script>
+
+const SUPABASE_URL =
+"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
+
+const ADMIN_UID =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
+
+async function verificarAcesso(){
+
+    try{
+
+        const client = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        const {data,error} =
+        await client.auth.getUser();
+
+        if(error || !data.user ||
+           data.user.id !== ADMIN_UID){
+
+            window.location.replace("index.html");
+
+            return;
+
+        }
+
+        document.getElementById("loading").hidden = true;
+
+        document.getElementById("conteudo").hidden = false;
+
+        if(window.lucide){
+            lucide.createIcons();
+        }
+
+        client.auth.onAuthStateChange((event,session)=>{
+
+            if(!session || session.user.id !== ADMIN_UID){
+
+                document.getElementById("conteudo").hidden = true;
+
+                window.location.replace("index.html");
+
+            }
+
+        });
+
+    }catch(error){
+
+        document.getElementById("loading").textContent =
+        "Não foi possível verificar o acesso. Atualize a página.";
+
+    }
+
+}
+
+verificarAcesso();
+
+</script>
+
+</body>
+</html>
+
