@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Compromissos</title>
+
+<link rel="apple-touch-icon"
+href="apple-touch-icon.png">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #a21caf;
+    color: #334155;
+    min-height: 100vh;
+}
+
+header {
+    color: white;
+    background: #a21caf;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #ffffff30;
+}
+
+header h1 {
+    font-size: 23px;
+}
+
+.voltar {
+    text-decoration: none;
+    color: white;
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+main {
+    max-width: 760px;
+    margin: auto;
+    padding: 30px 18px;
+}
+
+.painel {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.total {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background: white;
+    color: #334155;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #9333ea;
+    box-shadow: 0 0 0 3px #f3e8ff;
+}
+
+.registro {
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #9333ea;
+    background: #fafafa;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+}
+
+.registro h3 {
+    color: #86198f;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.registro p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 4px 0;
+}
+
+.pendente {
+    border-left-color: #ea580c;
+}
+
+.concluido {
+    border-left-color: #16a34a;
+}
+
+.cancelado {
+    border-left-color: #dc2626;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.editar {
+    background: #2563eb;
+    margin-top: 12px;
+}
+
+.excluir {
+    background: #dc2626;
+    margin-top: 12px;
+}
+
+.salvar {
+    background: #9333ea;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.cancelar {
+    background: #64748b;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.mensagem {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+#loading {
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+@media(max-width: 500px) {
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    .painel {
+        padding: 18px;
+    }
+
+    .campos {
+        gap: 15px;
+    }
+
+    input, select {
+        padding: 10px;
+    }
+
+    label {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<p id="loading">
+    Verificando acesso...
+</p>
+
+<div id="conteudo" hidden>
+
+<header>
+
+    <h1 id="tituloPagina">
+        Compromissos
+    </h1>
+
+    <a href="compromissos.html" class="voltar">
+        ← Voltar
+    </a>
+
+</header>
+
+<main>
+
+<!-- PESQUISA -->
+
+<section class="painel">
+
+    <div class="campos">
+
+        <div class="total">
+
+            <label for="busca">
+                Buscar compromisso
+            </label>
+
+            <input type="search"
+                   id="busca"
+                   placeholder="Digite o nome ou local">
+
+        </div>
+
+        <div>
+
+            <label for="filtroData">
+                Data do compromisso
+            </label>
+
+            <input type="date"
+                   id="filtroData">
+
+        </div>
+
+        <div>
+
+            <label for="filtroSituacao">
+                Situação
+            </label>
+
+            <select id="filtroSituacao">
+
+                <option value="">Todas</option>
+
+                <option value="pendente">
+                    Pendentes
+                </option>
+
+                <option value="concluido">
+                    Concluídos
+                </option>
+
+                <option value="cancelado">
+                    Cancelados
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <p id="mensagemLista"
+       class="mensagem"
+       role="status"></p>
+
+    <div id="lista"></div>
+
+</section>
+
+<!-- FORMULÁRIO DE EDIÇÃO -->
+
+<section class="painel"
+         id="painelEdicao"
+         hidden>
+
+<form id="formulario">
+
+    <div class="campos">
+
+        <div class="total">
+
+            <label for="nome">
+                Nome do compromisso
+            </label>
+
+            <input type="text"
+                   id="nome"
+                   maxlength="180"
+                   required>
+
+        </div>
+
+        <div>
+
+            <label for="dataInicial">
+                Data inicial
+            </label>
+
+            <input type="date"
+                   id="dataInicial"
+                   required>
+
+        </div>
+
+        <div>
+
+            <label for="dataFinal">
+                Data final
+            </label>
+
+            <input type="date"
+                   id="dataFinal"
+                   required>
+
+        </div>
+
+        <div>
+
+            <label for="horarioInicial">
+                Horário inicial
+            </label>
+
+            <input type="time"
+                   id="horarioInicial"
+                   required>
+
+        </div>
+
+        <div>
+
+            <label for="horarioFinal">
+                Horário final
+            </label>
+
+            <input type="time"
+                   id="horarioFinal"
+                   required>
+
+        </div>
+
+        <div class="total">
+
+            <label for="local">
+                Local
+            </label>
+
+            <input type="text"
+                   id="local"
+                   required>
+
+        </div>
+
+        <div class="total">
+
+            <label for="situacao">
+                Situação
+            </label>
+
+            <select id="situacao">
+
+                <option value="pendente">
+                    Pendente
+                </option>
+
+                <option value="concluido">
+                    Concluído
+                </option>
+
+                <option value="cancelado">
+                    Cancelado
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <button type="submit"
+            class="salvar"
+            id="botaoSalvar">
+
+        Salvar alterações
+
+    </button>
+
+    <button type="button"
+            class="cancelar"
+            id="botaoCancelar">
+
+        Cancelar edição
+
+    </button>
+
+    <p id="mensagemEdicao"
+       class="mensagem"
+       role="status"></p>
+
+</form>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+
+/* CONEXÃO SUPABASE */
+
+const SUPABASE_URL =
+"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
+
+const ADMIN_UID =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
+
+const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+/* IDENTIFICAR PÁGINA */
+
+const arquivo =
+    location.pathname.split("/").pop();
+
+const modos = {
+
+    "editar-compromissos.html": "editar",
+
+    "localizar-compromissos.html": "localizar",
+
+    "excluir-compromissos.html": "excluir"
+
+};
+
+const modo = modos[arquivo];
+
+const titulos = {
+
+    editar: "Editar Compromissos",
+
+    localizar: "Localizar Compromissos",
+
+    excluir: "Excluir Compromissos"
+
+};
+
+const situacoes = {
+
+    pendente: "Pendente",
+
+    concluido: "Concluído",
+
+    cancelado: "Cancelado"
+
+};
+
+let registros = [];
+
+let idSelecionado = null;
+
+let salvando = false;
+
+/* FORMATAR DATA */
+
+function dataBR(data) {
+
+    if (!data) return "Não informada";
+
+    return data.split("-").reverse().join("/");
+
+}
+
+/* FORMATAR HORÁRIO */
+
+function horaBR(hora) {
+
+    return hora
+        ? hora.slice(0, 5)
+        : "Não informado";
+
+}
+
+/* CARREGAR COMPROMISSOS */
+
+async function carregarCompromissos() {
+
+    $("mensagemLista").textContent =
+        "Carregando compromissos...";
+
+    try {
+
+        const todos = [];
+
+        let inicio = 0;
+
+        while (true) {
+
+            const { data, error } = await client
+
+                .from("compromissos")
+
+                .select("*")
+
+                .order("data_compromisso")
+
+                .order("horario", {
+                    nullsFirst: false
+                })
+
+                .order("id")
+
+                .range(inicio, inicio + 499);
+
+            if (error) throw error;
+
+            todos.push(...data);
+
+            if (data.length < 500) break;
+
+            inicio += 500;
+
+        }
+
+        registros = todos;
+
+        exibirRegistros();
+
+    } catch (error) {
+
+        console.error(error);
+
+        $("mensagemLista").textContent =
+            "Erro ao carregar os compromissos.";
+
+    }
+
+}
+
+/* EXIBIR COMPROMISSOS */
+
+function exibirRegistros() {
+
+    const busca =
+        $("busca").value.trim().toLowerCase();
+
+    const data =
+        $("filtroData").value;
+
+    const situacao =
+        $("filtroSituacao").value;
+
+    const resultados = registros.filter(item => {
+
+        const texto = [
+
+            item.titulo,
+
+            item.local || ""
+
+        ].join(" ").toLowerCase();
+
+        const correspondeNome =
+            texto.includes(busca);
+
+        const correspondeData =
+            !data ||
+            (
+                item.data_compromisso <= data &&
+                (item.data_final || item.data_compromisso) >= data
+            );
+
+        const correspondeSituacao =
+            !situacao ||
+            item.situacao === situacao;
+
+        return correspondeNome &&
+               correspondeData &&
+               correspondeSituacao;
+
+    });
+
+    $("lista").replaceChildren();
+
+    $("mensagemLista").textContent =
+        resultados.length
+        ? resultados.length + " compromisso(s) encontrado(s)."
+        : "Nenhum compromisso encontrado.";
+
+    for (const item of resultados) {
+
+        const card = document.createElement("article");
+
+        card.className =
+            "registro " + item.situacao;
+
+        const titulo = document.createElement("h3");
+
+        titulo.textContent = item.titulo;
+
+        card.append(titulo);
+
+        const campos = [
+
+            ["Data inicial", dataBR(item.data_compromisso)],
+
+            ["Data final", dataBR(item.data_final)],
+
+            ["Horário inicial", horaBR(item.horario)],
+
+            ["Horário final", horaBR(item.horario_final)],
+
+            ["Local", item.local || "Não informado"],
+
+            ["Situação", situacoes[item.situacao] || item.situacao]
+
+        ];
+
+        for (const [nome, valor] of campos) {
+
+            const linha =
+                document.createElement("p");
+
+            const rotulo =
+                document.createElement("strong");
+
+            rotulo.textContent = nome + ": ";
+
+            linha.append(
+                rotulo,
+                document.createTextNode(valor)
+            );
+
+            card.append(linha);
+
+        }
+
+        /* BOTÃO EDITAR */
+
+        if (modo === "editar") {
+
+            const botao =
+                document.createElement("button");
+
+            botao.className = "editar";
+
+            botao.textContent = "Editar";
+
+            botao.onclick = () =>
+                selecionarCompromisso(item);
+
+            card.append(botao);
+
+        }
+
+        /* BOTÃO EXCLUIR */
+
+        if (modo === "excluir") {
+
+            const botao =
+                document.createElement("button");
+
+            botao.className = "excluir";
+
+            botao.textContent = "Excluir";
+
+            botao.onclick = () =>
+                excluirCompromisso(item, botao);
+
+            card.append(botao);
+
+        }
+
+        $("lista").append(card);
+
+    }
+
+}
+
+/* SELECIONAR PARA EDIÇÃO */
+
+function selecionarCompromisso(item) {
+
+    if (salvando) return;
+
+    idSelecionado = item.id;
+
+    $("nome").value =
+        item.titulo;
+
+    $("dataInicial").value =
+        item.data_compromisso;
+
+    $("dataFinal").value =
+        item.data_final || item.data_compromisso;
+
+    $("dataFinal").min =
+        item.data_compromisso;
+
+    $("horarioInicial").value =
+        item.horario
+        ? item.horario.slice(0, 5)
+        : "";
+
+    $("horarioFinal").value =
+        item.horario_final
+        ? item.horario_final.slice(0, 5)
+        : "";
+
+    $("local").value =
+        item.local || "";
+
+    $("situacao").value =
+        item.situacao;
+
+    $("mensagemEdicao").textContent = "";
+
+    $("painelEdicao").hidden = false;
+
+    $("painelEdicao").scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+}
+
+/* AJUSTAR DATA FINAL */
+
+$("dataInicial").addEventListener(
+    "change",
+    () => {
+
+        $("dataFinal").min =
+            $("dataInicial").value;
+
+        if (
+            $("dataFinal").value <
+            $("dataInicial").value
+        ) {
+
+            $("dataFinal").value =
+                $("dataInicial").value;
+
+        }
+
+    }
+);
+
+/* SALVAR EDIÇÃO */
+
+$("formulario").addEventListener(
+
+    "submit",
+
+    async event => {
+
+        event.preventDefault();
+
+        if (
+            modo !== "editar" ||
+            !idSelecionado ||
+            salvando
+        ) return;
+
+        const nome =
+            $("nome").value.trim();
+
+        const dataInicial =
+            $("dataInicial").value;
+
+        const dataFinal =
+            $("dataFinal").value;
+
+        const horarioInicial =
+            $("horarioInicial").value;
+
+        const horarioFinal =
+            $("horarioFinal").value;
+
+        const local =
+            $("local").value.trim();
+
+        const situacao =
+            $("situacao").value;
+
+        if (!nome || !local) {
+
+            $("mensagemEdicao").style.color =
+                "#dc2626";
+
+            $("mensagemEdicao").textContent =
+                "Preencha todos os campos.";
+
+            return;
+
+        }
+
+        if (
+            dataFinal < dataInicial ||
+            (
+                dataInicial === dataFinal &&
+                horarioFinal <= horarioInicial
+            )
+        ) {
+
+            $("mensagemEdicao").style.color =
+                "#dc2626";
+
+            $("mensagemEdicao").textContent =
+                "A data e o horário final devem ser posteriores ao início.";
+
+            return;
+
+        }
+
+        salvando = true;
+
+        $("botaoSalvar").disabled = true;
+
+        $("botaoCancelar").disabled = true;
+
+        try {
+
+            const { data, error } = await client
+
+                .from("compromissos")
+
+                .update({
+
+                    titulo: nome,
+
+                    data_compromisso: dataInicial,
+
+                    data_final: dataFinal,
+
+                    horario: horarioInicial,
+
+                    horario_final: horarioFinal,
+
+                    local: local,
+
+                    situacao: situacao
+
+                })
+
+                .eq("id", idSelecionado)
+
+                .select("id");
+
+            if (error || !data?.length) {
+
+                throw error ||
+                    new Error("Registro não atualizado.");
+
+            }
+
+            idSelecionado = null;
+
+            $("painelEdicao").hidden = true;
+
+            await carregarCompromissos();
+
+            alert("Compromisso atualizado com sucesso!");
+
+        } catch (error) {
+
+            console.error(error);
+
+            $("mensagemEdicao").style.color =
+                "#dc2626";
+
+            $("mensagemEdicao").textContent =
+                "Não foi possível salvar as alterações.";
+
+        } finally {
+
+            salvando = false;
+
+            $("botaoSalvar").disabled = false;
+
+            $("botaoCancelar").disabled = false;
+
+        }
+
+    }
+
+);
+
+/* CANCELAR EDIÇÃO */
+
+$("botaoCancelar").onclick = () => {
+
+    if (salvando) return;
+
+    idSelecionado = null;
+
+    $("painelEdicao").hidden = true;
+
+    $("formulario").reset();
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+};
+
+/* EXCLUIR COMPROMISSO */
+
+async function excluirCompromisso(item, botao) {
+
+    if (modo !== "excluir") return;
+
+    const confirmar = confirm(
+
+        "Deseja excluir definitivamente o compromisso?\n\n" +
+
+        item.titulo
+
+    );
+
+    if (!confirmar) return;
+
+    botao.disabled = true;
+
+    try {
+
+        const { data, error } = await client
+
+            .from("compromissos")
+
+            .delete()
+
+            .eq("id", item.id)
+
+            .select("id");
+
+        if (error || !data?.length) {
+
+            throw error ||
+                new Error("Registro não excluído.");
+
+        }
+
+        await carregarCompromissos();
+
+        alert("Compromisso excluído com sucesso!");
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Não foi possível excluir o compromisso.");
+
+        botao.disabled = false;
+
+    }
+
+}
+
+/* FILTROS DE PESQUISA */
+
+$("busca").addEventListener(
+
+    "input",
+
+    exibirRegistros
+
+);
+
+$("filtroData").addEventListener(
+
+    "change",
+
+    exibirRegistros
+
+);
+
+$("filtroSituacao").addEventListener(
+
+    "change",
+
+    exibirRegistros
+
+);
+
+/* VERIFICAR ACESSO */
+
+async function iniciar() {
+
+    try {
+
+        if (!modo) {
+
+            $("loading").textContent =
+                "Nome do arquivo HTML incorreto.";
+
+            return;
+
+        }
+
+        const { data, error } =
+            await client.auth.getUser();
+
+        if (
+
+            error ||
+
+            data.user?.id !== ADMIN_UID
+
+        ) {
+
+            location.replace("index.html");
+
+            return;
+
+        }
+
+        $("tituloPagina").textContent =
+            titulos[modo];
+
+        document.title =
+            titulos[modo];
+
+        $("loading").hidden = true;
+
+        $("conteudo").hidden = false;
+
+        client.auth.onAuthStateChange(
+            (event, session) => {
+
+                if (
+                    !session ||
+                    session.user.id !== ADMIN_UID
+                ) {
+
+                    location.replace("index.html");
+
+                }
+
+            }
+        );
+
+        await carregarCompromissos();
+
+    } catch (error) {
+
+        $("loading").textContent =
+            "Não foi possível conectar ao sistema.";
+
+    }
+
+}
+
+iniciar();
+
+</script>
+
+</body>
+</html>
