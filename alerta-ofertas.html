@@ -275,35 +275,6 @@ button svg {
     margin-top: 15px;
 }
 
-.sequencia {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 10px;
-    padding: 18px;
-    margin-top: 20px;
-}
-
-.sequencia h3 {
-    color: #166534;
-    font-size: 17px;
-    margin-top: 0;
-}
-
-.barra {
-    background: #e5e7eb;
-    height: 10px;
-    border-radius: 10px;
-    overflow: hidden;
-    margin: 15px 0;
-}
-
-.progresso {
-    height: 100%;
-    width: 0;
-    background: #16a34a;
-    transition: width .3s;
-}
-
 .aviso {
     font-size: 12px;
     color: #666;
@@ -321,7 +292,7 @@ button svg {
     line-height: 1.6;
 }
 
-/* ALERTAS DE ENVIO DA OFERTA */
+/* ALERTAS DE OFERTAS */
 
 .alerta-oferta {
     padding: 15px;
@@ -361,10 +332,126 @@ button svg {
     font-size: 15px;
 }
 
+/* NOVO PAINEL DE ENVIO SEQUENCIAL */
+
+.sequencia {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.sequencia-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sequencia-topo h3 {
+    color: #166534;
+    font-size: 16px;
+    margin: 0;
+}
+
+.contador-sequencia {
+    font-size: 12px;
+    font-weight: bold;
+    color: #166534;
+}
+
+.barra {
+    background: #d1d5db;
+    height: 7px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 14px 0;
+}
+
+.progresso {
+    height: 100%;
+    width: 0;
+    background: #16a34a;
+    transition: width .3s;
+}
+
+.cliente-sequencia {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0 15px;
+}
+
+.icone-whatsapp {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.icone-whatsapp svg {
+    width: 24px;
+    height: 24px;
+}
+
+.nome-atual {
+    font-size: 15px;
+    font-weight: bold;
+    color: #14532d;
+    overflow-wrap: anywhere;
+}
+
+.situacao-atual {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.botao-principal {
+    width: 100%;
+    padding: 14px;
+    background: #16a34a;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.botao-principal:hover:not(:disabled) {
+    background: #15803d;
+}
+
+.resumo-sequencia {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 12px;
+}
+
 #status {
     font-size: 13px;
     line-height: 1.6;
     overflow-wrap: anywhere;
+}
+
+.status-sucesso {
+    color: #166534;
+    background: #dcfce7;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.status-erro {
+    color: #991b1b;
+    background: #fef2f2;
+    padding: 12px;
+    border-radius: 7px;
 }
 
 #loading {
@@ -393,6 +480,14 @@ button svg {
 
     .cliente {
         flex-wrap: wrap;
+    }
+
+    .sequencia {
+        padding: 14px;
+    }
+
+    .nome-atual {
+        font-size: 14px;
     }
 
 }
@@ -430,8 +525,12 @@ button svg {
 
         </div>
 
-        <a href="index.html" class="voltar">
+        <a href="index.html"
+            class="voltar"
+            id="voltar">
+
             ← Voltar
+
         </a>
 
     </div>
@@ -474,8 +573,6 @@ button svg {
     </select>
 
     <p id="quantidadeOfertas" class="aviso"></p>
-
-    <!-- NOVO ALERTA DE ENVIO -->
 
     <div id="alertaOferta"
         class="alerta-oferta"
@@ -529,8 +626,10 @@ button svg {
         readonly></textarea>
 
     <p class="aviso">
+
         A mensagem será personalizada automaticamente
         com o primeiro nome de cada cliente.
+
     </p>
 
 </section>
@@ -600,8 +699,6 @@ button svg {
     <input id="busca"
         placeholder="Digite o nome do cliente">
 
-    <!-- NOVO FILTRO DE CLIENTES -->
-
     <label for="filtroSituacao">
         Situação do envio
     </label>
@@ -666,15 +763,24 @@ button svg {
 
     </button>
 
-    <!-- ENVIO SEQUENCIAL -->
+    <!-- NOVO PAINEL COM BOTÃO ÚNICO -->
 
     <div id="painelSequencia"
         class="sequencia"
         hidden>
 
-        <h3>Envio sequencial de ofertas</h3>
+        <div class="sequencia-topo">
 
-        <p id="andamento"></p>
+            <h3>Envio sequencial</h3>
+
+            <span id="contadorSequencia"
+                class="contador-sequencia">
+
+                0 de 0
+
+            </span>
+
+        </div>
 
         <div class="barra">
 
@@ -683,49 +789,47 @@ button svg {
 
         </div>
 
-        <p id="clienteAtual"></p>
+        <div class="cliente-sequencia">
+
+            <div class="icone-whatsapp">
+
+                <i data-lucide="message-circle"></i>
+
+            </div>
+
+            <div class="dados">
+
+                <div id="clienteAtual"
+                    class="nome-atual"></div>
+
+                <div id="situacaoAtual"
+                    class="situacao-atual"></div>
+
+            </div>
+
+        </div>
 
         <button type="button"
-            class="verde largo"
-            id="abrirWhatsApp">
+            class="botao-principal"
+            id="acaoPrincipal">
 
-            <i data-lucide="message-circle"></i>
+            <i data-lucide="check-check"></i>
 
-            Abrir WhatsApp
+            Confirmar e avançar
 
         </button>
 
-        <button type="button"
-            class="azul largo"
-            id="confirmarEnvio">
+        <div class="resumo-sequencia">
 
-            Confirmar envio e abrir próximo
+            <span id="resumoEnviados">
+                Enviados: 0
+            </span>
 
-        </button>
+            <span id="resumoPendentes">
+                Restantes: 0
+            </span>
 
-        <button type="button"
-            class="laranja largo"
-            id="pularCliente">
-
-            Pular cliente
-
-        </button>
-
-        <button type="button"
-            class="cinza largo"
-            id="encerrar">
-
-            Encerrar sequência
-
-        </button>
-
-        <p class="aviso">
-
-            Envie a mensagem no WhatsApp e retorne
-            à plataforma. Confirme o envio para
-            abrir a conversa do próximo cliente.
-
-        </p>
+        </div>
 
     </div>
 
@@ -880,9 +984,21 @@ function telefoneWhatsApp(numero) {
 
 }
 
-function status(texto) {
+function status(texto,tipo="") {
 
     $("status").textContent = texto;
+
+    $("status").className =
+
+        tipo === "sucesso"
+
+        ? "status-sucesso"
+
+        : tipo === "erro"
+
+        ? "status-erro"
+
+        : "";
 
 }
 
@@ -968,7 +1084,9 @@ function salvarLocal(chave,valor) {
         status(
 
             "Não foi possível salvar o andamento " +
-            "neste navegador."
+            "neste navegador.",
+
+            "erro"
 
         );
 
@@ -1046,13 +1164,17 @@ function restaurarEstado() {
 
             sequencia.indice < 0 ||
 
-            sequencia.indice > sequencia.ids.length
+            sequencia.indice >= sequencia.ids.length
 
         )
 
     ) {
 
         sequencia = null;
+
+        selecionados.clear();
+
+        salvarEstado();
 
     }
 
@@ -1061,8 +1183,6 @@ function restaurarEstado() {
         clientes.map(c=>c.id)
 
     );
-
-    // Restaurar apenas clientes ainda pendentes
 
     selecionados = new Set(
 
@@ -1074,19 +1194,6 @@ function restaurarEstado() {
         )
 
     );
-
-    if(
-
-        sequencia &&
-        sequencia.indice >= sequencia.ids.length
-
-    ) {
-
-        selecionados.clear();
-
-        salvarEstado();
-
-    }
 
 }
 
@@ -1324,7 +1431,7 @@ function clientesPendentes() {
 }
 
 // ========================================
-// NOVO: ALERTA DE OFERTA JÁ ENVIADA
+// ALERTA DE OFERTA JÁ ENVIADA
 // ========================================
 
 function atualizarAlertaOferta() {
@@ -1481,9 +1588,6 @@ function selecionarOferta(notificar=false) {
 
     );
 
-    // Exibir somente pendentes quando houver
-    // histórico e ainda existirem destinatários.
-
     if(
 
         Object.keys(confirmados).length > 0 &&
@@ -1501,9 +1605,6 @@ function selecionarOferta(notificar=false) {
     }
 
     renderizar();
-
-    // Mensagem ao selecionar uma oferta
-    // que já possui histórico de envio.
 
     if(
 
@@ -1590,8 +1691,6 @@ function atualizarIndicadores() {
         pendentes.map(c=>c.id)
 
     );
-
-    // Impedir seleção de clientes já enviados
 
     selecionados = new Set(
 
@@ -1760,8 +1859,6 @@ function renderizarClientes() {
 
             !jaEnviado && selecionados.has(c.id);
 
-        // BLOQUEAR CLIENTES QUE JÁ RECEBERAM
-
         check.disabled =
 
             jaEnviado ||
@@ -1847,8 +1944,6 @@ function renderizarClientes() {
 
         dados.append(nome,numero,situacao);
 
-        // Exibir data do envio confirmado
-
         if(jaEnviado) {
 
             const data = new Date(confirmados[c.id]);
@@ -1891,8 +1986,6 @@ function renderizarClientes() {
 
             : "Enviar";
 
-        // Bloquear reenvio individual
-
         botao.disabled =
 
             jaEnviado ||
@@ -1902,19 +1995,7 @@ function renderizarClientes() {
 
         botao.onclick = ()=>{
 
-            if(confirmados[c.id]) {
-
-                alert(
-
-                    "Esta oferta já possui envio " +
-
-                    "confirmado para este cliente."
-
-                );
-
-                return;
-
-            }
+            if(confirmados[c.id]) return;
 
             iniciarSequencia([c.id]);
 
@@ -1941,17 +2022,15 @@ function iniciarSequencia(ids) {
         status(
 
             "Esta oferta não está vigente. " +
+            "Atualize a lista.",
 
-            "Atualize a lista."
+            "erro"
 
         );
 
         return;
 
     }
-
-    // Somente clientes pendentes podem
-    // entrar na sequência.
 
     const permitidos = new Set(
 
@@ -1967,11 +2046,7 @@ function iniciarSequencia(ids) {
 
     if(!fila.length) {
 
-        status(
-
-            "Nenhum cliente pendente selecionado."
-
-        );
+        status("Nenhum cliente pendente selecionado.");
 
         return;
 
@@ -2032,7 +2107,7 @@ function obterClienteAtual() {
 }
 
 // ========================================
-// PAINEL DA SEQUÊNCIA
+// NOVO PAINEL COM BOTÃO ADAPTATIVO
 // ========================================
 
 function renderizarSequencia() {
@@ -2057,73 +2132,105 @@ function renderizarSequencia() {
 
         : 0;
 
-    $("progresso").style.width = percentual+"%";
-
-    $("andamento").textContent =
-
-        "Processados: " +
-        concluidos + " de " + total +
-
-        " | Enviados: " +
-        sequencia.enviados +
-
-        " | Pulados: " +
-        sequencia.pulados;
-
-    const finalizado = sequencia.indice >= total;
-
     const atual = obterClienteAtual();
 
-    $("clienteAtual").textContent = finalizado
+    $("progresso").style.width = percentual+"%";
 
-        ? "✓ Sequência concluída!"
+    $("contadorSequencia").textContent =
 
-        : atual
+        Math.min(sequencia.indice+1,total) +
 
-        ? "Cliente " +
-          (sequencia.indice+1) +
-          " de " + total +
-          ": " + atual.nome_completo
+        " de " + total;
 
-        : "Cliente indisponível ou sem autorização.";
+    $("resumoEnviados").textContent =
 
-    $("abrirWhatsApp").hidden = finalizado;
+        "Enviados: " + sequencia.enviados;
 
-    $("confirmarEnvio").hidden = finalizado;
+    $("resumoPendentes").textContent =
 
-    $("pularCliente").hidden = finalizado;
+        "Restantes: " + (total-concluidos);
 
-    $("abrirWhatsApp").disabled =
+    $("clienteAtual").textContent = atual
 
-        !atual ||
-        !!confirmados[atual?.id] ||
-        ocupado ||
-        !ofertaVigente(ofertaAtual);
+        ? atual.nome_completo
 
-    $("confirmarEnvio").disabled =
+        : "Cliente indisponível";
 
-        !atual ||
-        !!confirmados[atual?.id] ||
-        !sequencia.aberto ||
-        ocupado;
+    const botao = $("acaoPrincipal");
 
-    $("pularCliente").disabled = ocupado;
+    botao.disabled = ocupado;
 
-    $("encerrar").disabled = ocupado;
+    if(ocupado) {
 
-    $("encerrar").textContent = finalizado
+        $("situacaoAtual").textContent =
 
-        ? "Finalizar sequência"
+            "Preparando conversa...";
 
-        : "Encerrar sequência";
+        botao.innerHTML =
 
-    $("confirmarEnvio").textContent =
+            '<i data-lucide="loader-circle"></i>' +
 
-        sequencia.indice === total-1
+            ' Aguarde...';
 
-        ? "Confirmar último envio"
+        return;
 
-        : "Confirmar envio e abrir próximo";
+    }
+
+    if(!atual || confirmados[atual.id]) {
+
+        $("situacaoAtual").textContent =
+
+            "Cliente indisponível ou já confirmado.";
+
+        botao.innerHTML =
+
+            '<i data-lucide="arrow-right"></i>' +
+
+            ' Continuar sequência';
+
+        return;
+
+    }
+
+    if(sequencia.aberto) {
+
+        $("situacaoAtual").textContent =
+
+            "Confirme somente após enviar a mensagem.";
+
+        botao.innerHTML =
+
+            '<i data-lucide="check-check"></i>' +
+
+            (
+
+                sequencia.indice === total-1
+
+                ? ' Confirmar e finalizar'
+
+                : ' Confirmar e avançar'
+
+            );
+
+    } else {
+
+        $("situacaoAtual").textContent =
+
+            ofertaVigente(ofertaAtual)
+
+            ? "Aguardando abertura do WhatsApp."
+
+            : "Oferta não está mais vigente.";
+
+        botao.innerHTML =
+
+            '<i data-lucide="message-circle"></i>' +
+
+            ' Abrir WhatsApp';
+
+        botao.disabled = !ofertaVigente(ofertaAtual);
+
+    }
 
 }
 
@@ -2185,37 +2292,9 @@ async function abrirWhatsApp() {
 
     const atual = obterClienteAtual();
 
-    if(!atual) {
+    if(!atual || confirmados[atual.id]) {
 
-        status(
-
-            "Cliente indisponível. " +
-
-            "Clique em Pular cliente."
-
-        );
-
-        return;
-
-    }
-
-    // Proteção adicional contra reenvio
-
-    if(confirmados[atual.id]) {
-
-        sequencia.aberto = false;
-
-        salvarEstado();
-
-        renderizar();
-
-        status(
-
-            "Esta oferta já foi enviada para este cliente. " +
-
-            "Clique em Pular cliente."
-
-        );
+        avancarIndisponivel();
 
         return;
 
@@ -2225,13 +2304,17 @@ async function abrirWhatsApp() {
 
         status(
 
-            "A oferta não está vigente na data atual."
+            "A oferta não está vigente na data atual.",
+
+            "erro"
 
         );
 
         return;
 
     }
+
+    sequencia.aberto = false;
 
     const modoWeb = $("modoEnvio").value === "web";
 
@@ -2243,13 +2326,16 @@ async function abrirWhatsApp() {
 
         if(!janela) {
 
+            salvarEstado();
+
+            renderizar();
+
             status(
 
-                "O navegador bloqueou a abertura da aba. " +
+                "Permita a abertura de pop-ups " +
+                "e clique em Abrir WhatsApp.",
 
-                "Permita pop-ups para este site e clique " +
-
-                "novamente em Abrir WhatsApp."
+                "erro"
 
             );
 
@@ -2276,7 +2362,6 @@ async function abrirWhatsApp() {
             .select(
 
                 "id,nome_completo,whatsapp," +
-
                 "receber_ofertas_whatsapp"
 
             )
@@ -2316,8 +2401,9 @@ async function abrirWhatsApp() {
             status(
 
                 "Cliente sem autorização ou número válido. " +
+                "Clique em Continuar sequência.",
 
-                "Clique em Pular cliente."
+                "erro"
 
             );
 
@@ -2334,7 +2420,6 @@ async function abrirWhatsApp() {
             .select(
 
                 "id,nome_produto,valor_oferta," +
-
                 "data_inicial,data_final,ativa"
 
             )
@@ -2361,9 +2446,10 @@ async function abrirWhatsApp() {
 
             status(
 
-                "Envio bloqueado. Oferta desativada, " +
+                "Envio bloqueado. Oferta não vigente. " +
+                "Utilize Voltar para interromper.",
 
-                "encerrada ou ainda não iniciada."
+                "erro"
 
             );
 
@@ -2417,19 +2503,9 @@ async function abrirWhatsApp() {
 
             sequencia.aberto = false;
 
-            status(
-
-                "Não foi possível salvar a sequência. " +
-
-                "Verifique o armazenamento do navegador."
-
-            );
-
             return;
 
         }
-
-        // COMPUTADOR
 
         if(modoWeb) {
 
@@ -2441,9 +2517,10 @@ async function abrirWhatsApp() {
 
                 status(
 
-                    "A aba do WhatsApp foi fechada. " +
+                    "A aba do WhatsApp está indisponível. " +
+                    "Clique em Abrir WhatsApp.",
 
-                    "Clique novamente em Abrir WhatsApp."
+                    "erro"
 
                 );
 
@@ -2459,27 +2536,11 @@ async function abrirWhatsApp() {
 
             } catch {}
 
-            status(
-
-                "Conversa preparada para " +
-
-                cliente.nome_completo +
-
-                ". Envie a mensagem no WhatsApp " +
-
-                "e retorne para confirmar."
-
-            );
+            status("");
 
         } else {
 
-            // CELULAR
-
-            status(
-
-                "Envie a mensagem no WhatsApp e retorne."
-
-            );
+            status("");
 
             window.location.href = urlApp;
 
@@ -2499,7 +2560,9 @@ async function abrirWhatsApp() {
 
             "Erro ao abrir WhatsApp: " +
 
-            (error.message || String(error))
+            (error.message || String(error)),
+
+            "erro"
 
         );
 
@@ -2514,59 +2577,67 @@ async function abrirWhatsApp() {
 }
 
 // ========================================
-// DESMARCAR TODOS OS CLIENTES
-// ========================================
-
-function desmarcarTodos() {
-
-    selecionados.clear();
-
-    $("selecionarTodos").checked = false;
-
-    $("selecionarTodos").indeterminate = false;
-
-}
-
-// ========================================
-// CONCLUIR SEQUÊNCIA
+// FINALIZAÇÃO AUTOMÁTICA
 // ========================================
 
 function concluirSequencia() {
 
     if(!sequencia) return;
 
-    desmarcarTodos();
+    const enviados = sequencia.enviados;
 
-    sequencia.aberto = false;
+    const pulados = sequencia.pulados || 0;
 
-    const salvo = salvarEstado();
+    const estadoAnterior = sequencia;
+
+    sequencia = null;
+
+    selecionados.clear();
+
+    if(!salvarEstado()) {
+
+        sequencia = estadoAnterior;
+
+        renderizar();
+
+        return;
+
+    }
+
+    $("selecionarTodos").checked = false;
+
+    $("selecionarTodos").indeterminate = false;
+
+    $("painelSequencia").hidden = true;
 
     renderizar();
 
-    if(salvo) {
+    let mensagem =
 
-        status(
+        "✓ Sequência finalizada com sucesso! " +
 
-            "✓ Sequência concluída. " +
+        enviados + " envio(s) confirmado(s).";
 
-            sequencia.enviados +
+    if(pulados > 0) {
 
-            " envio(s) confirmado(s) e " +
+        mensagem +=
 
-            sequencia.pulados +
+            " " + pulados +
 
-            " cliente(s) pulado(s). " +
-
-            "Todos os clientes foram desmarcados."
-
-        );
+            " cliente(s) não processado(s).";
 
     }
+
+    mensagem +=
+
+        " Todos os clientes foram desmarcados.";
+
+    status(mensagem,"sucesso");
 
 }
 
 // ========================================
-// CONFIRMAR E ABRIR PRÓXIMO CLIENTE
+// CONFIRMAR ENVIO COM UM CLIQUE
 // ========================================
 
 function confirmarEnvio() {
@@ -2581,29 +2652,21 @@ function confirmarEnvio() {
 
     const atual = obterClienteAtual();
 
-    if(!atual) return;
+    if(!atual || confirmados[atual.id]) return;
 
-    if(confirmados[atual.id]) {
+    // Preservar estado em caso de erro
 
-        status(
+    const estadoAnterior = {
 
-            "Este cliente já possui envio confirmado."
+        ...sequencia
 
-        );
+    };
 
-        return;
+    const selecionadosAnteriores =
 
-    }
+        new Set(selecionados);
 
-    if(!confirm(
-
-        "Você confirma que enviou a mensagem para " +
-
-        atual.nome_completo + "?"
-
-    )) return;
-
-    // Registrar confirmação do envio
+    // Registrar confirmação manual
 
     confirmados[atual.id] =
 
@@ -2617,6 +2680,22 @@ function confirmarEnvio() {
 
     sequencia.aberto = false;
 
+    if(!salvarEstado()) {
+
+        delete confirmados[atual.id];
+
+        sequencia = estadoAnterior;
+
+        selecionados = selecionadosAnteriores;
+
+        renderizar();
+
+        return;
+
+    }
+
+    // Último cliente: finalizar automaticamente
+
     if(sequencia.indice >= sequencia.ids.length) {
 
         concluirSequencia();
@@ -2625,71 +2704,47 @@ function confirmarEnvio() {
 
     }
 
-    const salvo = salvarEstado();
+    // Próximo cliente
 
     renderizar();
 
-    if(!salvo) {
-
-        status(
-
-            "A confirmação não foi salva. " +
-
-            "Não foi possível avançar automaticamente."
-
-        );
-
-        return;
-
-    }
-
-    const proximo = obterClienteAtual();
-
-    if(!proximo) {
-
-        status(
-
-            "Próximo cliente indisponível. " +
-
-            "Clique em Pular cliente."
-
-        );
-
-        return;
-
-    }
-
-    status(
-
-        "Envio confirmado. Abrindo conversa de " +
-
-        proximo.nome_completo + "..."
-
-    );
+    status("");
 
     abrirWhatsApp();
 
 }
 
 // ========================================
-// PULAR CLIENTE
+// CLIENTE INDISPONÍVEL
 // ========================================
 
-function pularCliente() {
+function avancarIndisponivel() {
 
     if(!sequencia || ocupado) return;
 
-    if(sequencia.indice >= sequencia.ids.length) return;
+    const atual = obterClienteAtual();
+
+    if(atual && !confirmados[atual.id]) return;
 
     const idAtual = sequencia.ids[sequencia.indice];
 
     selecionados.delete(idAtual);
 
-    sequencia.pulados++;
+    sequencia.pulados =
+
+        (sequencia.pulados || 0) + 1;
 
     sequencia.indice++;
 
     sequencia.aberto = false;
+
+    if(!salvarEstado()) {
+
+        renderizar();
+
+        return;
+
+    }
 
     if(sequencia.indice >= sequencia.ids.length) {
 
@@ -2699,68 +2754,114 @@ function pularCliente() {
 
     }
 
-    const salvo = salvarEstado();
-
     renderizar();
 
-    if(!salvo) return;
+    // Evitar abrir repetidamente clientes inválidos
 
-    abrirWhatsApp();
+    const proximo = obterClienteAtual();
 
-}
+    if(proximo && !confirmados[proximo.id]) {
 
-// ========================================
-// FINALIZAR OU ENCERRAR SEQUÊNCIA
-// ========================================
-
-function encerrarSequencia() {
-
-    if(!sequencia || ocupado) return;
-
-    const finalizada =
-
-        sequencia.indice >= sequencia.ids.length;
-
-    if(!finalizada && !confirm(
-
-        "Encerrar a sequência atual? " +
-
-        "Os envios confirmados serão preservados."
-
-    )) return;
-
-    const enviados = sequencia.enviados;
-
-    const pulados = sequencia.pulados;
-
-    sequencia = null;
-
-    desmarcarTodos();
-
-    const salvo = salvarEstado();
-
-    renderizar();
-
-    if(salvo) {
-
-        status(
-
-            "✓ Sequência finalizada. " +
-
-            enviados + " envio(s) confirmado(s) e " +
-
-            pulados + " cliente(s) pulado(s). " +
-
-            "Todos os clientes foram desmarcados."
-
-        );
+        abrirWhatsApp();
 
     }
 
 }
 
 // ========================================
-// EVENTOS
+// AÇÃO DO BOTÃO ÚNICO
+// ========================================
+
+$("acaoPrincipal").onclick = ()=>{
+
+    if(!sequencia || ocupado) return;
+
+    if(sequencia.indice >= sequencia.ids.length) {
+
+        concluirSequencia();
+
+        return;
+
+    }
+
+    const atual = obterClienteAtual();
+
+    if(!atual || confirmados[atual.id]) {
+
+        avancarIndisponivel();
+
+        return;
+
+    }
+
+    if(sequencia.aberto) {
+
+        confirmarEnvio();
+
+    } else {
+
+        abrirWhatsApp();
+
+    }
+
+};
+
+// ========================================
+// VOLTAR E INTERROMPER SEQUÊNCIA
+// ========================================
+
+$("voltar").onclick = evento=>{
+
+    if(ocupado) {
+
+        evento.preventDefault();
+
+        return;
+
+    }
+
+    if(!sequencia) return;
+
+    evento.preventDefault();
+
+    const sair = confirm(
+
+        "Deseja voltar ao menu principal?\n\n" +
+
+        "Os envios confirmados serão preservados. " +
+
+        "Os demais clientes continuarão pendentes."
+
+    );
+
+    if(!sair) return;
+
+    const estadoAnterior = sequencia;
+
+    const selecaoAnterior = new Set(selecionados);
+
+    sequencia = null;
+
+    selecionados.clear();
+
+    if(!salvarEstado()) {
+
+        sequencia = estadoAnterior;
+
+        selecionados = selecaoAnterior;
+
+        renderizar();
+
+        return;
+
+    }
+
+    window.location.href = "index.html";
+
+};
+
+// ========================================
+// EVENTOS DA SELEÇÃO
 // ========================================
 
 $("oferta").onchange = ()=>{
@@ -2772,8 +2873,6 @@ $("oferta").onchange = ()=>{
 $("busca").oninput = renderizarClientes;
 
 $("filtroSituacao").onchange = renderizarClientes;
-
-// Selecionar exclusivamente os pendentes
 
 $("selecionarTodos").onchange = ()=>{
 
@@ -2807,7 +2906,7 @@ $("limpar").onclick = ()=>{
 
     if(sequencia || ocupado) return;
 
-    desmarcarTodos();
+    selecionados.clear();
 
     salvarEstado();
 
@@ -2827,14 +2926,6 @@ $("iniciarSequencia").onclick = ()=>{
 
 };
 
-$("abrirWhatsApp").onclick = abrirWhatsApp;
-
-$("confirmarEnvio").onclick = confirmarEnvio;
-
-$("pularCliente").onclick = pularCliente;
-
-$("encerrar").onclick = encerrarSequencia;
-
 $("modoEnvio").onchange = ()=>{
 
     salvarLocal(
@@ -2844,6 +2935,19 @@ $("modoEnvio").onchange = ()=>{
         $("modoEnvio").value
 
     );
+
+    // Se mudar de dispositivo durante a sequência,
+    // exigir nova abertura antes de confirmar.
+
+    if(sequencia && !ocupado) {
+
+        sequencia.aberto = false;
+
+        salvarEstado();
+
+        renderizar();
+
+    }
 
 };
 
@@ -2877,7 +2981,7 @@ async function atualizarDados() {
 
             sequencia = null;
 
-            desmarcarTodos();
+            selecionados.clear();
 
             salvarEstado();
 
@@ -2891,7 +2995,9 @@ async function atualizarDados() {
 
                 "A oferta não está mais vigente " +
 
-                "ou foi desativada."
+                "ou foi desativada.",
+
+                "erro"
 
             );
 
@@ -2909,7 +3015,9 @@ async function atualizarDados() {
 
         status(
 
-            "Erro ao atualizar: "+error.message
+            "Erro ao atualizar: "+error.message,
+
+            "erro"
 
         );
 
@@ -3079,6 +3187,7 @@ iniciar();
 
 </body>
 </html>
+
 
 
 
