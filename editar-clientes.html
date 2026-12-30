@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a21caf">
 
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -39,8 +38,8 @@ header {
 
 .topo {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
 }
 
@@ -64,10 +63,9 @@ h1 {
     margin: 0;
 }
 
-.subtitulo {
-    font-size: 12px;
+small {
     color: #fae8ff;
-    margin-top: 4px;
+    font-size: 12px;
 }
 
 .admin {
@@ -77,26 +75,29 @@ h1 {
 }
 
 .voltar {
-    text-decoration: none;
     color: white;
+    text-decoration: none;
     background: #ffffff20;
     border: 1px solid #ffffff30;
-    border-radius: 6px;
     padding: 7px 10px;
+    border-radius: 6px;
     font-size: 11px;
+    white-space: nowrap;
 }
 
+/* ÁREA PRINCIPAL */
+
 main {
-    max-width: 950px;
+    max-width: 850px;
     margin: 30px auto;
     padding: 0 18px;
 }
 
-.painel {
+section, form {
     background: white;
     color: #333;
-    padding: 22px;
     border-radius: 13px;
+    padding: 22px;
     margin-bottom: 20px;
     box-shadow: 0 5px 15px #00000015;
 }
@@ -109,7 +110,6 @@ h2 {
 
 label {
     display: block;
-    font-size: 13px;
     font-weight: bold;
     margin: 12px 0 6px;
 }
@@ -119,13 +119,7 @@ input, select {
     padding: 11px;
     border: 1px solid #ddd;
     border-radius: 7px;
-    font-family: inherit;
-    font-size: 14px;
-}
-
-input:focus, select:focus {
-    outline: 2px solid #d946ef;
-    outline-offset: 1px;
+    font: inherit;
 }
 
 input[readonly] {
@@ -145,12 +139,37 @@ input[type="checkbox"] {
     gap: 12px;
 }
 
+/* AUTORIZAÇÃO WHATSAPP */
+
+.consent {
+    background: #f0fdf4;
+    color: #166534;
+    padding: 14px;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.consent label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+}
+
+.consent p {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* BOTÕES */
+
 button {
     border: 0;
     border-radius: 7px;
     padding: 11px 15px;
+    background: #16a34a;
     color: white;
-    font-size: 13px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -160,116 +179,47 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.azul {
-    background: #2563eb;
-}
-
-.verde {
-    background: #16a34a;
-}
-
-.cinza {
+.secondary {
     background: #64748b;
 }
 
-.acoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
+.pesquisar {
+    background: #2563eb;
 }
 
-.cliente {
+/* RESULTADOS */
+
+.result {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 15px 0;
     border-bottom: 1px solid #eee;
+    padding: 12px 0;
 }
 
-.nome {
-    font-size: 14px;
-    font-weight: bold;
+.result button {
+    background: #2563eb;
+    flex-shrink: 0;
 }
 
-.detalhes {
-    color: #666;
-    font-size: 12px;
-    line-height: 1.7;
-    margin-top: 5px;
+.result span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
-.autorizado {
-    color: #15803d;
-    font-size: 12px;
-    margin-top: 4px;
-}
-
-.nao-autorizado {
-    color: #b45309;
-    font-size: 12px;
-    margin-top: 4px;
-}
-
-.consentimento {
-    margin-top: 18px;
-    background: #f0fdf4;
-    color: #166534;
-    border: 1px solid #bbf7d0;
-    border-radius: 9px;
-    padding: 16px;
-}
-
-.consentimento label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: normal;
+#status {
+    white-space: pre-wrap;
     line-height: 1.5;
-}
-
-.consentimento p {
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.paginacao {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
 }
 
 fieldset {
     border: 0;
     padding: 0;
     margin: 0;
-    min-width: 0;
 }
 
-#mensagem {
-    padding: 14px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    white-space: pre-wrap;
-}
-
-.sucesso {
-    background: #dcfce7;
-    color: #166534;
-}
-
-.erro {
-    background: #fee2e2;
-    color: #991b1b;
-}
-
-#loading {
-    text-align: center;
-    padding: 30px;
-}
+/* RESPONSIVIDADE PARA CELULAR E IPHONE */
 
 @media(max-width:600px) {
 
@@ -277,17 +227,100 @@ fieldset {
         font-size: 19px;
     }
 
+    section, form {
+        padding: 16px;
+    }
+
+    fieldset {
+
+        width: 100%;
+        min-width: 0;
+        min-inline-size: 0;
+        max-width: 100%;
+        overflow: hidden;
+
+    }
+
     .grid {
-        grid-template-columns: 1fr;
+
+        grid-template-columns: minmax(0, 1fr);
+
         gap: 0;
+
     }
 
-    .painel {
-        padding: 17px;
+    .grid > div,
+    #compraBox {
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+
     }
 
-    .cliente {
-        align-items: flex-start;
+    input:not([type="checkbox"]),
+    select {
+
+        display: block;
+
+        box-sizing: border-box !important;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        height: 46px;
+
+        padding: 11px;
+
+        margin: 0;
+
+        font-size: 16px;
+
+    }
+
+    input[type="date"] {
+
+        -webkit-appearance: none;
+
+        appearance: none;
+
+        -webkit-min-logical-width: 0;
+
+        background: white;
+
+        color: #333;
+
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+
+        text-align: left;
+
+        margin: 0;
+
+    }
+
+    #idade {
+
+        background: #f3f4f6;
+
+    }
+
+    .marca {
+
+        min-width: 0;
+
+        overflow-wrap: anywhere;
+
+    }
+
+    .icone, .voltar {
+
+        flex-shrink: 0;
+
     }
 
 }
@@ -297,12 +330,6 @@ fieldset {
 </head>
 
 <body>
-
-<div id="loading">
-    Verificando acesso...
-</div>
-
-<div id="app" hidden>
 
 <header>
 
@@ -315,11 +342,13 @@ fieldset {
             </div>
 
             <div>
+
                 <h1>Editar Clientes</h1>
 
-                <div class="subtitulo">
+                <small>
                     Sistema de Gestão Minhas Vendas
-                </div>
+                </small>
+
             </div>
 
         </div>
@@ -338,15 +367,23 @@ fieldset {
 
 <main>
 
+<p id="loading">
+    Verificando acesso...
+</p>
+
+<div id="app" hidden>
+
 <!-- PESQUISA -->
 
-<section class="painel">
+<section id="searchPanel">
 
-    <h2>Localizar cliente</h2>
+    <h2>Localizar cliente para edição</h2>
 
-    <label for="filtro">Pesquisar por</label>
+    <label for="filter">
+        Buscar por
+    </label>
 
-    <select id="filtro">
+    <select id="filter">
 
         <option value="nome_completo">
             Nome completo
@@ -366,85 +403,96 @@ fieldset {
 
     </select>
 
-    <label for="busca">Pesquisa</label>
+    <label for="query">
+        Pesquisa
+    </label>
 
-    <input id="busca"
+    <input id="query"
            placeholder="Digite os dados do cliente">
 
-    <div class="acoes">
+    <p>
 
         <button type="button"
-                class="azul"
-                id="pesquisar">
+                class="pesquisar"
+                id="search">
+
             Pesquisar
+
         </button>
 
-        <button type="button"
-                class="cinza"
-                id="listar">
-            Listar todos
-        </button>
+    </p>
 
-    </div>
+    <div id="results"></div>
 
-    <p id="quantidade"></p>
-
-    <div id="resultados"></div>
-
-    <div class="paginacao">
+    <p id="paginacao" hidden>
 
         <button type="button"
-                class="cinza"
-                id="anterior">
+                class="secondary"
+                id="prev">
+
             Anterior
+
         </button>
 
-        <span id="pagina">1 / 1</span>
+        <span id="page"></span>
 
         <button type="button"
-                class="cinza"
-                id="proxima">
+                class="secondary"
+                id="next">
+
             Próxima
+
         </button>
 
-    </div>
+    </p>
 
 </section>
 
-<!-- MENSAGENS -->
-
-<div id="mensagem" role="status" hidden></div>
-
 <!-- FORMULÁRIO DE EDIÇÃO -->
 
-<form id="formulario" class="painel" hidden>
+<form id="form" hidden>
 
-<fieldset id="campos">
+<fieldset id="fields">
 
-    <h2>Editar dados do cliente</h2>
+    <h2>Dados do cliente</h2>
 
-    <label for="nome">Nome completo *</label>
+    <!-- NOME -->
+
+    <label for="nome">
+        Nome completo *
+    </label>
 
     <input id="nome"
            required
-           maxlength="200">
+           maxlength="200"
+           placeholder="Nome completo do cliente">
 
-    <label for="cpf">CPF</label>
+    <!-- CPF -->
+
+    <label for="cpf">
+        CPF
+    </label>
 
     <input id="cpf"
            inputmode="numeric"
            maxlength="14"
            placeholder="000.000.000-00">
 
+    <!-- GÊNERO E DATA DE NASCIMENTO -->
+
     <div class="grid">
 
         <div>
 
-            <label for="genero">Gênero</label>
+            <label for="genero">
+                Gênero
+            </label>
 
             <select id="genero">
 
-                <option value="">Não informado</option>
+                <option value="">
+                    Não informado
+                </option>
 
                 <option>Feminino</option>
 
@@ -464,40 +512,57 @@ fieldset {
                 Data de nascimento
             </label>
 
-            <input type="date" id="nascimento">
+            <input id="nascimento"
+                   type="date">
 
         </div>
 
     </div>
 
-    <label for="idade">Idade</label>
+    <!-- IDADE -->
+
+    <label for="idade">
+        Idade
+    </label>
 
     <input id="idade" readonly>
 
-    <label for="telefone">Telefone</label>
+    <!-- TELEFONE -->
+
+    <label for="telefone">
+        Telefone
+    </label>
 
     <input id="telefone"
            type="tel"
            maxlength="15"
            placeholder="(46) 3225-0000">
 
-    <label for="celular">Celular</label>
+    <!-- CELULAR -->
+
+    <label for="celular">
+        Celular
+    </label>
 
     <input id="celular"
            type="tel"
            maxlength="15"
            placeholder="(46) 99999-0000">
 
-    <label for="whatsapp">WhatsApp</label>
+    <!-- WHATSAPP -->
+
+    <label for="whatsapp">
+        WhatsApp
+    </label>
 
     <input id="whatsapp"
            type="tel"
            maxlength="15"
            placeholder="(46) 99999-0000">
 
-    <!-- AUTORIZAÇÃO DE OFERTAS -->
+    <!-- AUTORIZAÇÃO -->
 
-    <div class="consentimento">
+    <div class="consent">
 
         <strong>
             Autorização de ofertas pelo WhatsApp
@@ -505,60 +570,70 @@ fieldset {
 
         <label>
 
-            <input type="checkbox"
-                   id="receber_ofertas_whatsapp">
+            <input id="consent"
+                   type="checkbox">
 
             Cliente autoriza receber ofertas pelo WhatsApp.
 
         </label>
 
-        <p id="situacaoAutorizacao"></p>
-
-        <p id="dataAutorizacao"></p>
-
-        <p id="dataCancelamento"></p>
+        <p id="consentInfo"></p>
 
     </div>
 
     <!-- PRIMEIRA COMPRA -->
 
-    <label for="primeiraCompra">
+    <label for="primeira">
         Primeira compra comigo
     </label>
 
-    <select id="primeiraCompra">
+    <select id="primeira">
 
-        <option value="">Não informado</option>
+        <option value="">
+            Não informado
+        </option>
 
-        <option value="true">Sim</option>
+        <option value="true">
+            Sim
+        </option>
 
-        <option value="false">Não</option>
+        <option value="false">
+            Não
+        </option>
 
     </select>
 
-    <div id="campoCompra" hidden>
+    <div id="compraBox" hidden>
 
-        <label for="dataCompra">
+        <label for="compra">
             Data da primeira compra comigo *
         </label>
 
-        <input type="date" id="dataCompra">
+        <input id="compra"
+               type="date">
 
     </div>
+
+    <!-- CIDADE E UF -->
 
     <div class="grid">
 
         <div>
 
-            <label for="cidade">Cidade *</label>
+            <label for="cidade">
+                Cidade *
+            </label>
 
-            <input id="cidade" required>
+            <input id="cidade"
+                   required>
 
         </div>
 
         <div>
 
-            <label for="uf">UF *</label>
+            <label for="uf">
+                UF *
+            </label>
 
             <select id="uf" required></select>
 
@@ -566,33 +641,44 @@ fieldset {
 
     </div>
 
-    <div class="acoes">
+    <!-- BOTÕES -->
 
-        <button type="submit"
-                class="verde"
-                id="salvar">
+    <p>
+
+        <button type="submit">
+
             Salvar alterações
+
         </button>
 
         <button type="button"
-                class="cinza"
+                class="secondary"
                 id="cancelar">
+
             Cancelar edição
+
         </button>
 
-    </div>
+    </p>
 
 </fieldset>
 
 </form>
 
-</main>
+<section id="status"
+         role="status"
+         hidden></section>
 
 </div>
 
+</main>
+
 <script>
 
-// CONFIGURAÇÕES DO SUPABASE
+/* CONEXÃO SUPABASE */
+
+const ADMIN =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
 
 const SUPABASE_URL =
 "https://dmvjxxhrqbxlzrmbndaa.supabase.co";
@@ -600,94 +686,84 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
 
-const ADMIN_UID =
-"e104f507-f151-4b34-81be-f0df4bdbfcd3";
-
 const db = window.supabase.createClient(
+
     SUPABASE_URL,
+
     SUPABASE_KEY
+
 );
 
-const $ = id => document.getElementById(id);
+const $ = id =>
+    document.getElementById(id);
 
-let clienteSelecionado = null;
-let paginaAtual = 0;
-let totalClientes = 0;
-let ocupado = false;
+let selected = null;
 
-const LIMITE = 50;
+let page = 0;
 
-// FUNÇÕES AUXILIARES
+let busy = false;
 
-function numeros(v) {
+const size = 50;
 
-    return String(v || "").replace(/\D/g, "");
+const digits = v =>
 
-}
+    String(v || "").replace(/\D/g, "");
 
-function hoje() {
+/* DATA ATUAL */
+
+function today() {
 
     const d = new Date();
 
     return [
+
         d.getFullYear(),
+
         String(d.getMonth()+1).padStart(2,"0"),
+
         String(d.getDate()).padStart(2,"0")
+
     ].join("-");
 
 }
 
-function mostrarMensagem(texto, sucesso = false) {
+/* MENSAGEM */
 
-    const elemento = $("mensagem");
+function msg(t) {
 
-    elemento.hidden = !texto;
+    $("status").hidden = !t;
 
-    elemento.className = sucesso
-        ? "sucesso"
-        : "erro";
-
-    elemento.textContent = texto;
+    $("status").textContent = t;
 
 }
 
-// AUTENTICAÇÃO
+/* CPF */
 
-async function verificarAcesso() {
+function cpfMask(v) {
 
-    const {data,error} = await db.auth.getUser();
+    return digits(v)
 
-    if(error || !data.user ||
-       data.user.id !== ADMIN_UID) {
-
-        window.location.replace("index.html");
-
-        return false;
-
-    }
-
-    return true;
-
-}
-
-// CPF
-
-function formatarCPF(v) {
-
-    return numeros(v)
         .slice(0,11)
+
         .replace(/(\d{3})(\d)/,"$1.$2")
+
         .replace(/(\d{3})(\d)/,"$1.$2")
+
         .replace(/(\d{3})(\d{1,2})$/,"$1-$2");
 
 }
 
-function validarCPF(v) {
+function cpfOK(v) {
 
-    const n = numeros(v);
+    const n = digits(v);
 
-    if(n.length !== 11 ||
-       /^(\d)\1{10}$/.test(n)) {
+    if(
+
+        n.length !== 11 ||
+
+        /^(\d)\1{10}$/.test(n)
+
+    ) {
 
         return false;
 
@@ -709,40 +785,34 @@ function validarCPF(v) {
 
 }
 
-// TELEFONES
+/* TELEFONES */
 
-function formatarTelefone(v) {
+function phone(v) {
 
-    const n = numeros(v).slice(0,11);
+    const n = digits(v).slice(0,11);
 
     if(n.length < 3) return n;
 
     if(n.length < 7) {
 
-        return "(" + n.slice(0,2) +
-            ") " + n.slice(2);
+        return "(" + n.slice(0,2) + ") " + n.slice(2);
 
     }
 
     return "(" + n.slice(0,2) + ") " +
-        n.slice(2,n.length-4) +
-        "-" + n.slice(-4);
+
+        n.slice(2,n.length-4) + "-" + n.slice(-4);
 
 }
 
-function whatsappValido(v) {
+/* CALCULAR IDADE */
 
-    return /^[1-9]\d\d{8,9}$/.test(numeros(v));
+function age() {
 
-}
+    const v =
+        $("nascimento").value;
 
-// IDADE
-
-function calcularIdade() {
-
-    const nascimento = $("nascimento").value;
-
-    if(!nascimento || nascimento > hoje()) {
+    if(!v || v > today()) {
 
         $("idade").value = "";
 
@@ -750,22 +820,22 @@ function calcularIdade() {
 
     }
 
-    const n = new Date(
-        nascimento+"T00:00:00Z"
-    );
+    const n = new Date(v+"T00:00:00Z");
 
-    const h = new Date(
-        hoje()+"T00:00:00Z"
-    );
+    const h = new Date(today()+"T00:00:00Z");
 
-    let anos =
-        h.getUTCFullYear() -
+    let anos = h.getUTCFullYear() -
+
         n.getUTCFullYear();
 
     let aniversario = new Date(Date.UTC(
+
         n.getUTCFullYear()+anos,
+
         n.getUTCMonth(),
+
         n.getUTCDate()
+
     ));
 
     if(aniversario > h) {
@@ -773,741 +843,848 @@ function calcularIdade() {
         anos--;
 
         aniversario = new Date(Date.UTC(
+
             n.getUTCFullYear()+anos,
+
             n.getUTCMonth(),
+
             n.getUTCDate()
+
         ));
 
     }
 
     const dias = Math.floor(
+
         (h-aniversario)/86400000
+
     );
 
     $("idade").value =
+
         anos+" anos e "+dias+" dias";
 
 }
 
-// PRIMEIRA COMPRA
+/* PRIMEIRA COMPRA */
 
-function atualizarPrimeiraCompra() {
+function purchase() {
 
-    const sim =
-        $("primeiraCompra").value === "true";
+    const yes =
+        $("primeira").value === "true";
 
-    $("campoCompra").hidden = !sim;
+    $("compraBox").hidden = !yes;
 
-    $("dataCompra").required = sim;
+    $("compra").required = yes;
 
-    $("dataCompra").disabled = !sim;
+    $("compra").disabled = !yes;
 
-    if(!sim) {
-
-        $("dataCompra").value = "";
-
-    }
+    if(!yes) $("compra").value = "";
 
 }
 
-// AUTORIZAÇÃO WHATSAPP
+/* AUTORIZAÇÃO WHATSAPP */
 
-function atualizarAutorizacao() {
+function consentInfo() {
 
-    const autorizado =
-        $("receber_ofertas_whatsapp").checked;
+    const yes =
+        $("consent").checked;
 
-    const cliente = clienteSelecionado;
+    let t = yes
 
-    $("situacaoAutorizacao").textContent =
-        autorizado
-        ? "Cliente autorizado a receber ofertas."
-        : "Cliente não autorizado a receber ofertas.";
+        ? "Autorização será registrada ao salvar."
 
-    $("dataAutorizacao").textContent = "";
+        : "Cliente não receberá ofertas.";
 
-    $("dataCancelamento").textContent = "";
+    if(
 
-    if(cliente?.data_autorizacao_whatsapp) {
+        selected &&
 
-        $("dataAutorizacao").textContent =
-            "Última autorização registrada: " +
+        yes &&
+
+        selected.receber_ofertas_whatsapp &&
+
+        digits(selected.whatsapp) ===
+
+            digits($("whatsapp").value) &&
+
+        selected.data_autorizacao_whatsapp
+
+    ) {
+
+        t = "Autorizado em " +
+
             new Date(
-                cliente.data_autorizacao_whatsapp
+
+                selected.data_autorizacao_whatsapp
+
             ).toLocaleString("pt-BR");
 
     }
 
-    if(cliente?.data_cancelamento_whatsapp) {
+    if(
 
-        $("dataCancelamento").textContent =
-            "Último cancelamento registrado: " +
+        selected &&
+
+        !yes &&
+
+        selected.receber_ofertas_whatsapp
+
+    ) {
+
+        t = "O cancelamento será registrado ao salvar.";
+
+    } else if(
+
+        selected &&
+
+        !yes &&
+
+        selected.data_cancelamento_whatsapp
+
+    ) {
+
+        t += " Cancelamento registrado em " +
+
             new Date(
-                cliente.data_cancelamento_whatsapp
+
+                selected.data_cancelamento_whatsapp
+
             ).toLocaleString("pt-BR");
 
     }
 
-    if(autorizado &&
-       !cliente?.receber_ofertas_whatsapp) {
-
-        $("situacaoAutorizacao").textContent =
-            "Nova autorização será registrada ao salvar.";
-
-    }
-
-    if(!autorizado &&
-       cliente?.receber_ofertas_whatsapp) {
-
-        $("situacaoAutorizacao").textContent =
-            "Cancelamento será registrado ao salvar.";
-
-    }
+    $("consentInfo").textContent = t;
 
 }
 
-// PESQUISA DE CLIENTES
+/* LIMPAR RESULTADOS */
 
-async function pesquisarClientes() {
+function limparResultados() {
 
-    if(ocupado) return;
+    $("results").replaceChildren();
 
-    ocupado = true;
+    $("paginacao").hidden = true;
 
-    $("pesquisar").disabled = true;
-    $("listar").disabled = true;
-    $("anterior").disabled = true;
-    $("proxima").disabled = true;
+    $("page").textContent = "";
+
+    $("prev").disabled = true;
+
+    $("next").disabled = true;
+
+}
+
+/* RETORNAR PARA PESQUISA */
+
+function voltarPesquisa() {
+
+    selected = null;
+
+    page = 0;
+
+    $("form").reset();
+
+    $("cpf").setCustomValidity("");
+
+    $("form").hidden = true;
+
+    $("searchPanel").hidden = false;
+
+    $("filter").value = "nome_completo";
+
+    $("query").value = "";
+
+    limparResultados();
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+/* CARREGAR CLIENTE PARA EDIÇÃO */
+
+function fill(c) {
+
+    selected = c;
+
+    $("nome").value =
+        c.nome_completo || "";
+
+    $("cpf").value =
+        cpfMask(c.cpf);
+
+    $("cpf").setCustomValidity("");
+
+    $("genero").value =
+        c.genero || "";
+
+    $("nascimento").value =
+        c.data_nascimento || "";
+
+    for(const k of [
+
+        "telefone",
+        "celular",
+        "whatsapp"
+
+    ]) {
+
+        $(k).value = phone(c[k]);
+
+    }
+
+    $("consent").checked =
+        !!c.receber_ofertas_whatsapp;
+
+    $("primeira").value =
+
+        c.primeira_compra == null
+
+        ? ""
+
+        : String(c.primeira_compra);
+
+    $("compra").value =
+        c.data_primeira_compra || "";
+
+    $("cidade").value =
+        c.cidade || "";
+
+    $("uf").value =
+        c.uf || "PR";
+
+    /* ESCONDER A PESQUISA E OS RESULTADOS */
+
+    limparResultados();
+
+    $("searchPanel").hidden = true;
+
+    $("form").hidden = false;
+
+    msg("");
+
+    age();
+
+    purchase();
+
+    consentInfo();
+
+    $("form").scrollIntoView({
+
+        behavior:"smooth"
+
+    });
+
+}
+
+/* AUTENTICAÇÃO */
+
+async function auth() {
+
+    const {data,error} =
+
+        await db.auth.getUser();
+
+    if(error || data.user?.id !== ADMIN) {
+
+        location.replace("index.html");
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+/* PESQUISAR CLIENTES */
+
+async function search() {
+
+    if(busy) return;
+
+    const f =
+        $("filter").value;
+
+    let v =
+        $("query").value.trim();
+
+    if(
+
+        ["cpf","telefone","celular","whatsapp"]
+
+        .includes(f)
+
+    ) {
+
+        v = digits(v);
+
+    }
+
+    /* NÃO CARREGAR TODOS OS CLIENTES */
+
+    if(!v) {
+
+        limparResultados();
+
+        msg(
+            "Digite uma informação para pesquisar o cliente."
+        );
+
+        return;
+
+    }
+
+    busy = true;
+
+    $("search").disabled = true;
+
+    $("filter").disabled = true;
+
+    $("query").disabled = true;
+
+    $("search").textContent =
+        "Pesquisando...";
+
+    limparResultados();
+
+    msg("");
 
     try {
 
-        if(!await verificarAcesso()) return;
+        if(!await auth()) return;
 
-        let consulta = db.from("clientes")
+        let q = db.from("clientes")
+
             .select("*",{count:"exact"})
+
             .order("nome_completo")
+
             .order("id");
 
-        const filtro = $("filtro").value;
+        q = q.ilike(
 
-        let busca = $("busca").value.trim();
+            f,
 
-        if([
-            "cpf",
-            "telefone",
-            "celular",
-            "whatsapp"
-        ].includes(filtro)) {
+            "%" + v.replace(/[%_\\]/g,"\\$&") + "%"
 
-            busca = numeros(busca);
-
-        }
-
-        if(busca) {
-
-            consulta = consulta.ilike(
-                filtro,
-                "%" +
-                busca.replace(/[%_\\]/g,"\\$&") +
-                "%"
-            );
-
-        }
+        );
 
         const {data,error,count} =
-            await consulta.range(
-                paginaAtual*LIMITE,
-                (paginaAtual+1)*LIMITE-1
+
+            await q.range(
+
+                page*size,
+
+                (page+1)*size-1
+
             );
 
         if(error) throw error;
 
-        totalClientes = count || 0;
+        for(const c of data) {
 
-        $("quantidade").textContent =
-            totalClientes+" cliente(s) encontrado(s).";
-
-        $("resultados").replaceChildren();
-
-        for(const cliente of data) {
-
-            const linha =
+            const row =
                 document.createElement("div");
 
-            linha.className = "cliente";
+            row.className = "result";
 
-            const dados =
-                document.createElement("div");
+            const info =
+                document.createElement("span");
 
-            const nome =
-                document.createElement("div");
+            info.textContent =
 
-            nome.className = "nome";
+                c.nome_completo + " | " +
 
-            nome.textContent =
-                cliente.nome_completo;
+                (cpfMask(c.cpf) || "CPF não informado") +
 
-            const detalhes =
-                document.createElement("div");
+                " | " + c.cidade + "/" + c.uf +
 
-            detalhes.className = "detalhes";
-
-            detalhes.textContent =
-                "CPF: " +
-                (formatarCPF(cliente.cpf) ||
-                "Não informado") +
                 " | " +
-                cliente.cidade + "/" + cliente.uf +
-                " | WhatsApp: " +
-                (formatarTelefone(cliente.whatsapp) ||
-                "Não informado");
 
-            const autorizacao =
-                document.createElement("div");
+                (c.whatsapp || c.celular || c.telefone || "") +
 
-            autorizacao.className =
-                cliente.receber_ofertas_whatsapp
-                ? "autorizado"
-                : "nao-autorizado";
+                " | " +
 
-            autorizacao.textContent =
-                cliente.receber_ofertas_whatsapp
-                ? "✓ Recebe ofertas pelo WhatsApp"
-                : "Não autorizado a receber ofertas";
+                (c.receber_ofertas_whatsapp
 
-            dados.append(
-                nome,
-                detalhes,
-                autorizacao
-            );
+                    ? "Ofertas autorizadas"
 
-            const botao =
+                    : "Ofertas não autorizadas");
+
+            const b =
                 document.createElement("button");
 
-            botao.type = "button";
+            b.type = "button";
 
-            botao.className = "azul";
+            b.textContent = "Editar";
 
-            botao.textContent = "Editar";
+            b.onclick = () => {
 
-            botao.onclick = () => {
-
-                if(!ocupado) carregarCliente(cliente);
+                if(!busy) fill(c);
 
             };
 
-            linha.append(dados,botao);
+            row.append(info,b);
 
-            $("resultados").appendChild(linha);
+            $("results").append(row);
 
         }
 
         if(!data.length) {
 
-            $("resultados").textContent =
+            $("results").textContent =
+
                 "Nenhum cliente encontrado.";
+
+            return;
 
         }
 
-        $("pagina").textContent =
-            (paginaAtual+1) + " / " +
-            Math.max(
-                1,
-                Math.ceil(totalClientes/LIMITE)
-            );
+        $("page").textContent =
 
-    } catch(error) {
+            (page+1)+" / "+
 
-        mostrarMensagem(
-            "Erro na pesquisa: "+error.message
+            Math.max(1,Math.ceil(count/size));
+
+        $("prev").disabled =
+            page === 0;
+
+        $("next").disabled =
+            (page+1)*size >= count;
+
+        $("paginacao").hidden =
+            count <= size;
+
+    } catch(e) {
+
+        msg(e.message);
+
+    } finally {
+
+        busy = false;
+
+        $("search").disabled = false;
+
+        $("filter").disabled = false;
+
+        $("query").disabled = false;
+
+        $("search").textContent =
+            "Pesquisar";
+
+    }
+
+}
+
+/* SALVAR ALTERAÇÕES */
+
+$("form").onsubmit = async e => {
+
+    e.preventDefault();
+
+    if(busy || !selected) return;
+
+    const cpf =
+        digits($("cpf").value);
+
+    const nasc =
+        $("nascimento").value;
+
+    const first =
+        $("primeira").value;
+
+    const compra =
+        $("compra").value;
+
+    const yes =
+        $("consent").checked;
+
+    const wa =
+        digits($("whatsapp").value);
+
+    /* VALIDAR CPF */
+
+    if(cpf && !cpfOK(cpf)) {
+
+        return msg("CPF inválido.");
+
+    }
+
+    /* VALIDAR TELEFONES */
+
+    for(const k of [
+
+        "telefone",
+        "celular",
+        "whatsapp"
+
+    ]) {
+
+        const n = digits($(k).value);
+
+        if(n && ![10,11].includes(n.length)) {
+
+            return msg("Número inválido: "+k);
+
+        }
+
+    }
+
+    if(yes && !wa) {
+
+        return msg(
+
+            "Informe o WhatsApp para autorizar ofertas."
+
+        );
+
+    }
+
+    /* VALIDAR DATAS */
+
+    if(
+
+        nasc > today() ||
+
+        first === "true" &&
+
+        (!compra || compra > today() ||
+
+        nasc && compra < nasc)
+
+    ) {
+
+        return msg("Verifique as datas informadas.");
+
+    }
+
+    if(
+
+        !$("nome").value.trim() ||
+
+        !$("cidade").value.trim()
+
+    ) {
+
+        return msg("Preencha nome e cidade.");
+
+    }
+
+    const now =
+        new Date().toISOString();
+
+    const old = selected;
+
+    const changed =
+        digits(old.whatsapp) !== wa;
+
+    if(
+
+        yes &&
+
+        changed &&
+
+        old.receber_ofertas_whatsapp &&
+
+        !confirm(
+
+            "O número mudou. O cliente autorizou ofertas neste novo número?"
+
+        )
+
+    ) {
+
+        return;
+
+    }
+
+    /* ATUALIZAR DADOS */
+
+    const dados = {
+
+        nome_completo:
+
+            $("nome").value.trim(),
+
+        cpf:
+
+            cpf || null,
+
+        genero:
+
+            $("genero").value || null,
+
+        data_nascimento:
+
+            nasc || null,
+
+        telefone:
+
+            digits($("telefone").value) || null,
+
+        celular:
+
+            digits($("celular").value) || null,
+
+        whatsapp:
+
+            wa || null,
+
+        primeira_compra:
+
+            first === "" ? null : first === "true",
+
+        data_primeira_compra:
+
+            first === "true" ? compra : null,
+
+        cidade:
+
+            $("cidade").value.trim(),
+
+        uf:
+
+            $("uf").value,
+
+        receber_ofertas_whatsapp:
+
+            yes,
+
+        data_autorizacao_whatsapp:
+
+            yes
+
+            ? (
+
+                old.receber_ofertas_whatsapp &&
+
+                !changed &&
+
+                old.data_autorizacao_whatsapp
+
+                ? old.data_autorizacao_whatsapp
+
+                : now
+
+              )
+
+            : (old.data_autorizacao_whatsapp || null),
+
+        data_cancelamento_whatsapp:
+
+            yes
+
+            ? null
+
+            : (
+
+                old.receber_ofertas_whatsapp
+
+                ? now
+
+                : old.data_cancelamento_whatsapp || null
+
+              )
+
+    };
+
+    busy = true;
+
+    $("fields").disabled = true;
+
+    try {
+
+        if(!await auth()) return;
+
+        const {data,error} = await db
+
+            .from("clientes")
+
+            .update(dados)
+
+            .eq("id",old.id)
+
+            .select("id")
+
+            .single();
+
+        if(error || !data) {
+
+            throw error ||
+                new Error("Cliente não atualizado.");
+
+        }
+
+        /* RETORNAR SEM LISTAR CLIENTES */
+
+        voltarPesquisa();
+
+        msg(
+            "Cliente atualizado com sucesso."
+        );
+
+    } catch(e) {
+
+        msg(
+
+            e.code === "23505"
+
+            ? "CPF já cadastrado."
+
+            : e.message
+
         );
 
     } finally {
 
-        ocupado = false;
+        busy = false;
 
-        $("pesquisar").disabled = false;
-        $("listar").disabled = false;
-
-        $("anterior").disabled =
-            paginaAtual === 0;
-
-        $("proxima").disabled =
-            (paginaAtual+1)*LIMITE >= totalClientes;
+        $("fields").disabled = false;
 
     }
 
-}
+};
 
-// CARREGAR DADOS PARA EDIÇÃO
+/* EVENTOS DOS CAMPOS */
 
-function carregarCliente(cliente) {
-
-    clienteSelecionado = cliente;
-
-    $("nome").value =
-        cliente.nome_completo || "";
+$("cpf").oninput = () => {
 
     $("cpf").value =
-        formatarCPF(cliente.cpf);
-
-    $("cpf").setCustomValidity("");
-
-    $("genero").value =
-        cliente.genero || "";
-
-    $("nascimento").value =
-        cliente.data_nascimento || "";
-
-    $("telefone").value =
-        formatarTelefone(cliente.telefone);
-
-    $("celular").value =
-        formatarTelefone(cliente.celular);
-
-    $("whatsapp").value =
-        formatarTelefone(cliente.whatsapp);
-
-    $("receber_ofertas_whatsapp").checked =
-        !!cliente.receber_ofertas_whatsapp;
-
-    $("primeiraCompra").value =
-        cliente.primeira_compra == null
-        ? ""
-        : String(cliente.primeira_compra);
-
-    $("dataCompra").value =
-        cliente.data_primeira_compra || "";
-
-    $("cidade").value =
-        cliente.cidade || "";
-
-    $("uf").value =
-        cliente.uf || "PR";
-
-    $("formulario").hidden = false;
-
-    calcularIdade();
-
-    atualizarPrimeiraCompra();
-
-    atualizarAutorizacao();
-
-    mostrarMensagem("");
-
-    $("formulario").scrollIntoView({
-        behavior:"smooth"
-    });
-
-}
-
-// SALVAR ALTERAÇÕES
-
-$("formulario").addEventListener(
-    "submit",
-    async function(event) {
-
-        event.preventDefault();
-
-        if(ocupado || !clienteSelecionado) return;
-
-        const cpf = numeros($("cpf").value);
-
-        const nascimento = $("nascimento").value;
-
-        const primeira = $("primeiraCompra").value;
-
-        const dataCompra = $("dataCompra").value;
-
-        const whatsapp = numeros($("whatsapp").value);
-
-        const autorizado =
-            $("receber_ofertas_whatsapp").checked;
-
-        if(cpf && !validarCPF(cpf)) {
-
-            mostrarMensagem("CPF inválido.");
-
-            return;
-
-        }
-
-        for(const campo of [
-            "telefone",
-            "celular",
-            "whatsapp"
-        ]) {
-
-            const n = numeros($(campo).value);
-
-            if(n && ![10,11].includes(n.length)) {
-
-                mostrarMensagem(
-                    "Número inválido: "+campo
-                );
-
-                return;
-
-            }
-
-        }
-
-        if(autorizado && !whatsappValido(whatsapp)) {
-
-            mostrarMensagem(
-                "Informe um WhatsApp válido para autorizar ofertas."
-            );
-
-            return;
-
-        }
-
-        if(nascimento > hoje()) {
-
-            mostrarMensagem(
-                "Data de nascimento inválida."
-            );
-
-            return;
-
-        }
-
-        if(primeira === "true" &&
-           (!dataCompra ||
-            dataCompra > hoje() ||
-            nascimento && dataCompra < nascimento)) {
-
-            mostrarMensagem(
-                "Verifique a data da primeira compra."
-            );
-
-            return;
-
-        }
-
-        if(!$("nome").value.trim() ||
-           !$("cidade").value.trim()) {
-
-            mostrarMensagem(
-                "Preencha o nome e a cidade."
-            );
-
-            return;
-
-        }
-
-        const anterior = clienteSelecionado;
-
-        const numeroAlterado =
-            numeros(anterior.whatsapp) !== whatsapp;
-
-        if(
-            autorizado &&
-            anterior.receber_ofertas_whatsapp &&
-            numeroAlterado
-        ) {
-
-            const confirmar = window.confirm(
-                "O WhatsApp foi alterado. " +
-                "O cliente autorizou o recebimento " +
-                "de ofertas neste novo número?"
-            );
-
-            if(!confirmar) return;
-
-        }
-
-        const agora = new Date().toISOString();
-
-        let dataAutorizacao =
-            anterior.data_autorizacao_whatsapp || null;
-
-        let dataCancelamento =
-            anterior.data_cancelamento_whatsapp || null;
-
-        // REGISTRAR NOVA AUTORIZAÇÃO
-
-        if(autorizado) {
-
-            if(
-                !anterior.receber_ofertas_whatsapp ||
-                numeroAlterado ||
-                !dataAutorizacao
-            ) {
-
-                dataAutorizacao = agora;
-
-            }
-
-            dataCancelamento = null;
-
-        }
-
-        // REGISTRAR CANCELAMENTO
-
-        if(!autorizado &&
-           anterior.receber_ofertas_whatsapp) {
-
-            dataCancelamento = agora;
-
-        }
-
-        const dados = {
-
-            nome_completo:
-                $("nome").value.trim(),
-
-            cpf:
-                cpf || null,
-
-            genero:
-                $("genero").value || null,
-
-            data_nascimento:
-                nascimento || null,
-
-            telefone:
-                numeros($("telefone").value) || null,
-
-            celular:
-                numeros($("celular").value) || null,
-
-            whatsapp:
-                whatsapp || null,
-
-            primeira_compra:
-                primeira === ""
-                ? null
-                : primeira === "true",
-
-            data_primeira_compra:
-                primeira === "true"
-                ? dataCompra
-                : null,
-
-            cidade:
-                $("cidade").value.trim(),
-
-            uf:
-                $("uf").value,
-
-            receber_ofertas_whatsapp:
-                autorizado,
-
-            data_autorizacao_whatsapp:
-                dataAutorizacao,
-
-            data_cancelamento_whatsapp:
-                dataCancelamento
-
-        };
-
-        ocupado = true;
-
-        $("campos").disabled = true;
-
-        $("salvar").textContent = "Salvando...";
-
-        try {
-
-            if(!await verificarAcesso()) return;
-
-            // VERIFICAR CPF DUPLICADO
-
-            if(cpf) {
-
-                const {data,error} =
-                    await db.from("clientes")
-                    .select("id")
-                    .eq("cpf",cpf)
-                    .neq("id",anterior.id)
-                    .limit(1);
-
-                if(error) throw error;
-
-                if(data.length) {
-
-                    mostrarMensagem(
-                        "Este CPF já pertence a outro cliente."
-                    );
-
-                    return;
-
-                }
-
-            }
-
-            // ATUALIZAR CLIENTE
-
-            const {data,error} =
-                await db.from("clientes")
-                .update(dados)
-                .eq("id",anterior.id)
-                .select("*")
-                .single();
-
-            if(error) throw error;
-
-            carregarCliente(data);
-
-            mostrarMensagem(
-                "Cliente atualizado com sucesso!",
-                true
-            );
-
-        } catch(error) {
-
-            mostrarMensagem(
-                error.code === "23505"
-                ? "CPF já cadastrado."
-                : "Erro ao atualizar: "+error.message
-            );
-
-        } finally {
-
-            ocupado = false;
-
-            $("campos").disabled = false;
-
-            $("salvar").textContent =
-                "Salvar alterações";
-
-        }
-
-        await pesquisarClientes();
-
-    }
-);
-
-// EVENTOS
-
-$("cpf").addEventListener("input", () => {
-
-    $("cpf").value =
-        formatarCPF($("cpf").value);
+        cpfMask($("cpf").value);
 
     $("cpf").setCustomValidity(
-        $("cpf").value &&
-        !validarCPF($("cpf").value)
-        ? "CPF inválido."
+
+        $("cpf").value && !cpfOK($("cpf").value)
+
+        ? "CPF inválido"
+
         : ""
+
     );
 
-});
+};
 
-for(const campo of [
+for(const k of [
+
     "telefone",
     "celular",
     "whatsapp"
+
 ]) {
 
-    $(campo).addEventListener("input", () => {
+    $(k).oninput = () => {
 
-        $(campo).value =
-            formatarTelefone($(campo).value);
+        $(k).value = phone($(k).value);
 
-    });
+        if(k === "whatsapp") consentInfo();
+
+    };
 
 }
 
-$("nascimento").addEventListener(
-    "change",
-    calcularIdade
-);
+$("nascimento").onchange = age;
 
-$("primeiraCompra").addEventListener(
-    "change",
-    atualizarPrimeiraCompra
-);
+$("primeira").onchange = purchase;
 
-$("receber_ofertas_whatsapp").addEventListener(
-    "change",
-    atualizarAutorizacao
-);
+$("consent").onchange = consentInfo;
 
-$("pesquisar").onclick = () => {
+/* CANCELAR EDIÇÃO */
 
-    if(ocupado) return;
+$("cancelar").onclick = () => {
 
-    paginaAtual = 0;
+    if(busy) return;
 
-    pesquisarClientes();
+    voltarPesquisa();
+
+    msg("");
 
 };
 
-$("listar").onclick = () => {
+/* INICIAR PESQUISA */
 
-    if(ocupado) return;
+$("search").onclick = () => {
 
-    $("busca").value = "";
+    page = 0;
 
-    paginaAtual = 0;
-
-    pesquisarClientes();
+    search();
 
 };
 
-$("anterior").onclick = () => {
+/* LIMPAR RESULTADOS QUANDO O FILTRO MUDAR */
 
-    if(paginaAtual > 0 && !ocupado) {
+$("filter").onchange = () => {
 
-        paginaAtual--;
+    $("query").value = "";
 
-        pesquisarClientes();
+    page = 0;
+
+    limparResultados();
+
+    msg("");
+
+};
+
+$("query").oninput = () => {
+
+    page = 0;
+
+    limparResultados();
+
+    msg("");
+
+};
+
+/* PAGINAÇÃO */
+
+$("prev").onclick = () => {
+
+    if(page > 0 && !busy) {
+
+        page--;
+
+        search();
 
     }
 
 };
 
-$("proxima").onclick = () => {
+$("next").onclick = () => {
 
-    if(!ocupado &&
-       (paginaAtual+1)*LIMITE < totalClientes) {
+    if(!busy && !$("next").disabled) {
 
-        paginaAtual++;
+        page++;
 
-        pesquisarClientes();
+        search();
 
     }
 
 };
 
-$("busca").addEventListener("keydown", e => {
+$("query").onkeydown = e => {
 
     if(e.key === "Enter") {
 
         e.preventDefault();
 
-        if(ocupado) return;
+        page = 0;
 
-        paginaAtual = 0;
-
-        pesquisarClientes();
+        search();
 
     }
 
-});
-
-$("cancelar").onclick = () => {
-
-    if(ocupado) return;
-
-    clienteSelecionado = null;
-
-    $("formulario").reset();
-
-    $("cpf").setCustomValidity("");
-
-    $("formulario").hidden = true;
-
-    mostrarMensagem("");
-
 };
 
-// ESTADOS BRASILEIROS
+/* ESTADOS BRASILEIROS */
 
 const estados =
-"AC AL AP AM BA CE DF ES GO MA MT MS PA PB PR PE PI RJ RN RS RO RR SC SP SE TO";
+
+"AC AL AP AM BA CE DF ES GO MA MT MS PA PB PR PE PI RJ RN RS RO SC SP SE TO";
 
 for(const uf of estados.split(" ")) {
 
@@ -1515,26 +1692,35 @@ for(const uf of estados.split(" ")) {
 
 }
 
-$("nascimento").max = hoje();
+/* LIMITAR DATAS */
 
-$("dataCompra").max = hoje();
+$("nascimento").max = today();
 
-// INICIALIZAÇÃO
+$("compra").max = today();
 
-async function iniciar() {
+/* ÍCONES */
+
+if(window.lucide) {
+
+    lucide.createIcons();
+
+}
+
+/* INICIAR O SISTEMA */
+
+async function init() {
 
     try {
 
-        if(!await verificarAcesso()) return;
+        if(!await auth()) return;
 
-        db.auth.onAuthStateChange((evento,sessao) => {
+        db.auth.onAuthStateChange((e,s) => {
 
-            if(!sessao ||
-               sessao.user.id !== ADMIN_UID) {
+            if(!s || s.user.id !== ADMIN) {
 
                 $("app").hidden = true;
 
-                window.location.replace("index.html");
+                location.replace("index.html");
 
             }
 
@@ -1544,29 +1730,23 @@ async function iniciar() {
 
         $("app").hidden = false;
 
-        if(window.lucide) {
+        /* NÃO BUSCAR CLIENTES AUTOMATICAMENTE */
 
-            lucide.createIcons();
+        voltarPesquisa();
 
-        }
-
-        await pesquisarClientes();
-
-    } catch(error) {
-
-        $("loading").hidden = false;
+    } catch(e) {
 
         $("loading").textContent =
-            "Erro de conexão: "+error.message;
+
+            "Falha de conexão: " + e.message;
 
     }
 
 }
 
-iniciar();
+init();
 
 </script>
 
 </body>
 </html>
-
