@@ -1,23 +1,17 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
+
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#6d28d9">
 
 <title>Gestão de Vendas</title>
 
-<link rel="apple-touch-icon"
-href="/apple-touch-icon.png">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
@@ -52,9 +46,7 @@ button:disabled{
     cursor:not-allowed;
 }
 
-/* ===================================
-   TELA DE LOGIN
-=================================== */
+/* TELA DE LOGIN */
 
 .login-container{
     min-height:100vh;
@@ -180,9 +172,7 @@ button:disabled{
     text-align:center;
 }
 
-/* ===================================
-   CABEÇALHO
-=================================== */
+/* CABEÇALHO */
 
 header{
     background:#6d28d9;
@@ -264,9 +254,7 @@ header{
     background:#dc2626;
 }
 
-/* ===================================
-   PAINEL PRINCIPAL
-=================================== */
+/* PAINEL PRINCIPAL */
 
 main{
     max-width:1200px;
@@ -290,9 +278,7 @@ main{
     color:#ede9fe;
 }
 
-/* ===================================
-   ORGANIZAÇÃO DOS MÓDULOS
-=================================== */
+/* ORGANIZAÇÃO DOS MÓDULOS */
 
 .modules{
     display:grid;
@@ -374,76 +360,54 @@ main{
     height:16px;
 }
 
-/* ===================================
-   CORES INDIVIDUAIS DOS MÓDULOS
-=================================== */
-
-/* CLIENTES */
+/* CORES DOS MÓDULOS */
 
 .blue{
     --color:#2563eb;
     --light:#dbeafe;
 }
 
-/* VENDAS */
-
 .green{
     --color:#16a34a;
     --light:#dcfce7;
 }
-
-/* OFERTAS */
 
 .purple{
     --color:#9333ea;
     --light:#f3e8ff;
 }
 
-/* ALERTAS */
-
 .orange{
     --color:#ea580c;
     --light:#ffedd5;
 }
-
-/* ÍNDICES */
 
 .cyan{
     --color:#0891b2;
     --light:#cffafe;
 }
 
-/* RELATÓRIOS */
-
 .slate{
     --color:#475569;
     --light:#e2e8f0;
 }
-
-/* ESTATÍSTICA */
 
 .pink{
     --color:#db2777;
     --light:#fce7f3;
 }
 
-/* CLIENTES PREMIUM */
-
 .gold{
     --color:#a16207;
     --light:#fef9c3;
 }
-
-/* CLIENTE DO MÊS */
 
 .red{
     --color:#dc2626;
     --light:#fee2e2;
 }
 
-/* ===================================
-   RODAPÉ
-=================================== */
+/* RODAPÉ */
 
 footer{
     background:#6d28d9;
@@ -459,9 +423,7 @@ footer strong{
     color:white;
 }
 
-/* ===================================
-   CARREGAMENTO
-=================================== */
+/* CARREGAMENTO */
 
 #loading{
     min-height:100vh;
@@ -472,9 +434,7 @@ footer strong{
     font-size:16px;
 }
 
-/* ===================================
-   RESPONSIVIDADE
-=================================== */
+/* RESPONSIVIDADE */
 
 @media(max-width:900px){
 
@@ -541,7 +501,6 @@ footer strong{
 }
 
 </style>
-
 </head>
 
 <body>
@@ -552,27 +511,20 @@ footer strong{
     Verificando acesso...
 </div>
 
-<!-- ===================================
-     TELA DE LOGIN
-==================================== -->
+<!-- TELA DE LOGIN -->
 
-<div id="loginScreen"
-class="login-container" hidden>
+<div id="loginScreen" class="login-container" hidden>
 
 <div class="login-card">
 
     <div class="login-icon">
-
         <i data-lucide="shopping-cart"></i>
-
     </div>
 
     <h1>Gestão de Vendas</h1>
 
     <p class="login-subtitle">
-
         Sistema de Gestão Minhas Vendas
-
     </p>
 
     <form id="loginForm">
@@ -580,9 +532,7 @@ class="login-container" hidden>
         <div class="form-group">
 
             <label for="email">
-
                 E-mail da administradora
-
             </label>
 
             <input
@@ -598,9 +548,7 @@ class="login-container" hidden>
         <div class="form-group">
 
             <label for="password">
-
                 Senha
-
             </label>
 
             <div class="password-container">
@@ -619,9 +567,7 @@ class="login-container" hidden>
                     id="showPassword"
                     aria-label="Mostrar ou ocultar senha"
                 >
-
                     <i data-lucide="eye"></i>
-
                 </button>
 
             </div>
@@ -633,9 +579,7 @@ class="login-container" hidden>
             class="login-button"
             id="loginButton"
         >
-
             Entrar no sistema
-
         </button>
 
     </form>
@@ -643,18 +587,13 @@ class="login-container" hidden>
     <p id="loginMessage" role="status"></p>
 
     <p class="restricted">
-
         Acesso exclusivo à administradora
-
     </p>
 
 </div>
-
 </div>
 
-<!-- ===================================
-     PAINEL ADMINISTRATIVO
-==================================== -->
+<!-- PAINEL ADMINISTRATIVO -->
 
 <div id="dashboard" hidden>
 
@@ -663,9 +602,7 @@ class="login-container" hidden>
     <div class="brand">
 
         <div class="brand-icon">
-
             <i data-lucide="shopping-cart"></i>
-
         </div>
 
         <div>
@@ -677,8 +614,6 @@ class="login-container" hidden>
         </div>
 
     </div>
-
-    <!-- ADMINISTRADORA -->
 
     <div class="admin-area">
 
@@ -718,16 +653,12 @@ class="login-container" hidden>
 
     <div class="modules">
 
-        <!-- ==========================
-             01 - CADASTRO CLIENTES
-        =========================== -->
+        <!-- 01 - CADASTRO CLIENTES -->
 
         <div class="module blue">
 
             <div class="module-icon">
-
                 <i data-lucide="users"></i>
-
             </div>
 
             <h3>Cadastro Clientes</h3>
@@ -738,25 +669,18 @@ class="login-container" hidden>
             </p>
 
             <a href="cadastro-clientes.html">
-
                 Acessar módulo
-
                 <i data-lucide="arrow-right"></i>
-
             </a>
 
         </div>
 
-        <!-- ==========================
-             02 - CADASTRO VENDAS
-        =========================== -->
+        <!-- 02 - CADASTRO VENDAS -->
 
         <div class="module green">
 
             <div class="module-icon">
-
                 <i data-lucide="shopping-cart"></i>
-
             </div>
 
             <h3>Cadastro Vendas</h3>
@@ -767,25 +691,18 @@ class="login-container" hidden>
             </p>
 
             <a href="cadastro-vendas.html">
-
                 Acessar módulo
-
                 <i data-lucide="arrow-right"></i>
-
             </a>
 
         </div>
 
-        <!-- ==========================
-             03 - CADASTRO OFERTAS
-        =========================== -->
+        <!-- 03 - CADASTRO OFERTAS -->
 
         <div class="module purple">
 
             <div class="module-icon">
-
                 <i data-lucide="tags"></i>
-
             </div>
 
             <h3>Cadastro Ofertas</h3>
@@ -796,25 +713,18 @@ class="login-container" hidden>
             </p>
 
             <a href="cadastro-ofertas.html">
-
                 Acessar módulo
-
                 <i data-lucide="arrow-right"></i>
-
             </a>
 
         </div>
 
-        <!-- ==========================
-             04 - ALERTA OFERTAS
-        =========================== -->
+        <!-- 04 - ALERTA OFERTAS -->
 
         <div class="module orange">
 
             <div class="module-icon">
-
                 <i data-lucide="bell-ring"></i>
-
             </div>
 
             <h3>Alerta Ofertas</h3>
@@ -825,25 +735,18 @@ class="login-container" hidden>
             </p>
 
             <a href="alerta-ofertas.html">
-
                 Acessar módulo
-
                 <i data-lucide="arrow-right"></i>
-
             </a>
 
         </div>
 
-        <!-- ==========================
-             05 - ÍNDICES
-        =========================== -->
+        <!-- 05 - ÍNDICES -->
 
         <div class="module cyan">
 
             <div class="module-icon">
-
                 <i data-lucide="gauge"></i>
-
             </div>
 
             <h3>Índices</h3>
@@ -854,25 +757,18 @@ class="login-container" hidden>
             </p>
 
             <a href="indices.html">
-
                 Acessar módulo
-
                 <i data-lucide="arrow-right"></i>
-
             </a>
 
         </div>
 
-        <!-- ==========================
-             06 - RELATÓRIOS
-        =========================== -->
+        <!-- 06 - RELATÓRIOS -->
 
         <div class="module slate">
 
             <div class="module-icon">
-
                 <i data-lucide="file-text"></i>
-
             </div>
 
             <h3>Relatórios</h3>
@@ -883,25 +779,18 @@ class="login-container" hidden>
             </p>
 
             <a href="relatorios.html">
-
                 Acessar módulo
-
                 <i data-lucide="arrow-right"></i>
-
             </a>
 
         </div>
 
-        <!-- ==========================
-             07 - ESTATÍSTICA
-        =========================== -->
+        <!-- 07 - ESTATÍSTICA -->
 
         <div class="module pink">
 
             <div class="module-icon">
-
                 <i data-lucide="chart-no-axes-combined"></i>
-
             </div>
 
             <h3>Estatística</h3>
@@ -912,25 +801,18 @@ class="login-container" hidden>
             </p>
 
             <a href="estatistica.html">
-
                 Acessar módulo
-
                 <i data-lucide="arrow-right"></i>
-
             </a>
 
         </div>
 
-        <!-- ==========================
-             08 - CLIENTES PREMIUM
-        =========================== -->
+        <!-- 08 - CLIENTES PREMIUM -->
 
         <div class="module gold">
 
             <div class="module-icon">
-
                 <i data-lucide="gem"></i>
-
             </div>
 
             <h3>Clientes Premium</h3>
@@ -941,25 +823,18 @@ class="login-container" hidden>
             </p>
 
             <a href="clientes-premium.html">
-
                 Acessar módulo
-
                 <i data-lucide="arrow-right"></i>
-
             </a>
 
         </div>
 
-        <!-- ==========================
-             09 - CLIENTE DO MÊS
-        =========================== -->
+        <!-- 09 - CLIENTE DO MÊS -->
 
         <div class="module red">
 
             <div class="module-icon">
-
                 <i data-lucide="trophy"></i>
-
             </div>
 
             <h3>Cliente do Mês</h3>
@@ -970,11 +845,8 @@ class="login-container" hidden>
             </p>
 
             <a href="cliente-do-mes.html">
-
                 Acessar módulo
-
                 <i data-lucide="arrow-right"></i>
-
             </a>
 
         </div>
@@ -1015,7 +887,8 @@ const SUPABASE_KEY =
    UID DA ADMINISTRADORA
 =================================== */
 
-const ADMIN_UID = "COLE_AQUI_O_UID_DO_ADMIN";
+const ADMIN_UID =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
 
 /* ===================================
    VARIÁVEIS DO SISTEMA
@@ -1065,7 +938,7 @@ function mostrarLogin(mensagem = ""){
 }
 
 /* ===================================
-   MOSTRAR PAINEL ADMINISTRATIVO
+   MOSTRAR PAINEL
 =================================== */
 
 function mostrarPainel(){
@@ -1322,7 +1195,7 @@ $("logoutButton").onclick = async ()=>{
 };
 
 /* ===================================
-   INICIAR
+   INICIAR SISTEMA
 =================================== */
 
 atualizarIcones();
@@ -1332,6 +1205,6 @@ iniciar();
 </script>
 
 </body>
-
 </html>
+
 
