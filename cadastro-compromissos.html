@@ -36,6 +36,8 @@ body {
     min-height: 100vh;
 }
 
+/* CABEÇALHO */
+
 header {
     color: white;
     background: #a21caf;
@@ -62,6 +64,8 @@ header h1 {
     white-space: nowrap;
 }
 
+/* ÁREA PRINCIPAL */
+
 main {
     width: 100%;
     max-width: 700px;
@@ -86,7 +90,9 @@ main {
 }
 
 .campos > div {
+    width: 100%;
     min-width: 0;
+    max-width: 100%;
 }
 
 .total {
@@ -100,12 +106,16 @@ label {
     margin-bottom: 8px;
 }
 
+/* CAMPOS */
+
 input, select {
     display: block;
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    height: 46px;
     padding: 12px;
+    margin: 0;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     font-family: inherit;
@@ -114,25 +124,52 @@ input, select {
     color: #334155;
 }
 
-/* CORREÇÃO PARA IPHONE */
-
-input[type="date"],
-input[type="time"] {
-    -webkit-min-logical-width: 0;
-    min-width: 0;
-    min-height: 46px;
-}
-
-input::-webkit-date-and-time-value {
-    text-align: left;
-    min-height: 1.2em;
-}
-
 input:focus,
 select:focus {
     outline: none;
     border-color: #9333ea;
-    box-shadow: 0 0 0 3px #f3e8ff;
+}
+
+/* DATAS E HORÁRIOS */
+
+input[type="date"],
+input[type="time"] {
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    box-sizing: border-box !important;
+
+    display: block;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    -webkit-min-logical-width: 0;
+
+    height: 46px;
+
+    padding: 12px;
+    margin: 0;
+
+    background: white;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 16px;
+
+}
+
+input::-webkit-date-and-time-value {
+
+    text-align: left;
+
+    margin: 0;
+
+    min-height: 1.2em;
+
 }
 
 /* BOTÕES */
@@ -228,26 +265,28 @@ button:disabled {
     padding: 30px;
 }
 
-/* RESPONSIVIDADE PARA CELULAR */
+/* RESPONSIVIDADE PARA CELULAR E IPHONE */
 
 @media(max-width: 600px) {
 
     header {
-        padding: 18px 15px;
+        padding: 18px 12px;
     }
 
     header h1 {
-        font-size: 19px;
+        font-size: 18px;
     }
 
     main {
         width: 100%;
-        padding: 20px 15px;
+        padding: 20px 12px;
     }
 
     .painel {
         width: 100%;
+        max-width: 100%;
         padding: 18px;
+        overflow: hidden;
     }
 
     .campos {
@@ -256,22 +295,68 @@ button:disabled {
     }
 
     .campos > div {
-        min-width: 0;
+
         width: 100%;
+
+        min-width: 0;
+
+        max-width: 100%;
+
+        overflow: hidden;
+
+        padding: 1px;
+
     }
 
     input, select {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
+
+        display: block;
+
+        box-sizing: border-box !important;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        height: 46px;
+
         padding: 12px;
+
         font-size: 16px;
+
     }
 
     input[type="date"],
     input[type="time"] {
+
+        -webkit-appearance: none;
+
+        appearance: none;
+
         -webkit-min-logical-width: 0;
-        min-height: 46px;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        height: 46px;
+
+        margin: 0;
+
+        padding: 12px;
+
+    }
+
+    input::-webkit-date-and-time-value {
+
+        text-align: left;
+
+        margin: 0;
+
     }
 
     label {
@@ -306,7 +391,7 @@ button:disabled {
 
 <main>
 
-<!-- PESQUISA DE COMPROMISSOS -->
+<!-- PESQUISA -->
 
 <section class="painel"
          id="painelPesquisa"
@@ -553,7 +638,7 @@ const client = window.supabase.createClient(
 const $ = id =>
     document.getElementById(id);
 
-/* IDENTIFICAÇÃO DO ARQUIVO */
+/* IDENTIFICAR ARQUIVO */
 
 const arquivo =
     location.pathname.split("/").pop();
@@ -636,15 +721,18 @@ function hoje() {
 
 function definirDatas() {
 
-    $("dataInicial").value = hoje();
+    $("dataInicial").value =
+        hoje();
 
-    $("dataFinal").value = hoje();
+    $("dataFinal").value =
+        hoje();
 
-    $("dataFinal").min = hoje();
+    $("dataFinal").min =
+        hoje();
 
 }
 
-/* FORMATAR DATA */
+/* FORMATAR DATAS */
 
 function dataBR(data) {
 
@@ -656,8 +744,6 @@ function dataBR(data) {
 
 }
 
-/* FORMATAR HORÁRIO */
-
 function horaBR(hora) {
 
     return hora
@@ -668,7 +754,7 @@ function horaBR(hora) {
 
 }
 
-/* MENSAGENS */
+/* MENSAGEM */
 
 function mensagem(texto, sucesso = false) {
 
@@ -721,13 +807,19 @@ $("formulario").addEventListener(
         if (salvando) return;
 
         if (
+
             modo !== "cadastro" &&
+
             modo !== "editar"
+
         ) return;
 
         if (
+
             modo === "editar" &&
+
             !idSelecionado
+
         ) return;
 
         const nome =
@@ -751,12 +843,19 @@ $("formulario").addEventListener(
         /* VALIDAÇÕES */
 
         if (
+
             !nome ||
+
             !local ||
+
             !dataInicial ||
+
             !dataFinal ||
+
             !horarioInicial ||
+
             !horarioFinal
+
         ) {
 
             mensagem(
@@ -981,7 +1080,7 @@ async function carregarCompromissos() {
 
 }
 
-/* LOCALIZAR REGISTROS */
+/* LOCALIZAR */
 
 function exibirRegistros() {
 
@@ -1052,7 +1151,8 @@ function exibirRegistros() {
 
     for (const item of resultados) {
 
-        const card = document.createElement("article");
+        const card =
+            document.createElement("article");
 
         card.className =
             "registro " + item.situacao;
@@ -1068,51 +1168,33 @@ function exibirRegistros() {
         const campos = [
 
             [
-
                 "Data inicial",
-
                 dataBR(item.data_compromisso)
-
             ],
 
             [
-
                 "Data final",
-
                 dataBR(item.data_final)
-
             ],
 
             [
-
                 "Horário inicial",
-
                 horaBR(item.horario)
-
             ],
 
             [
-
                 "Horário final",
-
                 horaBR(item.horario_final)
-
             ],
 
             [
-
                 "Local",
-
                 item.local || "Não informado"
-
             ],
 
             [
-
                 "Situação",
-
                 situacoes[item.situacao] || item.situacao
-
             ]
 
         ];
@@ -1140,7 +1222,7 @@ function exibirRegistros() {
 
         }
 
-        /* BOTÃO EDITAR */
+        /* EDITAR */
 
         if (modo === "editar") {
 
@@ -1159,7 +1241,7 @@ function exibirRegistros() {
 
         }
 
-        /* BOTÃO EXCLUIR */
+        /* EXCLUIR */
 
         if (modo === "excluir") {
 
@@ -1184,7 +1266,7 @@ function exibirRegistros() {
 
 }
 
-/* SELECIONAR REGISTRO PARA EDIÇÃO */
+/* SELECIONAR PARA EDIÇÃO */
 
 function selecionarRegistro(item) {
 
@@ -1309,9 +1391,7 @@ async function excluirRegistro(item, botao) {
 
         await carregarCompromissos();
 
-        alert(
-            "Compromisso excluído com sucesso!"
-        );
+        alert("Compromisso excluído com sucesso!");
 
     } catch (error) {
 
@@ -1327,7 +1407,7 @@ async function excluirRegistro(item, botao) {
 
 }
 
-/* FILTROS */
+/* PESQUISAS AUTOMÁTICAS */
 
 $("busca").addEventListener(
 
@@ -1353,7 +1433,7 @@ $("filtroSituacao").addEventListener(
 
 );
 
-/* VERIFICAR SEGURANÇA E INICIAR */
+/* SEGURANÇA E INICIALIZAÇÃO */
 
 async function iniciar() {
 
@@ -1386,6 +1466,26 @@ async function iniciar() {
 
         }
 
+        client.auth.onAuthStateChange(
+
+            (event, session) => {
+
+                if (
+
+                    !session ||
+
+                    session.user.id !== ADMIN_UID
+
+                ) {
+
+                    location.replace("index.html");
+
+                }
+
+            }
+
+        );
+
         $("tituloPagina").textContent =
             titulos[modo];
 
@@ -1411,26 +1511,6 @@ async function iniciar() {
             await carregarCompromissos();
 
         }
-
-        client.auth.onAuthStateChange(
-
-            (event, session) => {
-
-                if (
-
-                    !session ||
-
-                    session.user.id !== ADMIN_UID
-
-                ) {
-
-                    location.replace("index.html");
-
-                }
-
-            }
-
-        );
 
     } catch (error) {
 
