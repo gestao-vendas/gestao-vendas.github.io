@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#a21caf">
@@ -11,428 +10,490 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
-
-*{
-box-sizing:border-box;
-margin:0;
-padding:0;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-[hidden]{
-display:none!important;
+[hidden] {
+    display: none !important;
 }
 
-body{
-font-family:Arial,Helvetica,sans-serif;
-background:#a21caf;
-color:#1e293b;
-min-height:100vh;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #a21caf;
+    color: #1e293b;
+    min-height: 100vh;
 }
 
-button,input{
-font-family:inherit;
+button, input {
+    font-family: inherit;
 }
 
-button{
-cursor:pointer;
+button {
+    cursor: pointer;
 }
 
-button:disabled{
-opacity:.6;
-cursor:not-allowed;
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
 }
 
-/* TELA DE LOGIN */
+/* LOGIN */
 
-.login-container{
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:20px;
-background:linear-gradient(
-135deg,#701a75,#a21caf,#d946ef
-);
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(
+        135deg, #701a75, #a21caf, #d946ef
+    );
 }
 
-.login-card{
-width:100%;
-max-width:400px;
-background:white;
-padding:35px;
-border-radius:20px;
-box-shadow:0 20px 60px #0003;
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px #0003;
 }
 
-.login-icon{
-width:80px;
-height:80px;
-background:#fae8ff;
-color:#a21caf;
-border-radius:20px;
-margin:0 auto 20px;
-display:flex;
-align-items:center;
-justify-content:center;
+.login-icon {
+    width: 80px;
+    height: 80px;
+    background: #fae8ff;
+    color: #a21caf;
+    border-radius: 20px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.login-icon svg{
-width:42px;
-height:42px;
+.login-icon svg {
+    width: 42px;
+    height: 42px;
 }
 
-.login-card h1{
-text-align:center;
-color:#86198f;
-font-size:27px;
+.login-card h1 {
+    text-align: center;
+    color: #86198f;
+    font-size: 27px;
 }
 
-.login-subtitle{
-text-align:center;
-color:#64748b;
-font-size:14px;
-margin:12px 0 30px;
+.login-subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin: 12px 0 30px;
 }
 
-.form-group{
-margin-bottom:20px;
+.form-group {
+    margin-bottom: 20px;
 }
 
-.form-group label{
-display:block;
-font-size:13px;
-font-weight:bold;
-margin-bottom:8px;
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
 }
 
-.form-group input{
-width:100%;
-padding:14px;
-border:1px solid #cbd5e1;
-border-radius:9px;
-font-size:16px;
-outline:none;
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 16px;
+    outline: none;
 }
 
-.form-group input:focus{
-border-color:#a21caf;
-box-shadow:0 0 0 3px #fae8ff;
+.form-group input:focus {
+    border-color: #a21caf;
+    box-shadow: 0 0 0 3px #fae8ff;
 }
 
-.password-container{
-position:relative;
+.password-container {
+    position: relative;
 }
 
-.password-container input{
-padding-right:50px;
+.password-container input {
+    padding-right: 50px;
 }
 
-.show-password{
-position:absolute;
-right:12px;
-top:12px;
-border:0;
-background:transparent;
-color:#64748b;
+.show-password {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    border: 0;
+    background: transparent;
+    color: #64748b;
 }
 
-.login-button{
-width:100%;
-background:#a21caf;
-color:white;
-border:none;
-border-radius:9px;
-padding:15px;
-font-size:15px;
-font-weight:bold;
+.login-button {
+    width: 100%;
+    background: #a21caf;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: bold;
 }
 
-.login-button:hover{
-background:#86198f;
+#loginMessage {
+    color: #dc2626;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
 }
 
-#loginMessage{
-color:#dc2626;
-font-size:13px;
-text-align:center;
-margin-top:15px;
-}
-
-.restricted{
-margin-top:25px;
-color:#64748b;
-font-size:12px;
-text-align:center;
+.restricted {
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
 }
 
 /* CABEÇALHO */
 
-header{
-background:#a21caf;
-color:white;
-padding:20px 5%;
-border-bottom:1px solid #ffffff30;
+header {
+    background: #a21caf;
+    color: white;
+    padding: 20px 5%;
+    border-bottom: 1px solid #ffffff30;
 }
 
-.topo{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 }
 
-.brand{
-display:flex;
-align-items:center;
-gap:12px;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.brand-icon{
-width:44px;
-height:44px;
-background:#ffffff20;
-border-radius:10px;
-display:flex;
-align-items:center;
-justify-content:center;
-flex-shrink:0;
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    background: #ffffff20;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-.brand-icon svg{
-width:27px;
-height:27px;
+.brand h1 {
+    font-size: 24px;
 }
 
-.brand h1{
-font-size:24px;
+.brand p {
+    color: #fae8ff;
+    font-size: 12px;
+    margin-top: 5px;
 }
 
-.brand p{
-color:#fae8ff;
-font-size:12px;
-margin-top:5px;
+.admin {
+    font-size: 13px;
+    margin-top: 16px;
 }
 
-.admin{
-font-size:13px;
-margin-top:16px;
+.logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+    color: white;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 11px;
 }
 
-/* BOTÃO SAIR */
-
-.logout{
-display:inline-flex;
-align-items:center;
-gap:5px;
-background:#ffffff20;
-border:1px solid #ffffff30;
-color:white;
-padding:7px 10px;
-border-radius:6px;
-font-size:11px;
-white-space:nowrap;
+.logout svg {
+    width: 14px;
+    height: 14px;
 }
 
-.logout svg{
-width:14px;
-height:14px;
-}
-
-.logout:hover{
-background:#dc2626;
+.logout:hover {
+    background: #dc2626;
 }
 
 /* PAINEL PRINCIPAL */
 
-main{
-max-width:730px;
-margin:auto;
-padding:40px 20px;
+main {
+    max-width: 1120px;
+    margin: auto;
+    padding: 40px 20px;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 690px)
+        minmax(0, 340px);
+    gap: 30px;
+    align-items: start;
 }
 
-.modules{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:30px;
+.modules {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 30px;
 }
 
-/* CAIXAS DOS MÓDULOS */
-
-.module{
-background:white;
-border-radius:13px;
-height:110px;
-padding:12px;
-text-decoration:none;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:12px;
-box-shadow:0 4px 12px #0002;
-transition:.2s;
-cursor:pointer;
+.module {
+    background: white;
+    border-radius: 13px;
+    height: 110px;
+    padding: 12px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px #0002;
+    transition: .2s;
 }
 
-.module:hover{
-transform:translateY(-4px);
-box-shadow:0 8px 18px #0003;
+.module:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px #0003;
 }
 
-.module:active{
-transform:scale(.97);
+.module:active {
+    transform: scale(.97);
 }
 
-.module:focus-visible{
-outline:3px solid white;
-outline-offset:4px;
+.module-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: var(--light);
+    color: var(--color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.module-icon{
-width:44px;
-height:44px;
-border-radius:11px;
-background:var(--light);
-color:var(--color);
-display:flex;
-align-items:center;
-justify-content:center;
+.module-icon svg {
+    width: 26px;
+    height: 26px;
 }
 
-.module-icon svg{
-width:26px;
-height:26px;
+.module h3 {
+    color: var(--color);
+    font-size: 14px;
+    text-align: center;
 }
 
-.module h3{
-color:var(--color);
-font-size:14px;
-line-height:1.3;
-text-align:center;
+/* CORES */
+
+.blue {
+    --color: #2563eb;
+    --light: #dbeafe;
 }
 
-/* CORES DOS MÓDULOS */
-
-.blue{
---color:#2563eb;
---light:#dbeafe;
+.green {
+    --color: #16a34a;
+    --light: #dcfce7;
 }
 
-.green{
---color:#16a34a;
---light:#dcfce7;
+.purple {
+    --color: #9333ea;
+    --light: #f3e8ff;
 }
 
-.purple{
---color:#9333ea;
---light:#f3e8ff;
+.orange {
+    --color: #ea580c;
+    --light: #ffedd5;
 }
 
-.orange{
---color:#ea580c;
---light:#ffedd5;
+.cyan {
+    --color: #0891b2;
+    --light: #cffafe;
 }
 
-.cyan{
---color:#0891b2;
---light:#cffafe;
+.slate {
+    --color: #475569;
+    --light: #e2e8f0;
 }
 
-.slate{
---color:#475569;
---light:#e2e8f0;
+.pink {
+    --color: #db2777;
+    --light: #fce7f3;
 }
 
-.pink{
---color:#db2777;
---light:#fce7f3;
+.gold {
+    --color: #a16207;
+    --light: #fef9c3;
 }
 
-.gold{
---color:#a16207;
---light:#fef9c3;
+.red {
+    --color: #dc2626;
+    --light: #fee2e2;
 }
 
-.red{
---color:#dc2626;
---light:#fee2e2;
+.teal {
+    --color: #0d9488;
+    --light: #ccfbf1;
 }
 
-.teal{
---color:#0d9488;
---light:#ccfbf1;
+/* AGENDA SEMANAL */
+
+.agenda {
+    background: white;
+    border-radius: 13px;
+    padding: 20px;
+    box-shadow: 0 4px 12px #0002;
+    min-width: 0;
 }
 
-/* CARREGAMENTO */
-
-#loading{
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-color:white;
-font-size:16px;
-padding:20px;
-text-align:center;
+.agenda-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
 }
 
-/* RESPONSIVIDADE */
-
-@media(max-width:650px){
-
-main{
-max-width:490px;
+.agenda-top h2 {
+    font-size: 17px;
+    color: #86198f;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.modules{
-grid-template-columns:repeat(2,minmax(0,1fr));
+.agenda-top a {
+    color: #a21caf;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
+.agenda-periodo {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 16px;
 }
 
-@media(max-width:500px){
-
-header{
-padding:18px 15px;
+.agenda-item {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
 }
 
-.brand h1{
-font-size:20px;
+.agenda-item.hoje {
+    background: #fef2f2;
+    border-color: #dc2626;
 }
 
-.brand p{
-font-size:10px;
+.agenda-item.amanha {
+    background: #fff7ed;
+    border-color: #ea580c;
 }
 
-.admin{
-font-size:12px;
+.agenda-item strong {
+    display: block;
+    font-size: 14px;
+    margin: 5px 0;
 }
 
-main{
-padding:30px 18px;
+.agenda-item small {
+    font-size: 12px;
+    color: #475569;
+    display: block;
 }
 
-.modules{
-gap:30px;
+.agenda-data {
+    font-size: 12px;
+    font-weight: bold;
+    color: #1d4ed8;
 }
 
-.module{
-height:110px;
-padding:10px;
+.hoje .agenda-data {
+    color: #b91c1c;
 }
 
-.module h3{
-font-size:12px;
+.amanha .agenda-data {
+    color: #c2410c;
 }
 
-.login-card{
-padding:25px;
+.agenda-vazia {
+    font-size: 13px;
+    color: #64748b;
+    padding: 16px 0;
 }
 
+.agenda-lista {
+    max-height: 510px;
+    overflow: auto;
+}
+
+#loading {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* CELULAR */
+
+@media(max-width: 900px) {
+    main {
+        display: flex;
+        flex-direction: column;
+        max-width: 730px;
+    }
+
+    .modules, .agenda {
+        width: 100%;
+    }
+}
+
+@media(max-width: 650px) {
+    main {
+        max-width: 490px;
+        padding: 30px 18px;
+    }
+
+    .modules {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .brand h1 {
+        font-size: 20px;
+    }
+
+    .module h3 {
+        font-size: 12px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    header {
+        padding: 18px 15px;
+    }
 }
 
 </style>
@@ -441,126 +502,116 @@ padding:25px;
 <body>
 
 <div id="loading">
-Verificando acesso...
+    Verificando acesso...
 </div>
 
-<!-- TELA DE LOGIN -->
+<!-- LOGIN -->
 
-<div id="loginScreen" class="login-container" hidden>
+<div id="loginScreen"
+     class="login-container" hidden>
 
-<div class="login-card">
+    <div class="login-card">
 
-<div class="login-icon">
-<i data-lucide="shopping-cart"></i>
-</div>
+        <div class="login-icon">
+            <i data-lucide="shopping-cart"></i>
+        </div>
 
-<h1>Gestão de Vendas</h1>
+        <h1>Gestão de Vendas</h1>
 
-<p class="login-subtitle">
-Sistema de Gestão Minhas Vendas
-</p>
+        <p class="login-subtitle">
+            Sistema de Gestão Minhas Vendas
+        </p>
 
-<form id="loginForm">
+        <form id="loginForm">
 
-<div class="form-group">
+            <div class="form-group">
+                <label for="email">E-mail</label>
 
-<label for="email">E-mail</label>
+                <input type="email"
+                       id="email"
+                       autocomplete="username"
+                       placeholder="Digite seu e-mail"
+                       required>
+            </div>
 
-<input
-type="email"
-id="email"
-placeholder="Digite seu e-mail"
-autocomplete="username"
-required>
+            <div class="form-group">
 
-</div>
+                <label for="password">Senha</label>
 
-<div class="form-group">
+                <div class="password-container">
 
-<label for="password">Senha</label>
+                    <input type="password"
+                           id="password"
+                           autocomplete="current-password"
+                           placeholder="Digite sua senha"
+                           required>
 
-<div class="password-container">
+                    <button type="button"
+                            id="showPassword"
+                            class="show-password"
+                            aria-label="Mostrar ou ocultar senha">
 
-<input
-type="password"
-id="password"
-placeholder="Digite sua senha"
-autocomplete="current-password"
-required>
+                        <i data-lucide="eye"></i>
 
-<button
-type="button"
-class="show-password"
-id="showPassword"
-aria-label="Mostrar ou ocultar senha">
+                    </button>
 
-<i data-lucide="eye"></i>
+                </div>
 
-</button>
+            </div>
 
-</div>
-</div>
+            <button type="submit"
+                    class="login-button"
+                    id="loginButton">
 
-<button
-type="submit"
-class="login-button"
-id="loginButton">
+                Entrar no sistema
 
-Entrar no sistema
+            </button>
 
-</button>
+        </form>
 
-</form>
+        <p id="loginMessage" role="status"></p>
 
-<p id="loginMessage" role="status"></p>
+        <p class="restricted">
+            Acesso exclusivo
+        </p>
 
-<p class="restricted">
-Acesso exclusivo
-</p>
+    </div>
 
 </div>
-</div>
 
-<!-- PAINEL PRINCIPAL -->
+<!-- DASHBOARD -->
 
 <div id="dashboard" hidden>
 
 <header>
 
-<div class="topo">
+    <div class="topo">
 
-<div class="brand">
+        <div class="brand">
 
-<div class="brand-icon">
-<i data-lucide="shopping-cart"></i>
-</div>
+            <div class="brand-icon">
+                <i data-lucide="shopping-cart"></i>
+            </div>
 
-<div>
+            <div>
+                <h1>Gestão de Vendas</h1>
+                <p>Sistema de Gestão Minhas Vendas</p>
+            </div>
 
-<h1>Gestão de Vendas</h1>
+        </div>
 
-<p>Sistema de Gestão Minhas Vendas</p>
+        <button class="logout" id="logoutButton">
+            <i data-lucide="log-out"></i>
+            Sair
+        </button>
 
-</div>
-</div>
+    </div>
 
-<button class="logout" id="logoutButton">
-
-<i data-lucide="log-out"></i>
-
-Sair
-
-</button>
-
-</div>
-
-<div class="admin">
-
-<strong>
-Suzana Conceição Enrique Bordim
-</strong>
-
-</div>
+    <div class="admin">
+        <strong>
+            Suzana Conceição Enrique Bordim
+        </strong>
+    </div>
 
 </header>
 
@@ -568,133 +619,120 @@ Suzana Conceição Enrique Bordim
 
 <div class="modules">
 
-<!-- 1. CLIENTES -->
+    <a href="clientes.html" class="module blue">
+        <div class="module-icon">
+            <i data-lucide="users"></i>
+        </div>
+        <h3>Clientes</h3>
+    </a>
 
-<a href="clientes.html" class="module blue">
+    <a href="vendas.html" class="module green">
+        <div class="module-icon">
+            <i data-lucide="shopping-cart"></i>
+        </div>
+        <h3>Vendas</h3>
+    </a>
 
-<div class="module-icon">
-<i data-lucide="users"></i>
-</div>
+    <a href="ofertas.html" class="module purple">
+        <div class="module-icon">
+            <i data-lucide="tags"></i>
+        </div>
+        <h3>Ofertas</h3>
+    </a>
 
-<h3>Clientes</h3>
+    <a href="alerta-ofertas.html" class="module orange">
+        <div class="module-icon">
+            <i data-lucide="bell-ring"></i>
+        </div>
+        <h3>Alerta Ofertas</h3>
+    </a>
 
-</a>
+    <a href="indices.html" class="module cyan">
+        <div class="module-icon">
+            <i data-lucide="gauge"></i>
+        </div>
+        <h3>Índices</h3>
+    </a>
 
-<!-- 2. VENDAS -->
+    <a href="relatorios.html" class="module slate">
+        <div class="module-icon">
+            <i data-lucide="file-text"></i>
+        </div>
+        <h3>Relatórios</h3>
+    </a>
 
-<a href="vendas.html" class="module green">
+    <a href="estatistica.html" class="module pink">
+        <div class="module-icon">
+            <i data-lucide="chart-no-axes-combined"></i>
+        </div>
+        <h3>Estatística</h3>
+    </a>
 
-<div class="module-icon">
-<i data-lucide="shopping-cart"></i>
-</div>
+    <a href="clientes-premium.html" class="module gold">
+        <div class="module-icon">
+            <i data-lucide="gem"></i>
+        </div>
+        <h3>Clientes Premium</h3>
+    </a>
 
-<h3>Vendas</h3>
+    <a href="cliente-do-mes.html" class="module red">
+        <div class="module-icon">
+            <i data-lucide="trophy"></i>
+        </div>
+        <h3>Cliente do Mês</h3>
+    </a>
 
-</a>
+    <a href="perfil-cliente.html" class="module teal">
+        <div class="module-icon">
+            <i data-lucide="contact"></i>
+        </div>
+        <h3>Perfil do Cliente</h3>
+    </a>
 
-<!-- 3. OFERTAS -->
-
-<a href="ofertas.html" class="module purple">
-
-<div class="module-icon">
-<i data-lucide="tags"></i>
-</div>
-
-<h3>Ofertas</h3>
-
-</a>
-
-<!-- 4. ALERTA OFERTAS -->
-
-<a href="alerta-ofertas.html" class="module orange">
-
-<div class="module-icon">
-<i data-lucide="bell-ring"></i>
-</div>
-
-<h3>Alerta Ofertas</h3>
-
-</a>
-
-<!-- 5. ÍNDICES -->
-
-<a href="indices.html" class="module cyan">
-
-<div class="module-icon">
-<i data-lucide="gauge"></i>
-</div>
-
-<h3>Índices</h3>
-
-</a>
-
-<!-- 6. RELATÓRIOS -->
-
-<a href="relatorios.html" class="module slate">
-
-<div class="module-icon">
-<i data-lucide="file-text"></i>
-</div>
-
-<h3>Relatórios</h3>
-
-</a>
-
-<!-- 7. ESTATÍSTICA -->
-
-<a href="estatistica.html" class="module pink">
-
-<div class="module-icon">
-<i data-lucide="chart-no-axes-combined"></i>
-</div>
-
-<h3>Estatística</h3>
-
-</a>
-
-<!-- 8. CLIENTES PREMIUM -->
-
-<a href="clientes-premium.html" class="module gold">
-
-<div class="module-icon">
-<i data-lucide="gem"></i>
-</div>
-
-<h3>Clientes Premium</h3>
-
-</a>
-
-<!-- 9. CLIENTE DO MÊS -->
-
-<a href="cliente-do-mes.html" class="module red">
-
-<div class="module-icon">
-<i data-lucide="trophy"></i>
-</div>
-
-<h3>Cliente do Mês</h3>
-
-</a>
-
-<!-- 10. PERFIL DO CLIENTE -->
-
-<a href="perfil-cliente.html" class="module teal">
-
-<div class="module-icon">
-<i data-lucide="contact"></i>
-</div>
-
-<h3>Perfil do Cliente</h3>
-
-</a>
+    <a href="compromissos.html" class="module purple">
+        <div class="module-icon">
+            <i data-lucide="calendar-check"></i>
+        </div>
+        <h3>Compromissos</h3>
+    </a>
 
 </div>
+
+<!-- AGENDA LATERAL -->
+
+<aside class="agenda">
+
+    <div class="agenda-top">
+
+        <h2>
+            <i data-lucide="calendar-days"></i>
+            Próximos compromissos
+        </h2>
+
+        <a href="cadastro-compromissos.html">
+            + Novo
+        </a>
+
+    </div>
+
+    <p id="agendaPeriodo"
+       class="agenda-periodo"></p>
+
+    <div id="agendaLista"
+         class="agenda-lista"
+         aria-live="polite">
+
+        <p class="agenda-vazia">
+            Carregando compromissos...
+        </p>
+
+    </div>
+
+</aside>
 
 </main>
 
 </div>
-
-<!-- CONEXÃO COM SUPABASE -->
 
 <script>
 
@@ -710,241 +748,394 @@ const ADMIN_UID =
 const $ = id => document.getElementById(id);
 
 let client;
+let agendaRequisicao = 0;
 
-/* ATUALIZAR ÍCONES */
-
-function atualizarIcones(){
-
-if(window.lucide){
-
-lucide.createIcons();
-
+function atualizarIcones() {
+    if (window.lucide) lucide.createIcons();
 }
 
+/* DATAS */
+
+function diaLocal(delta = 0) {
+
+    const partes = new Intl.DateTimeFormat(
+        "en-CA",
+        {
+            timeZone: "America/Sao_Paulo",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }
+    ).formatToParts(new Date());
+
+    const p = Object.fromEntries(
+        partes.map(x => [x.type, x.value])
+    );
+
+    const dia = new Date(
+        Date.UTC(
+            +p.year,
+            +p.month - 1,
+            +p.day + delta
+        )
+    );
+
+    return dia.toISOString().slice(0, 10);
 }
 
-/* MOSTRAR LOGIN */
-
-function mostrarLogin(mensagem=""){
-
-$("loading").hidden=true;
-$("dashboard").hidden=true;
-$("loginScreen").hidden=false;
-
-$("loginMessage").textContent=mensagem;
-
-$("password").value="";
-$("password").type="password";
-
-$("showPassword").innerHTML=
-'<i data-lucide="eye"></i>';
-
-atualizarIcones();
-
+function dataBR(data) {
+    return data.split("-").reverse().join("/");
 }
 
-/* MOSTRAR PAINEL */
+/* AGENDA */
 
-function mostrarPainel(){
+function mensagemAgenda(mensagem) {
 
-$("loading").hidden=true;
-$("loginScreen").hidden=true;
-$("dashboard").hidden=false;
+    const p = document.createElement("p");
 
-$("password").value="";
-$("loginMessage").textContent="";
+    p.className = "agenda-vazia";
+    p.textContent = mensagem;
 
-atualizarIcones();
-
+    $("agendaLista").replaceChildren(p);
 }
 
-/* VALIDAR ACESSO */
+async function carregarAgenda() {
 
-async function validarAcesso(user){
+    if (!client || $("dashboard").hidden) return;
 
-if(!user){
+    const requisicao = ++agendaRequisicao;
 
-mostrarLogin();
-return;
+    const hoje = diaLocal();
+    const amanha = diaLocal(1);
+    const fim = diaLocal(6);
 
+    $("agendaPeriodo").textContent =
+        dataBR(hoje) + " a " + dataBR(fim);
+
+    try {
+
+        const { data, error } = await client
+            .from("compromissos")
+            .select("titulo,categoria,data_compromisso,horario,prioridade")
+            .eq("situacao", "pendente")
+            .gte("data_compromisso", hoje)
+            .lte("data_compromisso", fim)
+            .order("data_compromisso")
+            .order("horario", {
+                ascending: true,
+                nullsFirst: false
+            });
+
+        if (
+            requisicao !== agendaRequisicao ||
+            $("dashboard").hidden
+        ) return;
+
+        if (error) throw error;
+
+        if (!data.length) {
+
+            mensagemAgenda(
+                "Nenhum compromisso pendente nos próximos sete dias."
+            );
+
+            return;
+        }
+
+        const lista = document.createDocumentFragment();
+
+        for (const item of data) {
+
+            const card = document.createElement("article");
+
+            card.className = "agenda-item";
+
+            let prefixo = "";
+
+            if (item.data_compromisso === hoje) {
+
+                card.classList.add("hoje");
+                prefixo = "Hoje · ";
+
+            } else if (item.data_compromisso === amanha) {
+
+                card.classList.add("amanha");
+                prefixo = "Amanhã · ";
+
+            }
+
+            const dataItem = document.createElement("div");
+
+            dataItem.className = "agenda-data";
+
+            dataItem.textContent =
+                prefixo +
+                dataBR(item.data_compromisso) +
+                (
+                    item.horario
+                    ? " às " + item.horario.slice(0, 5)
+                    : ""
+                );
+
+            const titulo = document.createElement("strong");
+
+            titulo.textContent = item.titulo;
+
+            const info = document.createElement("small");
+
+            info.textContent = [
+                item.categoria,
+                item.prioridade === "alta"
+                    ? "Prioridade alta"
+                    : ""
+            ].filter(Boolean).join(" · ");
+
+            card.append(dataItem, titulo, info);
+
+            lista.append(card);
+        }
+
+        $("agendaLista").replaceChildren(lista);
+
+    } catch (error) {
+
+        if (
+            requisicao === agendaRequisicao &&
+            !$("dashboard").hidden
+        ) {
+
+            mensagemAgenda(
+                "Não foi possível carregar os compromissos."
+            );
+
+        }
+
+    }
 }
 
-if(user.id!==ADMIN_UID){
+/* LOGIN */
 
-mostrarLogin("Acesso não autorizado.");
+function mostrarLogin(mensagem = "") {
 
-await client.auth.signOut();
+    $("loading").hidden = true;
+    $("dashboard").hidden = true;
+    $("loginScreen").hidden = false;
 
-mostrarLogin("Acesso não autorizado.");
+    agendaRequisicao++;
 
-return;
+    mensagemAgenda("Carregando compromissos...");
 
+    $("loginMessage").textContent = mensagem;
+    $("password").value = "";
+    $("password").type = "password";
+
+    $("showPassword").innerHTML =
+        '<i data-lucide="eye"></i>';
+
+    atualizarIcones();
 }
 
-mostrarPainel();
+function mostrarPainel() {
 
+    $("loading").hidden = true;
+    $("loginScreen").hidden = true;
+    $("dashboard").hidden = false;
+
+    $("password").value = "";
+    $("loginMessage").textContent = "";
+
+    atualizarIcones();
+
+    carregarAgenda();
 }
 
-/* INICIAR SISTEMA */
+async function validarAcesso(user) {
 
-async function iniciar(){
+    if (!user) {
+        mostrarLogin();
+        return;
+    }
 
-try{
+    if (user.id !== ADMIN_UID) {
 
-client=window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+        mostrarLogin("Acesso não autorizado.");
 
-const {data,error}=
-await client.auth.getUser();
+        await client.auth.signOut();
 
-if(error||!data.user){
+        mostrarLogin("Acesso não autorizado.");
 
-mostrarLogin();
+        return;
+    }
 
-}else{
-
-await validarAcesso(data.user);
-
+    mostrarPainel();
 }
 
-client.auth.onAuthStateChange((event,session)=>{
+async function iniciar() {
 
-if(!session){
+    try {
 
-mostrarLogin();
+        client = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
 
-}else if(session.user.id!==ADMIN_UID){
+        const { data, error } =
+            await client.auth.getUser();
 
-mostrarLogin("Acesso não autorizado.");
+        if (error || !data.user) {
 
-setTimeout(()=>{
+            mostrarLogin();
 
-client.auth.signOut();
+        } else {
 
-},0);
+            await validarAcesso(data.user);
 
+        }
+
+        client.auth.onAuthStateChange(
+            (event, session) => {
+
+                if (!session) {
+
+                    mostrarLogin();
+
+                } else if (
+                    session.user.id !== ADMIN_UID
+                ) {
+
+                    mostrarLogin(
+                        "Acesso não autorizado."
+                    );
+
+                    setTimeout(
+                        () => client.auth.signOut(),
+                        0
+                    );
+
+                }
+
+            }
+        );
+
+    } catch (error) {
+
+        mostrarLogin("Falha na conexão.");
+
+    }
 }
-
-});
-
-}catch(error){
-
-mostrarLogin(
-"Não foi possível conectar ao sistema."
-);
-
-}
-
-}
-
-/* REALIZAR LOGIN */
 
 $("loginForm").addEventListener(
-"submit",
-async event=>{
+    "submit",
+    async event => {
 
-event.preventDefault();
+        event.preventDefault();
 
-if(!client){
+        if (!client) {
+            mostrarLogin("Conexão indisponível.");
+            return;
+        }
 
-mostrarLogin(
-"Conexão indisponível. Atualize a página."
+        $("loginButton").disabled = true;
+
+        $("loginButton").textContent =
+            "Entrando...";
+
+        try {
+
+            const { data, error } =
+                await client.auth.signInWithPassword({
+
+                    email: $("email").value.trim(),
+
+                    password: $("password").value
+
+                });
+
+            if (error) throw error;
+
+            await validarAcesso(data.user);
+
+        } catch (error) {
+
+            mostrarLogin(
+                "E-mail ou senha incorretos, ou falha de conexão."
+            );
+
+        } finally {
+
+            $("loginButton").disabled = false;
+
+            $("loginButton").textContent =
+                "Entrar no sistema";
+
+        }
+
+    }
 );
 
-return;
+$("showPassword").onclick = () => {
 
-}
+    const campo = $("password");
 
-const email=$("email").value.trim();
+    const mostrar = campo.type === "password";
 
-const password=$("password").value;
+    campo.type = mostrar ? "text" : "password";
 
-$("loginButton").disabled=true;
+    $("showPassword").innerHTML = mostrar
+        ? '<i data-lucide="eye-off"></i>'
+        : '<i data-lucide="eye"></i>';
 
-$("loginButton").textContent="Entrando...";
-
-$("loginMessage").textContent="";
-
-try{
-
-const {data,error}=
-await client.auth.signInWithPassword({
-
-email,
-password
-
-});
-
-if(error) throw error;
-
-await validarAcesso(data.user);
-
-}catch(error){
-
-mostrarLogin(
-"E-mail ou senha incorretos, ou falha de conexão."
-);
-
-}finally{
-
-$("loginButton").disabled=false;
-
-$("loginButton").textContent=
-"Entrar no sistema";
-
-}
-
-});
-
-/* MOSTRAR OU OCULTAR SENHA */
-
-$("showPassword").onclick=()=>{
-
-const campo=$("password");
-
-const mostrar=campo.type==="password";
-
-campo.type=mostrar?"text":"password";
-
-$("showPassword").innerHTML=mostrar?
-
-'<i data-lucide="eye-off"></i>':
-
-'<i data-lucide="eye"></i>';
-
-atualizarIcones();
-
+    atualizarIcones();
 };
 
-/* SAIR DO SISTEMA */
+$("logoutButton").onclick = async () => {
 
-$("logoutButton").onclick=async()=>{
+    $("logoutButton").disabled = true;
 
-$("logoutButton").disabled=true;
+    try {
 
-try{
+        const { error } =
+            await client.auth.signOut();
 
-const {error}=await client.auth.signOut();
+        if (error) throw error;
 
-if(error) throw error;
+        mostrarLogin();
 
-mostrarLogin();
+    } catch (error) {
 
-}catch(error){
+        alert("Não foi possível sair.");
 
-alert(
-"Não foi possível encerrar a sessão."
+    } finally {
+
+        $("logoutButton").disabled = false;
+
+    }
+};
+
+/* ATUALIZAÇÃO AUTOMÁTICA */
+
+window.addEventListener(
+    "focus",
+    carregarAgenda
 );
 
-}finally{
+window.addEventListener(
+    "pageshow",
+    carregarAgenda
+);
 
-$("logoutButton").disabled=false;
+document.addEventListener(
+    "visibilitychange",
+    () => {
+        if (!document.hidden) carregarAgenda();
+    }
+);
 
-}
+setInterval(() => {
 
-};
+    if (!document.hidden) carregarAgenda();
+
+}, 60000);
 
 atualizarIcones();
 
