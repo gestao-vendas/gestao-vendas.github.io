@@ -1,697 +1,1557 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#6d28d9">
+<meta name="theme-color" content="#a21caf">
 
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<title>Localizar Clientes - Gestão de Vendas</title>
+<title>Clientes | Minhas Vendas</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
 
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-
-body{
-margin:0;
-font:15px Arial,sans-serif;
-background:#6d28d9;
-color:#1e293b;
+* {
+    box-sizing: border-box;
 }
 
-header,footer{
-color:white;
-padding:22px 5%;
-border-bottom:1px solid #ffffff30;
+[hidden] {
+    display: none !important;
 }
 
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px;
+body {
+    margin: 0;
+    background: #a21caf;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
 }
 
-h1{font-size:25px;margin:0}
+/* CABEÇALHO */
 
-header p,footer p{
-font-size:13px;
-color:#ede9fe;
-margin:6px 0;
+header {
+    padding: 20px 5%;
+    border-bottom: 1px solid #ffffff30;
 }
 
-main{
-max-width:1000px;
-margin:auto;
-padding:30px 15px;
-min-height:78vh;
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-nav{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-bottom:20px;
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
 }
 
-nav a{
-color:white;
-background:#ffffff20;
-padding:12px;
-border-radius:8px;
-text-decoration:none;
+.icone {
+    width: 44px;
+    height: 44px;
+    background: #ffffff20;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
 }
 
-.card{
-background:white;
-border-radius:15px;
-border-top:5px solid #facc15;
-padding:24px;
-margin-bottom:20px;
-box-shadow:0 5px 20px #0002;
+h1 {
+    font-size: 24px;
+    margin: 0;
 }
 
-h2{
-color:#a16207;
-font-size:22px;
-margin:0 0 20px;
+small {
+    color: #fae8ff;
+    font-size: 12px;
 }
 
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:16px;
+.admin {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: bold;
 }
 
-input,select{
-width:100%;
-min-width:0;
-padding:12px;
-border:1px solid #cbd5e1;
-border-radius:8px;
-font:16px Arial;
+.voltar {
+    color: white;
+    text-decoration: none;
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
 }
 
-button{
-border:0;
-border-radius:8px;
-padding:12px 16px;
-font-weight:bold;
-cursor:pointer;
-background:#facc15;
-color:#422006;
+/* ÁREA PRINCIPAL */
+
+main {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 18px;
 }
 
-button:disabled{
-opacity:.5;
-cursor:not-allowed;
+section {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    color: #333;
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px #00000015;
 }
 
-.gray{
-background:#e2e8f0;
-color:#334155;
+h2 {
+    color: #86198f;
+    font-size: 18px;
+    margin-top: 0;
 }
 
-.search,.actions{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin:15px 0;
-align-items:center;
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
 }
 
-.search input{
-flex:1;
-min-width:150px;
+input, select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+    color: #333;
 }
 
-.search select{width:auto}
-
-.result{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-border:1px solid #e2e8f0;
-padding:14px;
-border-radius:8px;
-margin:10px 0;
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #9333ea;
 }
 
-.result p{
-font-size:13px;
-color:#64748b;
-margin:6px 0;
+/* BOTÕES */
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 15px;
+    color: white;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
 }
 
-.datum{
-background:#f8fafc;
-border:1px solid #e2e8f0;
-padding:14px;
-border-radius:8px;
-overflow-wrap:anywhere;
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
-.datum small{
-display:block;
-color:#64748b;
-margin-bottom:8px;
+.pesquisar {
+    background: #2563eb;
 }
 
-footer{
-text-align:center;
-border-top:1px solid #ffffff30;
+.visualizar {
+    background: #a16207;
 }
 
-#loading{
-color:white;
-text-align:center;
-padding:40vh 15px;
+.excluir {
+    background: #dc2626;
 }
 
-@media(max-width:600px){
+.secondary {
+    background: #64748b;
+}
 
-.grid{grid-template-columns:1fr}
-.card{padding:16px}
-.search select{width:100%}
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* RESULTADOS */
+
+.result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.result span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.result button {
+    flex-shrink: 0;
+}
+
+.nomeCliente {
+    color: #86198f;
+    font-size: 15px;
+    font-weight: bold;
+    display: block;
+}
+
+.infoCliente {
+    color: #64748b;
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+}
+
+/* DADOS DO CLIENTE */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.grid > div {
+    min-width: 0;
+}
+
+.total {
+    grid-column: 1 / -1;
+}
+
+.dado {
+    min-height: 42px;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    padding: 12px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* AVISO DE EXCLUSÃO */
+
+.aviso {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+/* AUTORIZAÇÃO WHATSAPP */
+
+.autorizado {
+    color: #166534;
+    font-weight: bold;
+}
+
+.naoAutorizado {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+#status {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+/* RESPONSIVIDADE PARA IPHONE */
+
+@media(max-width:600px) {
+
+    header {
+        padding: 18px 15px;
+    }
+
+    h1 {
+        font-size: 19px;
+    }
+
+    main {
+        padding: 0 15px;
+        margin: 20px auto;
+    }
+
+    section {
+        padding: 16px;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .grid > div {
+        width: 100%;
+        min-width: 0;
+    }
+
+    input, select {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 46px;
+        font-size: 16px;
+    }
+
+    .dado {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .result {
+        gap: 8px;
+    }
+
+    .result button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .acoes button {
+        width: 100%;
+    }
 
 }
 
 </style>
+
 </head>
 
 <body>
 
-<div id="loading">Verificando acesso...</div>
-
-<div id="conteudo" hidden>
-
 <header>
 
-<div>
-<h1>Localizar Clientes</h1>
-<p>Sistema de Gestão Minhas Vendas</p>
-</div>
+    <div class="topo">
 
-<div>
-<strong>Suzana Conceição Enrique Bordim</strong>
-<p>Administradora</p>
-</div>
+        <div class="marca">
+
+            <div class="icone" id="icone">
+                <i data-lucide="search"></i>
+            </div>
+
+            <div>
+
+                <h1 id="tituloPagina">
+                    Clientes
+                </h1>
+
+                <small>
+                    Sistema de Gestão Minhas Vendas
+                </small>
+
+            </div>
+
+        </div>
+
+        <a href="clientes.html" class="voltar">
+            ← Voltar
+        </a>
+
+    </div>
+
+    <div class="admin">
+        Suzana Conceição Enrique Bordim
+    </div>
 
 </header>
 
 <main>
 
-<nav>
+<p id="loading">
+    Verificando acesso...
+</p>
 
-<a href="clientes.html">← Voltar para Clientes</a>
+<div id="app" hidden>
 
-<a href="index.html">Painel principal</a>
+<!-- PESQUISA -->
 
-</nav>
+<section id="searchPanel">
 
-<section class="card">
+    <h2 id="tituloPesquisa">
+        Pesquisar cliente
+    </h2>
 
-<h2>Pesquisar clientes</h2>
+    <label for="filter">
+        Buscar por
+    </label>
 
-<form id="pesquisa" class="search">
+    <select id="filter">
 
-<select id="filtro" aria-label="Pesquisar por">
+        <option value="nome_completo">
+            Nome completo
+        </option>
 
-<option value="nome_completo">Nome completo</option>
-<option value="cpf">CPF</option>
-<option value="telefone">Telefone</option>
-<option value="celular">Celular</option>
-<option value="whatsapp">WhatsApp</option>
-<option value="cidade">Cidade</option>
-<option value="uf">UF</option>
+        <option value="cpf">CPF</option>
 
-</select>
+        <option value="telefone">Telefone</option>
 
-<input id="busca" type="search"
-placeholder="Digite sua pesquisa"
-aria-label="Pesquisa">
+        <option value="celular">Celular</option>
 
-<button>Pesquisar</button>
+        <option value="whatsapp">WhatsApp</option>
 
-</form>
+        <option value="cidade">Cidade</option>
 
-<button id="listar" class="gray">Listar todos</button>
+        <option value="uf">UF</option>
 
-<p id="total"></p>
+    </select>
 
-<div id="resultados"></div>
+    <label for="query">
+        Pesquisa
+    </label>
 
-<div class="actions">
+    <input id="query"
+           type="search"
+           placeholder="Digite os dados do cliente">
 
-<button id="anterior" class="gray" disabled>
-Anterior
-</button>
+    <p>
 
-<span id="pagina">Página 1</span>
+        <button type="button"
+                class="pesquisar"
+                id="search">
 
-<button id="proxima" class="gray" disabled>
-Próxima
-</button>
+            Pesquisar
 
-</div>
+        </button>
+
+    </p>
+
+    <div id="results"></div>
+
+    <p id="paginacao" hidden>
+
+        <button type="button"
+                class="secondary"
+                id="prev">
+
+            Anterior
+
+        </button>
+
+        <span id="page"></span>
+
+        <button type="button"
+                class="secondary"
+                id="next">
+
+            Próxima
+
+        </button>
+
+    </p>
 
 </section>
 
-<section class="card" id="painel" hidden>
+<!-- INFORMAÇÕES DO CLIENTE -->
 
-<h2>Informações do cliente</h2>
+<section id="detalhes" hidden>
 
-<div id="dados" class="grid"></div>
+    <h2 id="tituloDetalhes">
+        Informações do cliente
+    </h2>
 
-<div class="actions">
+    <div class="grid">
 
-<button id="fechar" class="gray">
-Fechar informações
-</button>
+        <div class="total">
 
-</div>
+            <label>Nome completo</label>
+
+            <div class="dado" id="nome"></div>
+
+        </div>
+
+        <div>
+
+            <label>CPF</label>
+
+            <div class="dado" id="cpf"></div>
+
+        </div>
+
+        <div>
+
+            <label>Gênero</label>
+
+            <div class="dado" id="genero"></div>
+
+        </div>
+
+        <div>
+
+            <label>Data de nascimento</label>
+
+            <div class="dado" id="nascimento"></div>
+
+        </div>
+
+        <div>
+
+            <label>Idade</label>
+
+            <div class="dado" id="idade"></div>
+
+        </div>
+
+        <div>
+
+            <label>Telefone</label>
+
+            <div class="dado" id="telefone"></div>
+
+        </div>
+
+        <div>
+
+            <label>Celular</label>
+
+            <div class="dado" id="celular"></div>
+
+        </div>
+
+        <div class="total">
+
+            <label>WhatsApp</label>
+
+            <div class="dado" id="whatsapp"></div>
+
+        </div>
+
+        <div class="total">
+
+            <label>Autorização de ofertas pelo WhatsApp</label>
+
+            <div class="dado" id="autorizacao"></div>
+
+        </div>
+
+        <div>
+
+            <label>Data da autorização</label>
+
+            <div class="dado" id="dataAutorizacao"></div>
+
+        </div>
+
+        <div>
+
+            <label>Data do cancelamento</label>
+
+            <div class="dado" id="dataCancelamento"></div>
+
+        </div>
+
+        <div>
+
+            <label>Primeira compra comigo</label>
+
+            <div class="dado" id="primeira"></div>
+
+        </div>
+
+        <div>
+
+            <label>Data da primeira compra</label>
+
+            <div class="dado" id="compra"></div>
+
+        </div>
+
+        <div>
+
+            <label>Cidade</label>
+
+            <div class="dado" id="cidade"></div>
+
+        </div>
+
+        <div>
+
+            <label>UF</label>
+
+            <div class="dado" id="uf"></div>
+
+        </div>
+
+        <div class="total">
+
+            <label>Data de cadastro</label>
+
+            <div class="dado" id="cadastro"></div>
+
+        </div>
+
+    </div>
+
+    <!-- CONFIRMAÇÃO DE EXCLUSÃO -->
+
+    <div id="painelExclusao" hidden>
+
+        <div class="aviso">
+
+            <strong>Atenção!</strong>
+
+            A exclusão é permanente.
+
+            Confira os dados antes de continuar.
+
+            Vendas vinculadas podem impedir a exclusão.
+
+        </div>
+
+        <label for="confirmacao">
+
+            Digite EXCLUIR para confirmar
+
+        </label>
+
+        <input type="text"
+               id="confirmacao"
+               autocomplete="off"
+               placeholder="EXCLUIR">
+
+    </div>
+
+    <div class="acoes">
+
+        <button type="button"
+                class="excluir"
+                id="botaoExcluir"
+                hidden
+                disabled>
+
+            Excluir definitivamente
+
+        </button>
+
+        <button type="button"
+                class="secondary"
+                id="fechar">
+
+            Voltar à pesquisa
+
+        </button>
+
+    </div>
 
 </section>
+
+<section id="status"
+         role="status"
+         hidden></section>
+
+</div>
 
 </main>
 
-<footer>
-
-<strong>Gestão de Vendas</strong>
-
-<p>Sistema de Gestão Minhas Vendas</p>
-
-<p>Suzana Conceição Enrique Bordim</p>
-
-<p>Área de acesso administrativo</p>
-
-</footer>
-
-</div>
-
 <script>
 
-const URL_SUPABASE =
-"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
-
-const KEY =
-"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
+/* CONEXÃO SUPABASE */
 
 const ADMIN =
 "e104f507-f151-4b34-81be-f0df4bdbfcd3";
 
-const $=id=>document.getElementById(id);
+const SUPABASE_URL =
+"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
 
-let client;
-let ocupado=false;
-let pagina=0;
-let total=0;
-let termo="";
-let filtro="nome_completo";
+const SUPABASE_KEY =
+"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
 
-const limite=50;
+const db = window.supabase.createClient(
 
-const numeros=v=>
-String(v??"").replace(/\D/g,"");
+    SUPABASE_URL,
 
-function cpfMask(v){
+    SUPABASE_KEY
 
-return numeros(v)
-.slice(0,11)
-.replace(/(\d{3})(\d)/,"$1.$2")
-.replace(/(\d{3})(\d)/,"$1.$2")
-.replace(/(\d{3})(\d{1,2})$/,"$1-$2");
-
-}
-
-function tel(v){
-
-const n=numeros(v);
-
-if(n.length===10){
-
-return "("+n.slice(0,2)+") "+
-n.slice(2,6)+"-"+n.slice(6);
-
-}
-
-if(n.length===11){
-
-return "("+n.slice(0,2)+") "+
-n.slice(2,7)+"-"+n.slice(7);
-
-}
-
-return v||"Não informado";
-
-}
-
-function dataBR(v){
-
-return v?
-v.slice(0,10).split("-").reverse().join("/"):
-"Não informado";
-
-}
-
-function idade(v){
-
-if(!v) return "Não informado";
-
-const n=new Date(v+"T00:00:00Z");
-const d=new Date();
-
-const h=new Date(Date.UTC(
-d.getFullYear(),
-d.getMonth(),
-d.getDate()
-));
-
-if(isNaN(n)||n>h){
-return "Data inválida";
-}
-
-let a=h.getUTCFullYear()-n.getUTCFullYear();
-
-let b=new Date(Date.UTC(
-n.getUTCFullYear()+a,
-n.getUTCMonth(),
-n.getUTCDate()
-));
-
-if(b>h){
-
-a--;
-
-b=new Date(Date.UTC(
-n.getUTCFullYear()+a,
-n.getUTCMonth(),
-n.getUTCDate()
-));
-
-}
-
-return a+" anos e "+
-Math.floor((h-b)/86400000)+" dias";
-
-}
-
-async function autorizado(){
-
-const {data,error}=await client.auth.getUser();
-
-if(error||data.user?.id!==ADMIN){
-
-$("conteudo").hidden=true;
-location.replace("index.html");
-
-return false;
-
-}
-
-return true;
-
-}
-
-async function pesquisar(){
-
-if(ocupado) return;
-
-ocupado=true;
-
-$("painel").hidden=true;
-$("resultados").textContent="Pesquisando...";
-$("anterior").disabled=true;
-$("proxima").disabled=true;
-
-try{
-
-if(!await autorizado()) return;
-
-let q=client.from("clientes")
-.select("*",{count:"exact"})
-.order("nome_completo")
-.order("id")
-.range(
-pagina*limite,
-(pagina+1)*limite-1
 );
 
-if(termo){
+const $ = id =>
+    document.getElementById(id);
 
-let t=termo;
+/* IDENTIFICAR O ARQUIVO */
 
-if(["cpf","telefone","celular","whatsapp"]
-.includes(filtro)){
+const arquivo =
+    location.pathname.split("/").pop().toLowerCase();
 
-t=numeros(t);
+const EXCLUIR =
+    arquivo === "excluir-clientes.html";
 
-if(!t){
-throw new Error("Informe números para pesquisar.");
-}
+const LOCALIZAR =
+    arquivo === "localizar-clientes.html";
 
-}
+let selected = null;
 
-q=q.ilike(filtro,"%"+t+"%");
+let page = 0;
 
-}
+let busy = false;
 
-const {data,error,count}=await q;
+const size = 50;
 
-if(error) throw error;
+const digits = v =>
 
-total=count??0;
+    String(v || "").replace(/\D/g, "");
 
-$("total").textContent=total+" cliente(s)";
-$("pagina").textContent="Página "+(pagina+1);
+/* MENSAGENS */
 
-const lista=$("resultados");
+function msg(t) {
 
-lista.replaceChildren();
+    $("status").hidden = !t;
 
-if(!data.length){
-
-lista.textContent="Nenhum cliente encontrado.";
+    $("status").textContent = t;
 
 }
 
-for(const c of data){
+/* CPF */
 
-const linha=document.createElement("div");
-linha.className="result";
+function cpfMask(v) {
 
-const info=document.createElement("div");
-const nome=document.createElement("strong");
-const det=document.createElement("p");
+    return digits(v)
 
-nome.textContent=c.nome_completo;
+        .slice(0,11)
 
-det.textContent=
-"CPF: "+(cpfMask(c.cpf)||"Não informado")+
-" | "+c.cidade+" - "+c.uf+
-" | "+tel(c.whatsapp||c.celular||c.telefone);
+        .replace(/(\d{3})(\d)/,"$1.$2")
 
-info.append(nome,det);
+        .replace(/(\d{3})(\d)/,"$1.$2")
 
-const b=document.createElement("button");
-
-b.textContent="Visualizar";
-b.onclick=()=>visualizar(c);
-
-linha.append(info,b);
-lista.append(linha);
+        .replace(/(\d{3})(\d{1,2})$/,"$1-$2");
 
 }
 
-$("anterior").disabled=pagina===0;
+/* TELEFONES */
 
-$("proxima").disabled=
-(pagina+1)*limite>=total;
+function phone(v) {
 
-}catch(e){
+    const n = digits(v).slice(0,11);
 
-$("resultados").textContent=
-"Erro na pesquisa: "+e.message;
+    if(n.length < 3) return n;
 
-$("total").textContent="";
+    if(n.length < 7) {
 
-}finally{
+        return "(" + n.slice(0,2) + ") " +
 
-ocupado=false;
+            n.slice(2);
 
-}
+    }
 
-}
+    return "(" + n.slice(0,2) + ") " +
 
-function visualizar(c){
-
-const box=$("dados");
-
-box.replaceChildren();
-
-const campos=[
-
-["Nome completo",c.nome_completo],
-
-["CPF",cpfMask(c.cpf)],
-
-["Gênero",c.genero],
-
-["Data de nascimento",
-dataBR(c.data_nascimento)],
-
-["Idade",idade(c.data_nascimento)],
-
-["Telefone",tel(c.telefone)],
-
-["Celular",tel(c.celular)],
-
-["WhatsApp",tel(c.whatsapp)],
-
-["Primeira compra comigo",
-c.primeira_compra===true?"Sim":
-c.primeira_compra===false?"Não":
-"Não informado"],
-
-["Data da primeira compra comigo",
-c.primeira_compra===true?
-dataBR(c.data_primeira_compra):
-"Não se aplica"],
-
-["Cidade",c.cidade],
-
-["UF",c.uf],
-
-["Data do cadastro",
-c.criado_em?
-new Date(c.criado_em).toLocaleString("pt-BR"):
-"Não informado"]
-
-];
-
-for(const [k,v] of campos){
-
-const d=document.createElement("div");
-const l=document.createElement("small");
-const s=document.createElement("strong");
-
-d.className="datum";
-
-l.textContent=k;
-
-s.textContent=v||"Não informado";
-
-d.append(l,s);
-box.append(d);
+        n.slice(2,n.length-4) + "-" + n.slice(-4);
 
 }
 
-$("painel").hidden=false;
+/* DATA ATUAL */
 
-$("painel").scrollIntoView({
-behavior:"smooth"
-});
+function today() {
+
+    const d = new Date();
+
+    return [
+
+        d.getFullYear(),
+
+        String(d.getMonth()+1).padStart(2,"0"),
+
+        String(d.getDate()).padStart(2,"0")
+
+    ].join("-");
 
 }
 
-$("pesquisa").onsubmit=e=>{
+/* FORMATAR DATA */
 
-e.preventDefault();
+function dataBR(v) {
 
-if(ocupado) return;
+    return v
 
-pagina=0;
-termo=$("busca").value.trim();
-filtro=$("filtro").value;
+        ? v.split("-").reverse().join("/")
 
-pesquisar();
+        : "Não informado";
+
+}
+
+/* FORMATAR DATA E HORA */
+
+function dataHoraBR(v) {
+
+    if(!v) return "Não informado";
+
+    const d = new Date(v);
+
+    return Number.isNaN(d.getTime())
+
+        ? "Não informado"
+
+        : d.toLocaleString("pt-BR");
+
+}
+
+/* CALCULAR IDADE */
+
+function calcularIdade(v) {
+
+    if(!v || v > today()) {
+
+        return "Não informado";
+
+    }
+
+    const n = new Date(v+"T00:00:00Z");
+
+    const h = new Date(today()+"T00:00:00Z");
+
+    let anos = h.getUTCFullYear() -
+
+        n.getUTCFullYear();
+
+    let aniversario = new Date(Date.UTC(
+
+        n.getUTCFullYear()+anos,
+
+        n.getUTCMonth(),
+
+        n.getUTCDate()
+
+    ));
+
+    if(aniversario > h) {
+
+        anos--;
+
+        aniversario = new Date(Date.UTC(
+
+            n.getUTCFullYear()+anos,
+
+            n.getUTCMonth(),
+
+            n.getUTCDate()
+
+        ));
+
+    }
+
+    const dias = Math.floor(
+
+        (h-aniversario)/86400000
+
+    );
+
+    return anos+" anos e "+dias+" dias";
+
+}
+
+/* PREENCHER INFORMAÇÕES */
+
+function info(id, valor) {
+
+    $(id).textContent =
+        valor || "Não informado";
+
+}
+
+/* AUTENTICAÇÃO */
+
+async function auth() {
+
+    const {data,error} =
+
+        await db.auth.getUser();
+
+    if(error || data.user?.id !== ADMIN) {
+
+        location.replace("index.html");
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+/* LIMPAR RESULTADOS */
+
+function limparResultados() {
+
+    $("results").replaceChildren();
+
+    $("paginacao").hidden = true;
+
+    $("page").textContent = "";
+
+    $("prev").disabled = true;
+
+    $("next").disabled = true;
+
+}
+
+/* VOLTAR PARA PESQUISA */
+
+function voltarPesquisa() {
+
+    selected = null;
+
+    page = 0;
+
+    $("detalhes").hidden = true;
+
+    $("searchPanel").hidden = false;
+
+    $("confirmacao").value = "";
+
+    $("botaoExcluir").disabled = true;
+
+    $("filter").value = "nome_completo";
+
+    $("query").value = "";
+
+    limparResultados();
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+/* PESQUISAR */
+
+async function search() {
+
+    if(busy) return;
+
+    const f =
+        $("filter").value;
+
+    let v =
+        $("query").value.trim();
+
+    if(
+
+        ["cpf","telefone","celular","whatsapp"]
+
+        .includes(f)
+
+    ) {
+
+        v = digits(v);
+
+    }
+
+    /* NÃO PERMITIR LISTAGEM AUTOMÁTICA */
+
+    if(!v) {
+
+        limparResultados();
+
+        msg(
+            "Digite uma informação para pesquisar o cliente."
+        );
+
+        return;
+
+    }
+
+    busy = true;
+
+    $("search").disabled = true;
+
+    $("filter").disabled = true;
+
+    $("query").disabled = true;
+
+    $("search").textContent =
+        "Pesquisando...";
+
+    limparResultados();
+
+    msg("");
+
+    try {
+
+        if(!await auth()) return;
+
+        const {data,error,count} = await db
+
+            .from("clientes")
+
+            .select("*",{count:"exact"})
+
+            .ilike(
+
+                f,
+
+                "%" + v.replace(/[%_\\]/g,"\\$&") + "%"
+
+            )
+
+            .order("nome_completo")
+
+            .order("id")
+
+            .range(
+
+                page*size,
+
+                (page+1)*size-1
+
+            );
+
+        if(error) throw error;
+
+        if(!data.length) {
+
+            $("results").textContent =
+                "Nenhum cliente encontrado.";
+
+            return;
+
+        }
+
+        for(const c of data) {
+
+            const row =
+                document.createElement("div");
+
+            row.className = "result";
+
+            const dados =
+                document.createElement("span");
+
+            const nome =
+                document.createElement("span");
+
+            nome.className = "nomeCliente";
+
+            nome.textContent =
+                c.nome_completo;
+
+            const resumo =
+                document.createElement("span");
+
+            resumo.className = "infoCliente";
+
+            resumo.textContent =
+
+                (cpfMask(c.cpf) || "CPF não informado") +
+
+                " | " +
+
+                (c.cidade || "") +
+
+                "/" +
+
+                (c.uf || "") +
+
+                " | " +
+
+                phone(c.whatsapp || c.celular || c.telefone);
+
+            dados.append(nome,resumo);
+
+            const botao =
+                document.createElement("button");
+
+            botao.type = "button";
+
+            botao.className =
+
+                EXCLUIR
+
+                ? "excluir"
+
+                : "visualizar";
+
+            botao.textContent =
+
+                EXCLUIR
+
+                ? "Selecionar"
+
+                : "Visualizar";
+
+            botao.onclick = () => {
+
+                if(!busy) visualizarCliente(c);
+
+            };
+
+            row.append(dados,botao);
+
+            $("results").append(row);
+
+        }
+
+        $("page").textContent =
+
+            (page+1) + " / " +
+
+            Math.max(1,Math.ceil(count/size));
+
+        $("prev").disabled =
+            page === 0;
+
+        $("next").disabled =
+            (page+1)*size >= count;
+
+        $("paginacao").hidden =
+            count <= size;
+
+    } catch(e) {
+
+        console.error(e);
+
+        msg(
+            "Não foi possível pesquisar os clientes."
+        );
+
+    } finally {
+
+        busy = false;
+
+        $("search").disabled = false;
+
+        $("filter").disabled = false;
+
+        $("query").disabled = false;
+
+        $("search").textContent =
+            "Pesquisar";
+
+    }
+
+}
+
+/* VISUALIZAR CLIENTE */
+
+function visualizarCliente(c) {
+
+    selected = c;
+
+    info("nome",c.nome_completo);
+
+    info("cpf",cpfMask(c.cpf));
+
+    info("genero",c.genero);
+
+    info("nascimento",dataBR(c.data_nascimento));
+
+    info("idade",calcularIdade(c.data_nascimento));
+
+    info("telefone",phone(c.telefone));
+
+    info("celular",phone(c.celular));
+
+    info("whatsapp",phone(c.whatsapp));
+
+    $("autorizacao").textContent =
+
+        c.receber_ofertas_whatsapp
+
+        ? "Ofertas autorizadas"
+
+        : "Ofertas não autorizadas";
+
+    $("autorizacao").className =
+
+        "dado " +
+
+        (
+
+            c.receber_ofertas_whatsapp
+
+            ? "autorizado"
+
+            : "naoAutorizado"
+
+        );
+
+    info(
+        "dataAutorizacao",
+        dataHoraBR(c.data_autorizacao_whatsapp)
+    );
+
+    info(
+        "dataCancelamento",
+        dataHoraBR(c.data_cancelamento_whatsapp)
+    );
+
+    info(
+
+        "primeira",
+
+        c.primeira_compra == null
+
+        ? "Não informado"
+
+        : c.primeira_compra
+
+        ? "Sim"
+
+        : "Não"
+
+    );
+
+    info(
+        "compra",
+        dataBR(c.data_primeira_compra)
+    );
+
+    info("cidade",c.cidade);
+
+    info("uf",c.uf);
+
+    info("cadastro",dataHoraBR(c.criado_em));
+
+    /* ESCONDER LISTA DE CLIENTES */
+
+    limparResultados();
+
+    $("searchPanel").hidden = true;
+
+    $("detalhes").hidden = false;
+
+    $("confirmacao").value = "";
+
+    $("botaoExcluir").disabled = true;
+
+    msg("");
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+/* HABILITAR EXCLUSÃO */
+
+$("confirmacao").oninput = () => {
+
+    $("botaoExcluir").disabled =
+
+        !EXCLUIR ||
+
+        !selected ||
+
+        busy ||
+
+        $("confirmacao").value.trim().toUpperCase()
+
+        !== "EXCLUIR";
 
 };
 
-$("listar").onclick=()=>{
+/* EXCLUIR CLIENTE */
 
-if(ocupado) return;
+$("botaoExcluir").onclick = async () => {
 
-$("busca").value=termo="";
-pagina=0;
+    if(!EXCLUIR || !selected || busy) return;
 
-pesquisar();
+    if(
+
+        $("confirmacao").value.trim().toUpperCase()
+
+        !== "EXCLUIR"
+
+    ) return;
+
+    const cliente = selected;
+
+    const confirmar = confirm(
+
+        "Deseja excluir definitivamente o cliente:\n\n" +
+
+        cliente.nome_completo +
+
+        "?\n\nEsta ação não poderá ser desfeita."
+
+    );
+
+    if(!confirmar) return;
+
+    busy = true;
+
+    $("botaoExcluir").disabled = true;
+
+    $("fechar").disabled = true;
+
+    $("confirmacao").disabled = true;
+
+    $("botaoExcluir").textContent =
+        "Excluindo...";
+
+    try {
+
+        if(!await auth()) return;
+
+        const {data,error} = await db
+
+            .from("clientes")
+
+            .delete()
+
+            .eq("id",cliente.id)
+
+            .select("id")
+
+            .single();
+
+        if(error || !data) {
+
+            throw error ||
+                new Error("Cliente não excluído.");
+
+        }
+
+        voltarPesquisa();
+
+        msg(
+            "Cliente excluído com sucesso."
+        );
+
+    } catch(e) {
+
+        console.error(e);
+
+        if(e.code === "23503") {
+
+            msg(
+
+                "Não foi possível excluir. O cliente possui registros vinculados."
+
+            );
+
+        } else {
+
+            msg(
+                "Não foi possível excluir o cliente."
+            );
+
+        }
+
+    } finally {
+
+        busy = false;
+
+        $("fechar").disabled = false;
+
+        $("confirmacao").disabled = false;
+
+        $("botaoExcluir").textContent =
+            "Excluir definitivamente";
+
+        $("botaoExcluir").disabled =
+
+            !selected ||
+
+            $("confirmacao").value.trim().toUpperCase()
+
+            !== "EXCLUIR";
+
+    }
 
 };
 
-$("anterior").onclick=()=>{
+/* FECHAR CLIENTE */
 
-if(!ocupado&&pagina>0){
+$("fechar").onclick = () => {
 
-pagina--;
-pesquisar();
+    if(busy) return;
 
-}
+    voltarPesquisa();
 
-};
-
-$("proxima").onclick=()=>{
-
-if(!ocupado&&(pagina+1)*limite<total){
-
-pagina++;
-pesquisar();
-
-}
+    msg("");
 
 };
 
-$("fechar").onclick=()=>{
+/* EVENTOS DA PESQUISA */
 
-$("painel").hidden=true;
+$("search").onclick = () => {
+
+    page = 0;
+
+    search();
 
 };
 
-async function iniciar(){
+$("filter").onchange = () => {
 
-try{
+    $("query").value = "";
 
-client=window.supabase.createClient(
-URL_SUPABASE,KEY
-);
+    page = 0;
 
-if(!await autorizado()) return;
+    limparResultados();
 
-$("loading").hidden=true;
-$("conteudo").hidden=false;
+    msg("");
 
-client.auth.onAuthStateChange((e,s)=>{
+};
 
-if(!s||s.user.id!==ADMIN){
+$("query").oninput = () => {
 
-$("conteudo").hidden=true;
-location.replace("index.html");
+    page = 0;
+
+    limparResultados();
+
+    msg("");
+
+};
+
+$("query").onkeydown = e => {
+
+    if(e.key === "Enter") {
+
+        e.preventDefault();
+
+        page = 0;
+
+        search();
+
+    }
+
+};
+
+/* PAGINAÇÃO */
+
+$("prev").onclick = () => {
+
+    if(page > 0 && !busy) {
+
+        page--;
+
+        search();
+
+    }
+
+};
+
+$("next").onclick = () => {
+
+    if(!busy && !$("next").disabled) {
+
+        page++;
+
+        search();
+
+    }
+
+};
+
+/* CONFIGURAR O HTML */
+
+if(EXCLUIR) {
+
+    $("tituloPagina").textContent =
+        "Excluir Clientes";
+
+    $("tituloPesquisa").textContent =
+        "Localizar cliente para exclusão";
+
+    $("tituloDetalhes").textContent =
+        "Cliente selecionado";
+
+    $("icone").innerHTML =
+        '<i data-lucide="trash-2"></i>';
+
+    $("painelExclusao").hidden = false;
+
+    $("botaoExcluir").hidden = false;
+
+    document.title =
+        "Excluir Clientes | Minhas Vendas";
+
+} else {
+
+    $("tituloPagina").textContent =
+        "Localizar Clientes";
+
+    $("tituloPesquisa").textContent =
+        "Pesquisar clientes";
+
+    document.title =
+        "Localizar Clientes | Minhas Vendas";
 
 }
 
-});
+if(window.lucide) {
 
-await pesquisar();
-
-}catch(e){
-
-$("loading").textContent=
-"Não foi possível verificar o acesso.";
+    lucide.createIcons();
 
 }
 
+/* INICIALIZAÇÃO */
+
+async function init() {
+
+    try {
+
+        if(!EXCLUIR && !LOCALIZAR) {
+
+            $("loading").textContent =
+                "Nome do arquivo HTML incorreto.";
+
+            return;
+
+        }
+
+        if(!await auth()) return;
+
+        db.auth.onAuthStateChange((e,s) => {
+
+            if(!s || s.user.id !== ADMIN) {
+
+                $("app").hidden = true;
+
+                location.replace("index.html");
+
+            }
+
+        });
+
+        $("loading").hidden = true;
+
+        $("app").hidden = false;
+
+        /* NÃO CARREGAR CLIENTES AUTOMATICAMENTE */
+
+        voltarPesquisa();
+
+    } catch(e) {
+
+        $("loading").textContent =
+
+            "Falha de conexão: " + e.message;
+
+    }
+
 }
 
-iniciar();
+init();
 
 </script>
+
 </body>
 </html>
