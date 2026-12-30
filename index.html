@@ -1,496 +1,437 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#6d28d9">
-
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#a21caf">
 
 <title>Gestão de Vendas</title>
 
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
 
 *{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+box-sizing:border-box;
+margin:0;
+padding:0;
 }
 
 [hidden]{
-    display:none!important;
+display:none!important;
 }
 
 body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:#6d28d9;
-    color:#1e293b;
-    min-height:100vh;
+font-family:Arial,Helvetica,sans-serif;
+background:#a21caf;
+color:#1e293b;
+min-height:100vh;
 }
 
 button,input{
-    font-family:inherit;
+font-family:inherit;
 }
 
 button{
-    cursor:pointer;
+cursor:pointer;
 }
 
 button:disabled{
-    opacity:.6;
-    cursor:not-allowed;
+opacity:.6;
+cursor:not-allowed;
 }
 
 /* TELA DE LOGIN */
 
 .login-container{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:20px;
-    background:linear-gradient(135deg,#3b0764,#6d28d9,#9333ea);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:linear-gradient(
+135deg,#701a75,#a21caf,#d946ef
+);
 }
 
 .login-card{
-    width:100%;
-    max-width:400px;
-    background:white;
-    padding:35px;
-    border-radius:20px;
-    box-shadow:0 20px 60px #0003;
+width:100%;
+max-width:400px;
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 20px 60px #0003;
 }
 
 .login-icon{
-    width:80px;
-    height:80px;
-    background:#f3e8ff;
-    color:#7c3aed;
-    border-radius:20px;
-    margin:0 auto 20px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+width:80px;
+height:80px;
+background:#fae8ff;
+color:#a21caf;
+border-radius:20px;
+margin:0 auto 20px;
+display:flex;
+align-items:center;
+justify-content:center;
 }
 
 .login-icon svg{
-    width:42px;
-    height:42px;
+width:42px;
+height:42px;
 }
 
 .login-card h1{
-    text-align:center;
-    color:#581c87;
-    font-size:27px;
+text-align:center;
+color:#86198f;
+font-size:27px;
 }
 
 .login-subtitle{
-    text-align:center;
-    color:#64748b;
-    font-size:14px;
-    margin:12px 0 30px;
+text-align:center;
+color:#64748b;
+font-size:14px;
+margin:12px 0 30px;
 }
 
 .form-group{
-    margin-bottom:20px;
+margin-bottom:20px;
 }
 
 .form-group label{
-    display:block;
-    font-size:13px;
-    font-weight:bold;
-    margin-bottom:8px;
+display:block;
+font-size:13px;
+font-weight:bold;
+margin-bottom:8px;
 }
 
 .form-group input{
-    width:100%;
-    padding:14px;
-    border:1px solid #cbd5e1;
-    border-radius:9px;
-    font-size:16px;
-    outline:none;
+width:100%;
+padding:14px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+outline:none;
 }
 
 .form-group input:focus{
-    border-color:#7c3aed;
-    box-shadow:0 0 0 3px #ede9fe;
+border-color:#a21caf;
+box-shadow:0 0 0 3px #fae8ff;
 }
 
 .password-container{
-    position:relative;
+position:relative;
 }
 
 .password-container input{
-    padding-right:50px;
+padding-right:50px;
 }
 
 .show-password{
-    position:absolute;
-    right:12px;
-    top:12px;
-    border:0;
-    background:transparent;
-    color:#64748b;
+position:absolute;
+right:12px;
+top:12px;
+border:0;
+background:transparent;
+color:#64748b;
 }
 
 .login-button{
-    width:100%;
-    background:#7c3aed;
-    color:white;
-    border:none;
-    border-radius:9px;
-    padding:15px;
-    font-size:15px;
-    font-weight:bold;
+width:100%;
+background:#a21caf;
+color:white;
+border:none;
+border-radius:9px;
+padding:15px;
+font-size:15px;
+font-weight:bold;
 }
 
 .login-button:hover{
-    background:#6d28d9;
+background:#86198f;
 }
 
 #loginMessage{
-    color:#dc2626;
-    font-size:13px;
-    text-align:center;
-    margin-top:15px;
+color:#dc2626;
+font-size:13px;
+text-align:center;
+margin-top:15px;
 }
 
 .restricted{
-    margin-top:25px;
-    color:#64748b;
-    font-size:12px;
-    text-align:center;
+margin-top:25px;
+color:#64748b;
+font-size:12px;
+text-align:center;
 }
 
 /* CABEÇALHO */
 
 header{
-    background:#6d28d9;
-    color:white;
-    padding:22px 5%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:20px;
-    border-bottom:1px solid #ffffff30;
+background:#a21caf;
+color:white;
+padding:20px 5%;
+border-bottom:1px solid #ffffff30;
+}
+
+.topo{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
 }
 
 .brand{
-    display:flex;
-    align-items:center;
-    gap:15px;
+display:flex;
+align-items:center;
+gap:12px;
 }
 
 .brand-icon{
-    width:55px;
-    height:55px;
-    background:#ffffff20;
-    border-radius:14px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+width:44px;
+height:44px;
+background:#ffffff20;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
 }
 
 .brand-icon svg{
-    width:30px;
-    height:30px;
+width:27px;
+height:27px;
 }
 
 .brand h1{
-    font-size:25px;
+font-size:24px;
 }
 
 .brand p{
-    color:#ede9fe;
-    font-size:13px;
-    margin-top:6px;
+color:#fae8ff;
+font-size:12px;
+margin-top:5px;
 }
 
-.admin-area{
-    display:flex;
-    align-items:center;
-    gap:15px;
+.admin{
+font-size:13px;
+margin-top:16px;
 }
 
-.admin-info{
-    text-align:right;
-    font-size:13px;
-}
-
-.admin-info strong{
-    color:white;
-    font-size:14px;
-}
-
-.admin-info small{
-    display:block;
-    color:#ede9fe;
-    margin-top:5px;
-}
+/* BOTÃO SAIR */
 
 .logout{
-    background:#ffffff15;
-    border:1px solid #ffffff40;
-    border-radius:9px;
-    color:white;
-    padding:11px 16px;
-    display:flex;
-    align-items:center;
-    gap:8px;
+display:inline-flex;
+align-items:center;
+gap:5px;
+background:#ffffff20;
+border:1px solid #ffffff30;
+color:white;
+padding:7px 10px;
+border-radius:6px;
+font-size:11px;
+white-space:nowrap;
+}
+
+.logout svg{
+width:14px;
+height:14px;
 }
 
 .logout:hover{
-    background:#dc2626;
+background:#dc2626;
 }
 
 /* PAINEL PRINCIPAL */
 
 main{
-    max-width:1200px;
-    margin:auto;
-    padding:35px 20px;
-    min-height:78vh;
-}
-
-.welcome{
-    margin-bottom:30px;
-}
-
-.welcome h2{
-    font-size:25px;
-    color:white;
-    margin-bottom:10px;
-}
-
-.welcome p{
-    font-size:14px;
-    color:#ede9fe;
+max-width:730px;
+margin:auto;
+padding:40px 20px;
 }
 
 .modules{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:20px;
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:30px;
 }
 
+/* CAIXAS DOS MÓDULOS */
+
 .module{
-    background:white;
-    border-radius:15px;
-    border:1px solid #e2e8f0;
-    border-top:5px solid var(--color);
-    padding:25px 18px;
-    text-align:center;
-    box-shadow:0 5px 15px #00000008;
-    transition:.2s;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+background:white;
+border-radius:13px;
+height:110px;
+padding:12px;
+text-decoration:none;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:12px;
+box-shadow:0 4px 12px #0002;
+transition:.2s;
+cursor:pointer;
 }
 
 .module:hover{
-    transform:translateY(-5px);
-    box-shadow:0 10px 25px #00000025;
+transform:translateY(-4px);
+box-shadow:0 8px 18px #0003;
+}
+
+.module:active{
+transform:scale(.97);
+}
+
+.module:focus-visible{
+outline:3px solid white;
+outline-offset:4px;
 }
 
 .module-icon{
-    width:75px;
-    height:75px;
-    border-radius:18px;
-    background:var(--light);
-    color:var(--color);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-bottom:20px;
+width:44px;
+height:44px;
+border-radius:11px;
+background:var(--light);
+color:var(--color);
+display:flex;
+align-items:center;
+justify-content:center;
 }
 
 .module-icon svg{
-    width:38px;
-    height:38px;
+width:26px;
+height:26px;
 }
 
 .module h3{
-    color:var(--color);
-    font-size:18px;
-    margin-bottom:12px;
-}
-
-.module p{
-    color:#64748b;
-    font-size:13px;
-    line-height:1.6;
-    margin-bottom:25px;
-    flex:1;
-}
-
-.module a{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    background:var(--color);
-    color:white;
-    width:100%;
-    padding:12px;
-    border-radius:8px;
-    text-decoration:none;
-    font-size:13px;
-    font-weight:bold;
-}
-
-.module a:hover{
-    filter:brightness(.9);
-}
-
-.module a svg{
-    width:16px;
-    height:16px;
+color:var(--color);
+font-size:14px;
+line-height:1.3;
+text-align:center;
 }
 
 /* CORES DOS MÓDULOS */
 
 .blue{
-    --color:#2563eb;
-    --light:#dbeafe;
+--color:#2563eb;
+--light:#dbeafe;
 }
 
 .green{
-    --color:#16a34a;
-    --light:#dcfce7;
+--color:#16a34a;
+--light:#dcfce7;
 }
 
 .purple{
-    --color:#9333ea;
-    --light:#f3e8ff;
+--color:#9333ea;
+--light:#f3e8ff;
 }
 
 .orange{
-    --color:#ea580c;
-    --light:#ffedd5;
+--color:#ea580c;
+--light:#ffedd5;
 }
 
 .cyan{
-    --color:#0891b2;
-    --light:#cffafe;
+--color:#0891b2;
+--light:#cffafe;
 }
 
 .slate{
-    --color:#475569;
-    --light:#e2e8f0;
+--color:#475569;
+--light:#e2e8f0;
 }
 
 .pink{
-    --color:#db2777;
-    --light:#fce7f3;
+--color:#db2777;
+--light:#fce7f3;
 }
 
 .gold{
-    --color:#a16207;
-    --light:#fef9c3;
+--color:#a16207;
+--light:#fef9c3;
 }
 
 .red{
-    --color:#dc2626;
-    --light:#fee2e2;
+--color:#dc2626;
+--light:#fee2e2;
 }
 
 .teal{
-    --color:#0d9488;
-    --light:#ccfbf1;
+--color:#0d9488;
+--light:#ccfbf1;
 }
 
-/* RODAPÉ */
-
-footer{
-    background:#6d28d9;
-    color:#ede9fe;
-    padding:22px;
-    text-align:center;
-    font-size:12px;
-    line-height:1.8;
-    border-top:1px solid #ffffff30;
-}
-
-footer strong{
-    color:white;
-}
+/* CARREGAMENTO */
 
 #loading{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    color:white;
-    font-size:16px;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:16px;
+padding:20px;
+text-align:center;
 }
 
 /* RESPONSIVIDADE */
 
-@media(max-width:900px){
-    .modules{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
+@media(max-width:650px){
+
+main{
+max-width:490px;
+}
+
+.modules{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
 }
 
 @media(max-width:500px){
 
-    .modules{
-        gap:12px;
-    }
+header{
+padding:18px 15px;
+}
 
-    .module{
-        padding:18px 10px;
-    }
+.brand h1{
+font-size:20px;
+}
 
-    .module h3{
-        font-size:15px;
-    }
+.brand p{
+font-size:10px;
+}
 
-    .module p{
-        font-size:12px;
-    }
+.admin{
+font-size:12px;
+}
 
-    .module-icon{
-        width:58px;
-        height:58px;
-    }
+main{
+padding:30px 18px;
+}
 
-    .module-icon svg{
-        width:30px;
-        height:30px;
-    }
+.modules{
+gap:30px;
+}
 
-    .module a{
-        font-size:11px;
-        padding:12px 5px;
-    }
+.module{
+height:110px;
+padding:10px;
+}
 
-    .brand h1{
-        font-size:20px;
-    }
+.module h3{
+font-size:12px;
+}
 
-    .admin-area{
-        width:100%;
-        justify-content:space-between;
-    }
-
-    .admin-info{
-        text-align:left;
-    }
-
-    .admin-info strong{
-        font-size:12px;
-    }
-
-    .login-card{
-        padding:25px;
-    }
+.login-card{
+padding:25px;
+}
 
 }
 
@@ -500,384 +441,262 @@ footer strong{
 <body>
 
 <div id="loading">
-    Verificando acesso...
+Verificando acesso...
 </div>
 
 <!-- TELA DE LOGIN -->
 
 <div id="loginScreen" class="login-container" hidden>
 
-    <div class="login-card">
+<div class="login-card">
 
-        <div class="login-icon">
-            <i data-lucide="shopping-cart"></i>
-        </div>
+<div class="login-icon">
+<i data-lucide="shopping-cart"></i>
+</div>
 
-        <h1>Gestão de Vendas</h1>
+<h1>Gestão de Vendas</h1>
 
-        <p class="login-subtitle">
-            Sistema de Gestão Minhas Vendas
-        </p>
+<p class="login-subtitle">
+Sistema de Gestão Minhas Vendas
+</p>
 
-        <form id="loginForm">
+<form id="loginForm">
 
-            <div class="form-group">
+<div class="form-group">
 
-                <label for="email">
-                    E-mail da administradora
-                </label>
+<label for="email">E-mail</label>
 
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Digite seu e-mail"
-                    autocomplete="username"
-                    required
-                >
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="password">Senha</label>
-
-                <div class="password-container">
-
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Digite sua senha"
-                        autocomplete="current-password"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        class="show-password"
-                        id="showPassword"
-                        aria-label="Mostrar ou ocultar senha"
-                    >
-                        <i data-lucide="eye"></i>
-                    </button>
-
-                </div>
-
-            </div>
-
-            <button
-                type="submit"
-                class="login-button"
-                id="loginButton"
-            >
-                Entrar no sistema
-            </button>
-
-        </form>
-
-        <p id="loginMessage" role="status"></p>
-
-        <p class="restricted">
-            Acesso exclusivo à administradora
-        </p>
-
-    </div>
+<input
+type="email"
+id="email"
+placeholder="Digite seu e-mail"
+autocomplete="username"
+required>
 
 </div>
 
-<!-- PAINEL ADMINISTRATIVO -->
+<div class="form-group">
+
+<label for="password">Senha</label>
+
+<div class="password-container">
+
+<input
+type="password"
+id="password"
+placeholder="Digite sua senha"
+autocomplete="current-password"
+required>
+
+<button
+type="button"
+class="show-password"
+id="showPassword"
+aria-label="Mostrar ou ocultar senha">
+
+<i data-lucide="eye"></i>
+
+</button>
+
+</div>
+</div>
+
+<button
+type="submit"
+class="login-button"
+id="loginButton">
+
+Entrar no sistema
+
+</button>
+
+</form>
+
+<p id="loginMessage" role="status"></p>
+
+<p class="restricted">
+Acesso exclusivo
+</p>
+
+</div>
+</div>
+
+<!-- PAINEL PRINCIPAL -->
 
 <div id="dashboard" hidden>
 
 <header>
 
-    <div class="brand">
+<div class="topo">
 
-        <div class="brand-icon">
-            <i data-lucide="shopping-cart"></i>
-        </div>
+<div class="brand">
 
-        <div>
-            <h1>Gestão de Vendas</h1>
-            <p>Sistema de Gestão Minhas Vendas</p>
-        </div>
+<div class="brand-icon">
+<i data-lucide="shopping-cart"></i>
+</div>
 
-    </div>
+<div>
 
-    <div class="admin-area">
+<h1>Gestão de Vendas</h1>
 
-        <div class="admin-info">
+<p>Sistema de Gestão Minhas Vendas</p>
 
-            <strong>
-                Suzana Conceição Enrique Bordim
-            </strong>
+</div>
+</div>
 
-            <small>Administradora</small>
+<button class="logout" id="logoutButton">
 
-        </div>
+<i data-lucide="log-out"></i>
 
-        <button class="logout" id="logoutButton">
-            <i data-lucide="log-out"></i>
-            Sair
-        </button>
+Sair
 
-    </div>
+</button>
+
+</div>
+
+<div class="admin">
+
+<strong>
+Suzana Conceição Enrique Bordim
+</strong>
+
+</div>
 
 </header>
 
 <main>
 
-    <div class="welcome">
+<div class="modules">
 
-        <h2>Painel Administrativo</h2>
+<!-- 1. CLIENTES -->
 
-        <p>Selecione o módulo que deseja acessar.</p>
+<a href="clientes.html" class="module blue">
 
-    </div>
+<div class="module-icon">
+<i data-lucide="users"></i>
+</div>
 
-    <div class="modules">
+<h3>Clientes</h3>
 
-        <!-- 01 - CLIENTES -->
+</a>
 
-        <div class="module blue">
+<!-- 2. VENDAS -->
 
-            <div class="module-icon">
-                <i data-lucide="users"></i>
-            </div>
+<a href="vendas.html" class="module green">
 
-            <h3>Clientes</h3>
+<div class="module-icon">
+<i data-lucide="shopping-cart"></i>
+</div>
 
-            <p>
-                Cadastro e gerenciamento das
-                informações dos clientes.
-            </p>
+<h3>Vendas</h3>
 
-            <a href="clientes.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
+</a>
 
-        </div>
+<!-- 3. OFERTAS -->
 
-        <!-- 02 - VENDAS -->
+<a href="ofertas.html" class="module purple">
 
-        <div class="module green">
+<div class="module-icon">
+<i data-lucide="tags"></i>
+</div>
 
-            <div class="module-icon">
-                <i data-lucide="shopping-cart"></i>
-            </div>
+<h3>Ofertas</h3>
 
-            <h3>Vendas</h3>
+</a>
 
-            <p>
-                Registro e acompanhamento
-                das vendas realizadas.
-            </p>
+<!-- 4. ALERTA OFERTAS -->
 
-            <a href="vendas.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
+<a href="alerta-ofertas.html" class="module orange">
 
-        </div>
+<div class="module-icon">
+<i data-lucide="bell-ring"></i>
+</div>
 
-        <!-- 03 - OFERTAS -->
+<h3>Alerta Ofertas</h3>
 
-        <div class="module purple">
+</a>
 
-            <div class="module-icon">
-                <i data-lucide="tags"></i>
-            </div>
+<!-- 5. ÍNDICES -->
 
-            <h3>Ofertas</h3>
+<a href="indices.html" class="module cyan">
 
-            <p>
-                Cadastro e gerenciamento
-                de ofertas e promoções.
-            </p>
+<div class="module-icon">
+<i data-lucide="gauge"></i>
+</div>
 
-            <a href="ofertas.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
+<h3>Índices</h3>
 
-        </div>
+</a>
 
-        <!-- 04 - ALERTA OFERTAS -->
+<!-- 6. RELATÓRIOS -->
 
-        <div class="module orange">
+<a href="relatorios.html" class="module slate">
 
-            <div class="module-icon">
-                <i data-lucide="bell-ring"></i>
-            </div>
+<div class="module-icon">
+<i data-lucide="file-text"></i>
+</div>
 
-            <h3>Alerta Ofertas</h3>
+<h3>Relatórios</h3>
 
-            <p>
-                Monitoramento de ofertas,
-                promoções e prazos de validade.
-            </p>
+</a>
 
-            <a href="alerta-ofertas.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
+<!-- 7. ESTATÍSTICA -->
 
-        </div>
+<a href="estatistica.html" class="module pink">
 
-        <!-- 05 - ÍNDICES -->
+<div class="module-icon">
+<i data-lucide="chart-no-axes-combined"></i>
+</div>
 
-        <div class="module cyan">
+<h3>Estatística</h3>
 
-            <div class="module-icon">
-                <i data-lucide="gauge"></i>
-            </div>
+</a>
 
-            <h3>Índices</h3>
+<!-- 8. CLIENTES PREMIUM -->
 
-            <p>
-                Indicadores de desempenho,
-                faturamento, crescimento e metas.
-            </p>
+<a href="clientes-premium.html" class="module gold">
 
-            <a href="indices.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
+<div class="module-icon">
+<i data-lucide="gem"></i>
+</div>
 
-        </div>
+<h3>Clientes Premium</h3>
 
-        <!-- 06 - RELATÓRIOS -->
+</a>
 
-        <div class="module slate">
+<!-- 9. CLIENTE DO MÊS -->
 
-            <div class="module-icon">
-                <i data-lucide="file-text"></i>
-            </div>
+<a href="cliente-do-mes.html" class="module red">
 
-            <h3>Relatórios</h3>
+<div class="module-icon">
+<i data-lucide="trophy"></i>
+</div>
 
-            <p>
-                Emissão de relatórios de vendas,
-                clientes, ofertas e resultados.
-            </p>
+<h3>Cliente do Mês</h3>
 
-            <a href="relatorios.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
+</a>
 
-        </div>
+<!-- 10. PERFIL DO CLIENTE -->
 
-        <!-- 07 - ESTATÍSTICA -->
+<a href="perfil-cliente.html" class="module teal">
 
-        <div class="module pink">
+<div class="module-icon">
+<i data-lucide="contact"></i>
+</div>
 
-            <div class="module-icon">
-                <i data-lucide="chart-no-axes-combined"></i>
-            </div>
+<h3>Perfil do Cliente</h3>
 
-            <h3>Estatística</h3>
-
-            <p>
-                Análises estatísticas, gráficos,
-                tendências e histórico de vendas.
-            </p>
-
-            <a href="estatistica.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
-
-        </div>
-
-        <!-- 08 - CLIENTES PREMIUM -->
-
-        <div class="module gold">
-
-            <div class="module-icon">
-                <i data-lucide="gem"></i>
-            </div>
-
-            <h3>Clientes Premium</h3>
-
-            <p>
-                Classificação e acompanhamento
-                dos clientes especiais e fidelizados.
-            </p>
-
-            <a href="clientes-premium.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
-
-        </div>
-
-        <!-- 09 - CLIENTE DO MÊS -->
-
-        <div class="module red">
-
-            <div class="module-icon">
-                <i data-lucide="trophy"></i>
-            </div>
-
-            <h3>Cliente do Mês</h3>
-
-            <p>
-                Identificação e reconhecimento
-                do cliente destaque de cada mês.
-            </p>
-
-            <a href="cliente-do-mes.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
-
-        </div>
-
-        <!-- 10 - PERFIL DO CLIENTE -->
-
-        <div class="module teal">
-
-            <div class="module-icon">
-                <i data-lucide="contact"></i>
-            </div>
-
-            <h3>Perfil do Cliente</h3>
-
-            <p>
-                Análise individual do cliente,
-                histórico de compras, preferências
-                e indicadores de consumo.
-            </p>
-
-            <a href="perfil-cliente.html">
-                Acessar módulo
-                <i data-lucide="arrow-right"></i>
-            </a>
-
-        </div>
-
-    </div>
-
-</main>
-
-<footer>
-
-    <strong>Gestão de Vendas</strong>
-
-    <p>Sistema de Gestão Minhas Vendas</p>
-
-    <p>Suzana Conceição Enrique Bordim</p>
-
-    <p>Área de acesso administrativo</p>
-
-</footer>
+</a>
 
 </div>
 
-<script>
+</main>
 
-/* CONFIGURAÇÃO DO SUPABASE */
+</div>
+
+<!-- CONEXÃO COM SUPABASE -->
+
+<script>
 
 const SUPABASE_URL =
 "https://dmvjxxhrqbxlzrmbndaa.supabase.co";
@@ -892,208 +711,238 @@ const $ = id => document.getElementById(id);
 
 let client;
 
+/* ATUALIZAR ÍCONES */
+
 function atualizarIcones(){
 
-    if(window.lucide){
-        lucide.createIcons();
-    }
+if(window.lucide){
+
+lucide.createIcons();
 
 }
 
-function mostrarLogin(mensagem = ""){
+}
 
-    $("loading").hidden = true;
-    $("dashboard").hidden = true;
-    $("loginScreen").hidden = false;
+/* MOSTRAR LOGIN */
 
-    $("loginMessage").textContent = mensagem;
-    $("password").value = "";
-    $("password").type = "password";
+function mostrarLogin(mensagem=""){
 
-    $("showPassword").innerHTML =
-    '<i data-lucide="eye"></i>';
+$("loading").hidden=true;
+$("dashboard").hidden=true;
+$("loginScreen").hidden=false;
 
-    atualizarIcones();
+$("loginMessage").textContent=mensagem;
+
+$("password").value="";
+$("password").type="password";
+
+$("showPassword").innerHTML=
+'<i data-lucide="eye"></i>';
+
+atualizarIcones();
 
 }
+
+/* MOSTRAR PAINEL */
 
 function mostrarPainel(){
 
-    $("loading").hidden = true;
-    $("loginScreen").hidden = true;
-    $("dashboard").hidden = false;
+$("loading").hidden=true;
+$("loginScreen").hidden=true;
+$("dashboard").hidden=false;
 
-    $("password").value = "";
-    $("loginMessage").textContent = "";
+$("password").value="";
+$("loginMessage").textContent="";
 
-    atualizarIcones();
+atualizarIcones();
 
 }
+
+/* VALIDAR ACESSO */
 
 async function validarAcesso(user){
 
-    if(!user){
-        mostrarLogin();
-        return;
-    }
+if(!user){
 
-    if(user.id !== ADMIN_UID){
-
-        mostrarLogin("Acesso não autorizado.");
-
-        await client.auth.signOut();
-
-        mostrarLogin("Acesso não autorizado.");
-
-        return;
-
-    }
-
-    mostrarPainel();
+mostrarLogin();
+return;
 
 }
 
+if(user.id!==ADMIN_UID){
+
+mostrarLogin("Acesso não autorizado.");
+
+await client.auth.signOut();
+
+mostrarLogin("Acesso não autorizado.");
+
+return;
+
+}
+
+mostrarPainel();
+
+}
+
+/* INICIAR SISTEMA */
+
 async function iniciar(){
 
-    try{
+try{
 
-        client = window.supabase.createClient(
-            SUPABASE_URL,
-            SUPABASE_KEY
-        );
+client=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-        const {data,error} =
-        await client.auth.getUser();
+const {data,error}=
+await client.auth.getUser();
 
-        if(error || !data.user){
-            mostrarLogin();
-        }else{
-            await validarAcesso(data.user);
-        }
+if(error||!data.user){
 
-        client.auth.onAuthStateChange(
-            (event,session)=>{
+mostrarLogin();
 
-                if(!session){
+}else{
 
-                    mostrarLogin();
+await validarAcesso(data.user);
 
-                }else if(session.user.id !== ADMIN_UID){
+}
 
-                    mostrarLogin("Acesso não autorizado.");
+client.auth.onAuthStateChange((event,session)=>{
 
-                    setTimeout(()=>{
-                        client.auth.signOut();
-                    },0);
+if(!session){
 
-                }
+mostrarLogin();
 
-            }
-        );
+}else if(session.user.id!==ADMIN_UID){
 
-    }catch(error){
+mostrarLogin("Acesso não autorizado.");
 
-        mostrarLogin(
-            "Não foi possível conectar ao sistema."
-        );
+setTimeout(()=>{
 
-    }
+client.auth.signOut();
+
+},0);
+
+}
+
+});
+
+}catch(error){
+
+mostrarLogin(
+"Não foi possível conectar ao sistema."
+);
+
+}
 
 }
 
 /* REALIZAR LOGIN */
 
-$("loginForm").addEventListener("submit",async event=>{
+$("loginForm").addEventListener(
+"submit",
+async event=>{
 
-    event.preventDefault();
+event.preventDefault();
 
-    if(!client){
-        mostrarLogin("Conexão indisponível. Atualize a página.");
-        return;
-    }
+if(!client){
 
-    const email = $("email").value.trim();
+mostrarLogin(
+"Conexão indisponível. Atualize a página."
+);
 
-    const password = $("password").value;
+return;
 
-    $("loginButton").disabled = true;
+}
 
-    $("loginButton").textContent = "Entrando...";
+const email=$("email").value.trim();
 
-    $("loginMessage").textContent = "";
+const password=$("password").value;
 
-    try{
+$("loginButton").disabled=true;
 
-        const {data,error} =
-        await client.auth.signInWithPassword({
-            email:email,
-            password:password
-        });
+$("loginButton").textContent="Entrando...";
 
-        if(error) throw error;
+$("loginMessage").textContent="";
 
-        await validarAcesso(data.user);
+try{
 
-    }catch(error){
+const {data,error}=
+await client.auth.signInWithPassword({
 
-        mostrarLogin(
-            "E-mail ou senha incorretos, ou falha de conexão."
-        );
+email,
+password
 
-    }finally{
+});
 
-        $("loginButton").disabled = false;
+if(error) throw error;
 
-        $("loginButton").textContent =
-        "Entrar no sistema";
+await validarAcesso(data.user);
 
-    }
+}catch(error){
+
+mostrarLogin(
+"E-mail ou senha incorretos, ou falha de conexão."
+);
+
+}finally{
+
+$("loginButton").disabled=false;
+
+$("loginButton").textContent=
+"Entrar no sistema";
+
+}
 
 });
 
 /* MOSTRAR OU OCULTAR SENHA */
 
-$("showPassword").onclick = ()=>{
+$("showPassword").onclick=()=>{
 
-    const campo = $("password");
+const campo=$("password");
 
-    const mostrar = campo.type === "password";
+const mostrar=campo.type==="password";
 
-    campo.type = mostrar ? "text" : "password";
+campo.type=mostrar?"text":"password";
 
-    $("showPassword").innerHTML = mostrar
+$("showPassword").innerHTML=mostrar?
 
-    ? '<i data-lucide="eye-off"></i>'
+'<i data-lucide="eye-off"></i>':
 
-    : '<i data-lucide="eye"></i>';
+'<i data-lucide="eye"></i>';
 
-    atualizarIcones();
+atualizarIcones();
 
 };
 
-/* ENCERRAR SESSÃO */
+/* SAIR DO SISTEMA */
 
-$("logoutButton").onclick = async ()=>{
+$("logoutButton").onclick=async()=>{
 
-    $("logoutButton").disabled = true;
+$("logoutButton").disabled=true;
 
-    try{
+try{
 
-        const {error} = await client.auth.signOut();
+const {error}=await client.auth.signOut();
 
-        if(error) throw error;
+if(error) throw error;
 
-        mostrarLogin();
+mostrarLogin();
 
-    }catch(error){
+}catch(error){
 
-        alert("Não foi possível encerrar a sessão.");
+alert(
+"Não foi possível encerrar a sessão."
+);
 
-    }finally{
+}finally{
 
-        $("logoutButton").disabled = false;
+$("logoutButton").disabled=false;
 
-    }
+}
 
 };
 
