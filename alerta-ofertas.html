@@ -1,1 +1,1501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a21caf">
+
+<title>Alerta Ofertas - Gestão de Vendas</title>
+
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+[hidden]{
+display:none!important;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#a21caf;
+color:#1e293b;
+min-height:100vh;
+}
+
+header{
+color:white;
+padding:20px 5%;
+border-bottom:1px solid #ffffff30;
+}
+
+.topo{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.brand-icon{
+width:44px;
+height:44px;
+background:#ffffff20;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+}
+
+.brand-icon svg{
+width:27px;
+height:27px;
+}
+
+.brand h1{
+font-size:24px;
+}
+
+.brand p{
+font-size:12px;
+color:#fae8ff;
+margin-top:5px;
+}
+
+.admin{
+font-size:13px;
+margin-top:16px;
+}
+
+.voltar{
+display:inline-flex;
+align-items:center;
+gap:5px;
+background:#ffffff20;
+border:1px solid #ffffff30;
+color:white;
+padding:7px 10px;
+border-radius:6px;
+text-decoration:none;
+font-size:11px;
+white-space:nowrap;
+}
+
+.voltar svg{
+width:14px;
+height:14px;
+}
+
+main{
+max-width:750px;
+margin:auto;
+padding:30px 20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:25px;
+box-shadow:0 5px 15px #0002;
+margin-bottom:25px;
+}
+
+.titulo{
+font-size:17px;
+color:#86198f;
+margin-bottom:18px;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+label{
+font-size:13px;
+font-weight:bold;
+color:#334155;
+}
+
+select,input{
+font-family:inherit;
+}
+
+select{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+font-size:15px;
+background:white;
+color:#1e293b;
+margin-top:8px;
+}
+
+select:focus{
+outline:2px solid #a21caf;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.info{
+background:#f8fafc;
+padding:16px;
+border-radius:9px;
+overflow-wrap:anywhere;
+}
+
+.info span{
+display:block;
+font-size:12px;
+color:#64748b;
+margin-bottom:8px;
+}
+
+.info strong{
+font-size:17px;
+}
+
+.completo{
+grid-column:1/-1;
+}
+
+.valor-original{
+text-decoration:line-through;
+color:#64748b;
+}
+
+.valor-oferta{
+color:#16a34a;
+font-size:24px!important;
+}
+
+.desconto{
+background:#dcfce7;
+color:#166534;
+text-align:center;
+}
+
+.desconto strong{
+font-size:28px;
+}
+
+.opcao{
+display:flex;
+align-items:center;
+gap:10px;
+padding:13px;
+background:#f8fafc;
+border-radius:8px;
+margin-bottom:10px;
+}
+
+.opcao input{
+accent-color:#a21caf;
+width:17px;
+height:17px;
+}
+
+.contador{
+background:#fae8ff;
+color:#86198f;
+border-radius:10px;
+padding:18px;
+text-align:center;
+margin-top:20px;
+}
+
+.contador strong{
+display:block;
+font-size:32px;
+margin-bottom:5px;
+}
+
+.contador p{
+font-size:13px;
+}
+
+.lista-clientes{
+max-height:280px;
+overflow:auto;
+border:1px solid #e2e8f0;
+border-radius:8px;
+margin-top:15px;
+padding:10px;
+}
+
+.cliente{
+display:flex;
+align-items:center;
+gap:10px;
+padding:12px 5px;
+border-bottom:1px solid #e2e8f0;
+font-size:13px;
+}
+
+.cliente input{
+accent-color:#a21caf;
+width:17px;
+height:17px;
+}
+
+.preview{
+background:#e7f5e9;
+border:1px solid #bbdfc0;
+color:#14532d;
+border-radius:12px;
+padding:22px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+font-size:15px;
+line-height:1.6;
+}
+
+button{
+font-family:inherit;
+cursor:pointer;
+border:none;
+border-radius:9px;
+padding:14px;
+font-size:14px;
+font-weight:bold;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.enviar{
+width:100%;
+background:#16a34a;
+color:white;
+margin-top:20px;
+}
+
+.enviar:hover:not(:disabled){
+background:#15803d;
+}
+
+.atualizar{
+background:#f3e8ff;
+color:#86198f;
+width:100%;
+margin-top:15px;
+}
+
+.historico{
+width:100%;
+background:white;
+color:#86198f;
+border:1px solid #a21caf;
+border-radius:9px;
+padding:14px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+text-decoration:none;
+font-size:14px;
+font-weight:bold;
+margin-top:15px;
+}
+
+.aviso{
+background:#fef3c7;
+color:#92400e;
+border-radius:8px;
+padding:13px;
+font-size:12px;
+line-height:1.5;
+margin-top:15px;
+}
+
+.mensagem{
+padding:15px;
+border-radius:8px;
+font-size:14px;
+margin-top:15px;
+line-height:1.5;
+}
+
+.sucesso{
+background:#dcfce7;
+color:#166534;
+}
+
+.erro{
+background:#fee2e2;
+color:#991b1b;
+}
+
+#loading{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+@media(max-width:500px){
+
+header{
+padding:18px 15px;
+}
+
+.brand h1{
+font-size:20px;
+}
+
+.brand p{
+font-size:10px;
+}
+
+.admin{
+font-size:12px;
+}
+
+main{
+padding:25px 12px;
+}
+
+.card{
+padding:18px;
+}
+
+.grid{
+gap:10px;
+}
+
+.info{
+padding:12px;
+}
+
+.info strong{
+font-size:14px;
+}
+
+select{
+font-size:16px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+Verificando acesso...
+</div>
+
+<div id="conteudo" hidden>
+
+<header>
+
+<div class="topo">
+
+<div class="brand">
+
+<div class="brand-icon">
+<i data-lucide="bell-ring"></i>
+</div>
+
+<div>
+
+<h1>Alerta Ofertas</h1>
+
+<p>Sistema de Gestão Minhas Vendas</p>
+
+</div>
+
+</div>
+
+<a href="index.html" class="voltar">
+
+<i data-lucide="arrow-left"></i>
+
+Voltar
+
+</a>
+
+</div>
+
+<div class="admin">
+
+<strong>
+Suzana Conceição Enrique Bordim
+</strong>
+
+</div>
+
+</header>
+
+<main>
+
+<!-- SELECIONAR OFERTA -->
+
+<section class="card">
+
+<h2 class="titulo">
+
+<i data-lucide="tags"></i>
+
+Selecionar oferta
+
+</h2>
+
+<label for="oferta">
+Ofertas cadastradas
+</label>
+
+<select id="oferta">
+
+<option value="">
+Carregando ofertas...
+</option>
+
+</select>
+
+<button
+type="button"
+class="atualizar"
+id="btnAtualizar">
+
+<i data-lucide="refresh-cw"></i>
+
+Atualizar ofertas e clientes
+
+</button>
+
+<div id="dadosOferta" class="grid" hidden>
+
+<div class="info completo">
+
+<span>Produto</span>
+
+<strong id="produto">—</strong>
+
+</div>
+
+<div class="info">
+
+<span>Marca</span>
+
+<strong id="marca">—</strong>
+
+</div>
+
+<div class="info">
+
+<span>Categoria</span>
+
+<strong id="categoria">—</strong>
+
+</div>
+
+<div class="info">
+
+<span>Valor original</span>
+
+<strong
+id="valorOriginal"
+class="valor-original">
+—
+</strong>
+
+</div>
+
+<div class="info">
+
+<span>Valor da oferta</span>
+
+<strong
+id="valorOferta"
+class="valor-oferta">
+—
+</strong>
+
+</div>
+
+<div class="info completo desconto">
+
+<span>Desconto percentual</span>
+
+<strong id="desconto">—</strong>
+
+</div>
+
+<div class="info">
+
+<span>Data inicial</span>
+
+<strong id="dataInicial">—</strong>
+
+</div>
+
+<div class="info">
+
+<span>Data final</span>
+
+<strong id="dataFinal">—</strong>
+
+</div>
+
+<div class="info completo">
+
+<span>Quantidade disponível</span>
+
+<strong id="quantidade">—</strong>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DESTINATÁRIOS -->
+
+<section class="card">
+
+<h2 class="titulo">
+
+<i data-lucide="users"></i>
+
+Selecionar destinatários
+
+</h2>
+
+<label class="opcao">
+
+<input
+type="radio"
+name="destino"
+value="todos"
+checked>
+
+Todos os clientes autorizados
+
+</label>
+
+<label class="opcao">
+
+<input
+type="radio"
+name="destino"
+value="selecionados">
+
+Selecionar clientes individualmente
+
+</label>
+
+<div
+id="listaClientes"
+class="lista-clientes"
+hidden>
+</div>
+
+<div class="contador">
+
+<strong id="totalClientes">0</strong>
+
+<p>Clientes selecionados para envio</p>
+
+</div>
+
+<div class="aviso">
+
+Somente clientes com número de WhatsApp
+válido e autorização para receber
+mensagens promocionais serão incluídos.
+
+</div>
+
+</section>
+
+<!-- PRÉVIA DA MENSAGEM -->
+
+<section class="card">
+
+<h2 class="titulo">
+
+<i data-lucide="message-circle"></i>
+
+Prévia da mensagem
+
+</h2>
+
+<div id="preview" class="preview">
+
+Selecione uma oferta para gerar
+automaticamente a mensagem.
+
+</div>
+
+<button
+type="button"
+id="btnEnviar"
+class="enviar"
+disabled>
+
+<i data-lucide="send"></i>
+
+Enviar ofertas pelo WhatsApp
+
+</button>
+
+<a
+href="historico-envios.html"
+class="historico">
+
+<i data-lucide="history"></i>
+
+Histórico de envios
+
+</a>
+
+<div
+id="mensagem"
+class="mensagem"
+role="status"
+hidden>
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+
+/* CONFIGURAÇÃO DO SUPABASE */
+
+const SUPABASE_URL =
+"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
+
+const ADMIN_UID =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
+
+/*
+Alterar para true somente após configurar
+e testar a Edge Function enviar-ofertas.
+*/
+
+const ENVIO_CONFIGURADO = false;
+
+const $ = id => document.getElementById(id);
+
+let client;
+
+let ofertas = [];
+
+let clientes = [];
+
+let selecionados = new Set();
+
+let ofertaAtual = null;
+
+let enviando = false;
+
+let carregando = false;
+
+let dadosProntos = false;
+
+/* FORMATAÇÃO */
+
+function moeda(valor){
+
+if(valor===null || valor===undefined){
+
+return "Não informado";
+
+}
+
+return Number(valor).toLocaleString(
+"pt-BR",
+{
+style:"currency",
+currency:"BRL"
+});
+
+}
+
+function dataBR(data){
+
+if(!data) return "—";
+
+return data.split("-").reverse().join("/");
+
+}
+
+function hoje(){
+
+return new Intl.DateTimeFormat(
+"en-CA",
+{
+timeZone:"America/Sao_Paulo",
+year:"numeric",
+month:"2-digit",
+day:"2-digit"
+}
+).format(new Date());
+
+}
+
+function normalizarWhatsApp(numero){
+
+let n=String(numero||"").replace(/\D/g,"");
+
+if(n.length===10 || n.length===11){
+
+n="55"+n;
+
+}
+
+return /^55[1-9][0-9][0-9]{8,9}$/.test(n)
+? n
+: null;
+
+}
+
+/* MENSAGENS */
+
+function mostrarMensagem(texto,tipo){
+
+$("mensagem").textContent=texto;
+
+$("mensagem").className=
+"mensagem "+tipo;
+
+$("mensagem").hidden=false;
+
+}
+
+/* AUTENTICAÇÃO */
+
+async function verificarAcesso(){
+
+try{
+
+client=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const {data,error}=
+await client.auth.getUser();
+
+if(
+error ||
+!data.user ||
+data.user.id!==ADMIN_UID
+){
+
+window.location.replace("index.html");
+
+return;
+
+}
+
+$("loading").hidden=true;
+
+$("conteudo").hidden=false;
+
+if(window.lucide){
+
+lucide.createIcons();
+
+}
+
+client.auth.onAuthStateChange(
+(event,session)=>{
+
+if(
+!session ||
+session.user.id!==ADMIN_UID
+){
+
+$("conteudo").hidden=true;
+
+window.location.replace("index.html");
+
+}
+
+});
+
+await carregarDados();
+
+}catch(error){
+
+$("loading").hidden=false;
+
+$("conteudo").hidden=true;
+
+$("loading").textContent=
+"Não foi possível verificar o acesso.";
+
+}
+
+}
+
+/* CARREGAMENTO PAGINADO */
+
+async function carregarPaginas(criarConsulta){
+
+let registros=[];
+
+const tamanho=100;
+
+for(let inicio=0;;inicio+=tamanho){
+
+const {data,error}=
+await criarConsulta()
+.range(inicio,inicio+tamanho-1);
+
+if(error) throw error;
+
+registros.push(...data);
+
+if(data.length<tamanho){
+
+break;
+
+}
+
+}
+
+return registros;
+
+}
+
+/* BUSCAR OFERTAS */
+
+async function carregarOfertas(){
+
+const data=hoje();
+
+ofertas=await carregarPaginas(
+()=>client
+.from("ofertas")
+.select("*")
+.eq("ativa",true)
+.gte("data_final",data)
+.order("nome_produto")
+.order("id")
+);
+
+ofertas=ofertas.filter(
+o=>o.quantidade_disponivel===null ||
+Number(o.quantidade_disponivel)>0
+);
+
+$("oferta").replaceChildren();
+
+const opcao=document.createElement("option");
+
+opcao.value="";
+
+opcao.textContent=ofertas.length
+? "Selecione uma oferta"
+: "Nenhuma oferta disponível";
+
+$("oferta").appendChild(opcao);
+
+ofertas.forEach(oferta=>{
+
+const item=document.createElement("option");
+
+item.value=oferta.id;
+
+item.textContent=
+oferta.nome_produto+
+" — "+
+moeda(oferta.valor_oferta);
+
+$("oferta").appendChild(item);
+
+});
+
+ofertaAtual=null;
+
+$("dadosOferta").hidden=true;
+
+}
+
+/* BUSCAR CLIENTES AUTORIZADOS */
+
+async function carregarClientes(){
+
+const data=await carregarPaginas(
+()=>client
+.from("clientes")
+.select(
+"id,nome_completo,whatsapp,"+
+"receber_ofertas_whatsapp,"+
+"data_autorizacao_whatsapp,"+
+"data_cancelamento_whatsapp"
+)
+.eq("receber_ofertas_whatsapp",true)
+.not("data_autorizacao_whatsapp","is",null)
+.not("whatsapp","is",null)
+.order("nome_completo")
+.order("id")
+);
+
+const numeros=new Set();
+
+clientes=data.filter(cliente=>{
+
+const numero=normalizarWhatsApp(
+cliente.whatsapp
+);
+
+const autorizacao=new Date(
+cliente.data_autorizacao_whatsapp
+).getTime();
+
+const cancelamento=cliente.data_cancelamento_whatsapp
+? new Date(cliente.data_cancelamento_whatsapp).getTime()
+: 0;
+
+if(
+!numero ||
+numeros.has(numero) ||
+!Number.isFinite(autorizacao) ||
+autorizacao<=cancelamento
+){
+
+return false;
+
+}
+
+numeros.add(numero);
+
+return true;
+
+});
+
+selecionados.clear();
+
+montarListaClientes();
+
+atualizarContador();
+
+}
+
+/* LISTA DE CLIENTES */
+
+function montarListaClientes(){
+
+const lista=$("listaClientes");
+
+lista.replaceChildren();
+
+if(clientes.length===0){
+
+lista.textContent=
+"Nenhum cliente autorizado encontrado.";
+
+return;
+
+}
+
+clientes.forEach(cliente=>{
+
+const linha=document.createElement("label");
+
+linha.className="cliente";
+
+const checkbox=document.createElement("input");
+
+checkbox.type="checkbox";
+
+checkbox.value=cliente.id;
+
+checkbox.checked=selecionados.has(cliente.id);
+
+checkbox.addEventListener("change",()=>{
+
+if(checkbox.checked){
+
+selecionados.add(cliente.id);
+
+}else{
+
+selecionados.delete(cliente.id);
+
+}
+
+atualizarContador();
+
+});
+
+const nome=document.createElement("span");
+
+nome.textContent=cliente.nome_completo;
+
+linha.append(checkbox,nome);
+
+lista.appendChild(linha);
+
+});
+
+}
+
+/* DESTINATÁRIOS */
+
+function modoEnvio(){
+
+return document.querySelector(
+'input[name="destino"]:checked'
+).value;
+
+}
+
+function destinatarios(){
+
+if(modoEnvio()==="todos"){
+
+return clientes;
+
+}
+
+return clientes.filter(
+c=>selecionados.has(c.id)
+);
+
+}
+
+function atualizarContador(){
+
+$("totalClientes").textContent=
+destinatarios().length;
+
+atualizarBotao();
+
+}
+
+document.querySelectorAll(
+'input[name="destino"]'
+).forEach(radio=>{
+
+radio.addEventListener("change",()=>{
+
+$("listaClientes").hidden=
+modoEnvio()!=="selecionados";
+
+atualizarContador();
+
+});
+
+});
+
+/* CARREGAR DADOS */
+
+async function carregarDados(){
+
+if(carregando || enviando) return;
+
+carregando=true;
+
+dadosProntos=false;
+
+$("btnAtualizar").disabled=true;
+
+$("oferta").disabled=true;
+
+$("mensagem").hidden=true;
+
+ofertaAtual=null;
+
+clientes=[];
+
+selecionados.clear();
+
+$("dadosOferta").hidden=true;
+
+$("listaClientes").replaceChildren();
+
+atualizarContador();
+
+atualizarPreview();
+
+try{
+
+await carregarOfertas();
+
+await carregarClientes();
+
+dadosProntos=true;
+
+}catch(error){
+
+console.error(error);
+
+mostrarMensagem(
+"Não foi possível carregar os dados. "+
+"Verifique as tabelas e as permissões no Supabase.",
+"erro"
+);
+
+}finally{
+
+carregando=false;
+
+$("btnAtualizar").disabled=false;
+
+$("oferta").disabled=false;
+
+atualizarContador();
+
+atualizarPreview();
+
+}
+
+}
+
+$("btnAtualizar").onclick=carregarDados;
+
+/* SELECIONAR OFERTA */
+
+$("oferta").addEventListener(
+"change",
+()=>{
+
+ofertaAtual=ofertas.find(
+o=>o.id===$("oferta").value
+)||null;
+
+if(!ofertaAtual){
+
+$("dadosOferta").hidden=true;
+
+atualizarPreview();
+
+return;
+
+}
+
+$("dadosOferta").hidden=false;
+
+$("produto").textContent=
+ofertaAtual.nome_produto;
+
+$("marca").textContent=
+ofertaAtual.marca||"Não informada";
+
+$("categoria").textContent=
+ofertaAtual.categoria||"Não informada";
+
+$("valorOriginal").textContent=
+moeda(ofertaAtual.valor_original);
+
+$("valorOferta").textContent=
+moeda(ofertaAtual.valor_oferta);
+
+$("desconto").textContent=
+ofertaAtual.desconto_percentual===null
+? "—"
+: Number(
+ofertaAtual.desconto_percentual
+).toLocaleString("pt-BR",{
+maximumFractionDigits:2
+})+"%";
+
+$("dataInicial").textContent=
+dataBR(ofertaAtual.data_inicial);
+
+$("dataFinal").textContent=
+dataBR(ofertaAtual.data_final);
+
+$("quantidade").textContent=
+ofertaAtual.quantidade_disponivel
+??"Não informada";
+
+atualizarPreview();
+
+});
+
+/* GERAR MENSAGEM */
+
+function gerarMensagem(oferta,nome){
+
+let texto=
+"🌸 OFERTA ESPECIAL 🌸\n\n"+
+"Olá, "+nome+"!\n\n"+
+"🛍️ "+oferta.nome_produto+"\n";
+
+if(oferta.marca){
+
+texto+="Marca: "+oferta.marca+"\n";
+
+}
+
+if(oferta.descricao){
+
+texto+="\n"+oferta.descricao+"\n";
+
+}
+
+if(oferta.valor_original!==null){
+
+texto+="\nDe: "+
+moeda(oferta.valor_original)+"\n";
+
+}
+
+texto+="\n💰 Por apenas: "+
+moeda(oferta.valor_oferta)+"\n";
+
+if(Number(oferta.desconto_percentual)>0){
+
+texto+="\n🏷️ Desconto de "+
+Number(
+oferta.desconto_percentual
+).toLocaleString("pt-BR",{
+maximumFractionDigits:2
+})+"%\n";
+
+}
+
+texto+="\n📅 Início: "+
+dataBR(oferta.data_inicial);
+
+texto+="\n📅 Término: "+
+dataBR(oferta.data_final);
+
+texto+="\n\nAproveite esta oportunidade!";
+
+texto+="\n\nSuzana Bordim";
+
+texto+="\n\nPara deixar de receber "+
+"ofertas, responda SAIR.";
+
+return texto;
+
+}
+
+/* ATUALIZIZAR PRÉVIA */
+
+function atualizarPreview(){
+
+$("preview").textContent=ofertaAtual
+? gerarMensagem(
+ofertaAtual,
+"[Nome do cliente]"
+)
+: "Selecione uma oferta para gerar "+
+"automaticamente a mensagem.";
+
+atualizarBotao();
+
+}
+
+/* CONTROLAR BOTÃO DE ENVIO */
+
+function atualizarBotao(){
+
+$("btnEnviar").disabled=
+!dadosProntos ||
+!ofertaAtual ||
+destinatarios().length===0 ||
+enviando ||
+carregando;
+
+}
+
+/* ENVIAR OFERTAS */
+
+$("btnEnviar").addEventListener(
+"click",
+async()=>{
+
+if(enviando || carregando || !dadosProntos){
+
+return;
+
+}
+
+const oferta=ofertaAtual;
+
+const lista=destinatarios();
+
+if(!oferta || lista.length===0){
+
+return;
+
+}
+
+if(!ENVIO_CONFIGURADO){
+
+mostrarMensagem(
+"A seleção de ofertas está funcionando. "+
+"O envio automático ainda depende da "+
+"configuração da API oficial do WhatsApp "+
+"e da Edge Function enviar-ofertas.",
+"erro"
+);
+
+return;
+
+}
+
+const confirmar=window.confirm(
+
+"Confirma o envio da oferta:\n\n"+
+
+oferta.nome_produto+"\n"+
+
+moeda(oferta.valor_oferta)+"\n\n"+
+
+"Para "+lista.length+
+" clientes autorizados?\n\n"+
+
+"O envio poderá gerar custos na Meta."
+
+);
+
+if(!confirmar) return;
+
+enviando=true;
+
+atualizarBotao();
+
+$("btnAtualizar").disabled=true;
+
+$("oferta").disabled=true;
+
+$("btnEnviar").textContent=
+"Processando envio...";
+
+$("mensagem").hidden=true;
+
+try{
+
+const {data:auth,error:authError}=
+await client.auth.getUser();
+
+if(
+authError ||
+!auth.user ||
+auth.user.id!==ADMIN_UID
+){
+
+window.location.replace("index.html");
+
+return;
+
+}
+
+const {data,error}=
+await client.functions.invoke(
+"enviar-ofertas",
+{
+body:{
+
+oferta_id:oferta.id,
+
+clientes_ids:lista.map(c=>c.id),
+
+solicitacao_id:crypto.randomUUID()
+
+}
+}
+);
+
+if(error) throw error;
+
+if(!data || data.ok!==true){
+
+throw new Error(
+"Envio não confirmado pelo servidor."
+);
+
+}
+
+mostrarMensagem(
+
+"Solicitação processada pelo servidor. "+
+"Mensagens aceitas pela API: "+
+(data.aceitas??"Não informado")+
+". Consulte o histórico para acompanhar "+
+"a entrega.",
+
+"sucesso"
+
+);
+
+}catch(error){
+
+console.error(error);
+
+mostrarMensagem(
+
+"Não foi possível confirmar o envio. "+
+"Consulte o histórico antes de tentar novamente, "+
+"para evitar mensagens duplicadas.",
+
+"erro"
+
+);
+
+}finally{
+
+enviando=false;
+
+$("btnAtualizar").disabled=false;
+
+$("oferta").disabled=false;
+
+$("btnEnviar").innerHTML=
+'<i data-lucide="send"></i> '+
+'Enviar ofertas pelo WhatsApp';
+
+if(window.lucide){
+
+lucide.createIcons();
+
+}
+
+atualizarBotao();
+
+}
+
+});
+
+verificarAcesso();
+
+</script>
+
+</body>
+</html>
