@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -9,7 +10,7 @@
 
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<title>Cadastro Clientes</title>
+<title>Clientes - Gestão de Vendas</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
@@ -17,9 +18,9 @@
 <style>
 
 *{
+    box-sizing:border-box;
     margin:0;
     padding:0;
-    box-sizing:border-box;
 }
 
 [hidden]{
@@ -33,15 +34,13 @@ body{
     min-height:100vh;
 }
 
-/* CABEÇALHO */
-
 header{
     background:#6d28d9;
     color:white;
     padding:22px 5%;
     display:flex;
-    align-items:center;
     justify-content:space-between;
+    align-items:center;
     flex-wrap:wrap;
     gap:20px;
     border-bottom:1px solid #ffffff30;
@@ -59,8 +58,8 @@ header{
     background:#ffffff20;
     border-radius:14px;
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
 }
 
 .brand-icon svg{
@@ -73,220 +72,165 @@ header{
 }
 
 .brand p{
-    font-size:13px;
     color:#ede9fe;
+    font-size:13px;
     margin-top:6px;
 }
 
 .admin-info{
     text-align:right;
-    font-size:14px;
+    font-size:13px;
 }
 
 .admin-info small{
     display:block;
-    margin-top:5px;
     color:#ede9fe;
+    margin-top:5px;
 }
-
-/* BOTÃO VOLTAR */
-
-.voltar{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    text-decoration:none;
-    color:white;
-    background:#ffffff20;
-    border:1px solid #ffffff40;
-    border-radius:8px;
-    padding:12px 18px;
-    font-size:14px;
-}
-
-.voltar:hover{
-    background:#ffffff35;
-}
-
-/* CONTEÚDO PRINCIPAL */
 
 main{
-    max-width:900px;
+    max-width:1000px;
     margin:auto;
     padding:35px 20px;
     min-height:78vh;
 }
 
-.navegacao{
-    display:flex;
+.voltar{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#ffffff20;
+    border:1px solid #ffffff40;
+    color:white;
+    padding:12px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:13px;
     margin-bottom:25px;
 }
 
-.card{
-    background:white;
-    padding:30px;
-    border-radius:16px;
-    box-shadow:0 8px 25px #00000015;
-    border-top:5px solid #2563eb;
+.voltar:hover{
+    background:#ffffff40;
 }
 
-.card-title{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    color:#2563eb;
-    margin-bottom:12px;
+.welcome{
+    color:white;
+    margin-bottom:25px;
 }
 
-.card-title h2{
-    font-size:23px;
+.welcome h2{
+    font-size:24px;
+    margin-bottom:10px;
 }
 
-.card-title svg{
-    width:28px;
-    height:28px;
-}
-
-.descricao{
+.welcome p{
+    color:#ede9fe;
     font-size:14px;
-    color:#64748b;
-    margin-bottom:30px;
 }
 
-/* FORMULÁRIO */
-
-.form-grid{
+.modules{
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:22px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
 }
 
-.form-group{
+.module{
+    background:white;
+    border-radius:15px;
+    border-top:5px solid var(--color);
+    padding:30px 20px;
+    text-align:center;
     display:flex;
     flex-direction:column;
+    align-items:center;
+    box-shadow:0 5px 15px #0002;
+    transition:.2s;
 }
 
-.full{
-    grid-column:1/-1;
+.module:hover{
+    transform:translateY(-5px);
 }
 
-label{
-    font-size:14px;
-    font-weight:bold;
-    margin-bottom:9px;
-    color:#334155;
-}
-
-.obrigatorio{
-    color:#dc2626;
-}
-
-input,select{
-    width:100%;
-    min-width:0;
-    padding:14px;
-    border:1px solid #cbd5e1;
-    border-radius:8px;
-    font-family:inherit;
-    font-size:16px;
-    background:white;
-    color:#1e293b;
-    outline:none;
-}
-
-input:focus,select:focus{
-    border-color:#7c3aed;
-    box-shadow:0 0 0 3px #ede9fe;
-}
-
-input[readonly]{
-    background:#f1f5f9;
-    color:#475569;
-    font-weight:bold;
-    cursor:default;
-}
-
-/* BOTÕES */
-
-.botoes{
-    display:flex;
-    gap:15px;
-    margin-top:30px;
-}
-
-button{
-    cursor:pointer;
-    font-family:inherit;
-    font-weight:bold;
-    font-size:14px;
-    border:none;
-    border-radius:8px;
-    padding:15px 22px;
+.module-icon{
+    width:75px;
+    height:75px;
+    border-radius:18px;
+    background:var(--light);
+    color:var(--color);
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:9px;
+    margin-bottom:20px;
 }
 
-button:disabled{
-    opacity:.6;
-    cursor:not-allowed;
+.module-icon svg{
+    width:38px;
+    height:38px;
 }
 
-button svg{
-    width:19px;
-    height:19px;
+.module h3{
+    font-size:18px;
+    color:var(--color);
+    margin-bottom:12px;
 }
 
-.salvar{
-    background:#16a34a;
-    color:white;
-    flex:2;
-}
-
-.salvar:hover{
-    background:#15803d;
-}
-
-.limpar{
-    background:#e2e8f0;
-    color:#334155;
+.module p{
+    font-size:13px;
+    line-height:1.6;
+    color:#64748b;
+    margin-bottom:25px;
     flex:1;
 }
 
-.limpar:hover{
-    background:#cbd5e1;
-}
-
-/* MENSAGENS */
-
-.mensagem{
-    margin-top:20px;
-    padding:15px;
+.module a{
+    width:100%;
+    padding:13px;
+    background:var(--color);
+    color:var(--text,white);
     border-radius:8px;
+    text-decoration:none;
     font-size:14px;
-    line-height:1.5;
+    font-weight:bold;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
 }
 
-.sucesso{
-    background:#dcfce7;
-    color:#166534;
-    border:1px solid #86efac;
+.module a:hover{
+    filter:brightness(.9);
 }
 
-.erro{
-    background:#fee2e2;
-    color:#991b1b;
-    border:1px solid #fca5a5;
+.module a svg{
+    width:16px;
+    height:16px;
 }
 
-.campos-obrigatorios{
-    font-size:12px;
-    color:#64748b;
-    margin-top:20px;
+.cadastrar{
+    --color:#9333ea;
+    --light:#f3e8ff;
 }
 
-/* RODAPÉ */
+.editar{
+    --color:#2563eb;
+    --light:#dbeafe;
+}
+
+.localizar{
+    --color:#facc15;
+    --light:#fef9c3;
+    --text:#422006;
+}
+
+.localizar h3,
+.localizar .module-icon{
+    color:#a16207;
+}
+
+.excluir{
+    --color:#ea580c;
+    --light:#ffedd5;
+}
 
 footer{
     background:#6d28d9;
@@ -302,29 +246,42 @@ footer strong{
     color:white;
 }
 
-/* CARREGAMENTO */
-
 #loading{
     min-height:100vh;
     display:flex;
     align-items:center;
     justify-content:center;
+    color:white;
     padding:20px;
     text-align:center;
-    color:white;
 }
 
-/* RESPONSIVIDADE */
+@media(max-width:500px){
 
-@media(max-width:600px){
-
-    .form-grid{
-        grid-template-columns:1fr;
-        gap:18px;
+    .modules{
+        gap:12px;
     }
 
-    .card{
-        padding:22px;
+    .module{
+        padding:20px 10px;
+    }
+
+    .module h3{
+        font-size:15px;
+    }
+
+    .module p{
+        font-size:12px;
+    }
+
+    .module-icon{
+        width:58px;
+        height:58px;
+    }
+
+    .module-icon svg{
+        width:30px;
+        height:30px;
     }
 
     .brand h1{
@@ -333,21 +290,11 @@ footer strong{
 
     .admin-info{
         text-align:left;
-        font-size:12px;
-    }
-
-    .botoes{
-        flex-direction:column;
-    }
-
-    main{
-        padding:22px 15px;
     }
 
 }
 
 </style>
-
 </head>
 
 <body>
@@ -356,7 +303,7 @@ footer strong{
     Verificando acesso...
 </div>
 
-<div id="sistema" hidden>
+<div id="conteudo" hidden>
 
 <header>
 
@@ -367,11 +314,8 @@ footer strong{
         </div>
 
         <div>
-
-            <h1>Cadastro Clientes</h1>
-
+            <h1>Clientes</h1>
             <p>Sistema de Gestão Minhas Vendas</p>
-
         </div>
 
     </div>
@@ -390,265 +334,108 @@ footer strong{
 
 <main>
 
-    <div class="navegacao">
+    <a href="index.html" class="voltar">
+        <i data-lucide="arrow-left"></i>
+        Voltar ao painel
+    </a>
 
-        <a href="index.html" class="voltar">
+    <div class="welcome">
 
-            <i data-lucide="arrow-left"></i>
+        <h2>Gerenciamento de Clientes</h2>
 
-            Voltar ao painel
-
-        </a>
+        <p>Selecione a operação desejada.</p>
 
     </div>
 
-    <div class="card">
+    <div class="modules">
 
-        <div class="card-title">
+        <!-- CADASTRAR CLIENTE -->
 
-            <i data-lucide="user-plus"></i>
+        <div class="module cadastrar">
 
-            <h2>Novo cliente</h2>
+            <div class="module-icon">
+                <i data-lucide="user-plus"></i>
+            </div>
+
+            <h3>Cadastrar Cliente</h3>
+
+            <p>
+                Realizar o cadastro de novos clientes
+                e suas informações pessoais.
+            </p>
+
+            <a href="cadastro-clientes.html">
+                Acessar
+                <i data-lucide="arrow-right"></i>
+            </a>
 
         </div>
 
-        <p class="descricao">
-            Preencha as informações para cadastrar
-            um novo cliente no sistema.
-        </p>
+        <!-- EDITAR CLIENTE -->
 
-        <form id="formCliente">
+        <div class="module editar">
 
-            <div class="form-grid">
-
-                <!-- NOME COMPLETO -->
-
-                <div class="form-group full">
-
-                    <label for="nome">
-                        Nome completo do cliente
-                        <span class="obrigatorio">*</span>
-                    </label>
-
-                    <input
-                        type="text"
-                        id="nome"
-                        placeholder="Digite o nome completo"
-                        autocomplete="name"
-                        maxlength="200"
-                        required
-                    >
-
-                </div>
-
-                <!-- GÊNERO -->
-
-                <div class="form-group full">
-
-                    <label for="genero">
-                        Gênero
-                    </label>
-
-                    <select id="genero">
-
-                        <option value="">
-                            Selecione
-                        </option>
-
-                        <option value="Feminino">
-                            Feminino
-                        </option>
-
-                        <option value="Masculino">
-                            Masculino
-                        </option>
-
-                        <option value="Outro">
-                            Outro
-                        </option>
-
-                        <option value="Prefiro não informar">
-                            Prefiro não informar
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <!-- DATA DE NASCIMENTO -->
-
-                <div class="form-group">
-
-                    <label for="nascimento">
-                        Data de nascimento
-                    </label>
-
-                    <input
-                        type="date"
-                        id="nascimento"
-                        autocomplete="bday"
-                    >
-
-                </div>
-
-                <!-- IDADE AUTOMÁTICA -->
-
-                <div class="form-group">
-
-                    <label for="idade">
-                        Idade (automática)
-                    </label>
-
-                    <input
-                        type="text"
-                        id="idade"
-                        placeholder="Calculada automaticamente"
-                        readonly
-                    >
-
-                </div>
-
-                <!-- TELEFONE -->
-
-                <div class="form-group">
-
-                    <label for="telefone">
-                        Telefone
-                    </label>
-
-                    <input
-                        type="tel"
-                        id="telefone"
-                        placeholder="(00) 0000-0000"
-                        maxlength="15"
-                        inputmode="tel"
-                    >
-
-                </div>
-
-                <!-- WHATSAPP -->
-
-                <div class="form-group">
-
-                    <label for="whatsapp">
-                        WhatsApp
-                    </label>
-
-                    <input
-                        type="tel"
-                        id="whatsapp"
-                        placeholder="(00) 00000-0000"
-                        maxlength="15"
-                        inputmode="tel"
-                    >
-
-                </div>
-
-                <!-- CIDADE -->
-
-                <div class="form-group">
-
-                    <label for="cidade">
-                        Cidade
-                        <span class="obrigatorio">*</span>
-                    </label>
-
-                    <input
-                        type="text"
-                        id="cidade"
-                        value="Pato Branco"
-                        maxlength="150"
-                        required
-                    >
-
-                </div>
-
-                <!-- UF -->
-
-                <div class="form-group">
-
-                    <label for="uf">
-                        UF
-                        <span class="obrigatorio">*</span>
-                    </label>
-
-                    <select id="uf" required>
-
-                        <option value="">Selecione</option>
-                        <option value="AC">AC - Acre</option>
-                        <option value="AL">AL - Alagoas</option>
-                        <option value="AP">AP - Amapá</option>
-                        <option value="AM">AM - Amazonas</option>
-                        <option value="BA">BA - Bahia</option>
-                        <option value="CE">CE - Ceará</option>
-                        <option value="DF">DF - Distrito Federal</option>
-                        <option value="ES">ES - Espírito Santo</option>
-                        <option value="GO">GO - Goiás</option>
-                        <option value="MA">MA - Maranhão</option>
-                        <option value="MT">MT - Mato Grosso</option>
-                        <option value="MS">MS - Mato Grosso do Sul</option>
-                        <option value="MG">MG - Minas Gerais</option>
-                        <option value="PA">PA - Pará</option>
-                        <option value="PB">PB - Paraíba</option>
-                        <option value="PR" selected>PR - Paraná</option>
-                        <option value="PE">PE - Pernambuco</option>
-                        <option value="PI">PI - Piauí</option>
-                        <option value="RJ">RJ - Rio de Janeiro</option>
-                        <option value="RN">RN - Rio Grande do Norte</option>
-                        <option value="RS">RS - Rio Grande do Sul</option>
-                        <option value="RO">RO - Rondônia</option>
-                        <option value="RR">RR - Roraima</option>
-                        <option value="SC">SC - Santa Catarina</option>
-                        <option value="SP">SP - São Paulo</option>
-                        <option value="SE">SE - Sergipe</option>
-                        <option value="TO">TO - Tocantins</option>
-
-                    </select>
-
-                </div>
-
+            <div class="module-icon">
+                <i data-lucide="user-pen"></i>
             </div>
 
-            <p class="campos-obrigatorios">
-                * Campos de preenchimento obrigatório.
+            <h3>Editar Cliente</h3>
+
+            <p>
+                Alterar e atualizar as informações
+                dos clientes cadastrados.
             </p>
 
-            <div class="botoes">
+            <a href="editar-clientes.html">
+                Acessar
+                <i data-lucide="arrow-right"></i>
+            </a>
 
-                <button
-                    type="submit"
-                    class="salvar"
-                    id="btnSalvar"
-                >
+        </div>
 
-                    <i data-lucide="save"></i>
+        <!-- LOCALIZAR CLIENTE -->
 
-                    Cadastrar cliente
+        <div class="module localizar">
 
-                </button>
-
-                <button
-                    type="reset"
-                    class="limpar"
-                    id="btnLimpar"
-                >
-
-                    <i data-lucide="eraser"></i>
-
-                    Limpar
-
-                </button>
-
+            <div class="module-icon">
+                <i data-lucide="search"></i>
             </div>
 
-            <div
-                id="mensagem"
-                class="mensagem"
-                role="status"
-                hidden
-            ></div>
+            <h3>Localizar Cliente</h3>
 
-        </form>
+            <p>
+                Pesquisar e consultar as informações
+                dos clientes cadastrados.
+            </p>
+
+            <a href="localizar-clientes.html">
+                Acessar
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- EXCLUIR CLIENTE -->
+
+        <div class="module excluir">
+
+            <div class="module-icon">
+                <i data-lucide="user-minus"></i>
+            </div>
+
+            <h3>Excluir Cliente</h3>
+
+            <p>
+                Localizar e excluir registros
+                de clientes cadastrados.
+            </p>
+
+            <a href="excluir-clientes.html">
+                Acessar
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
 
     </div>
 
@@ -670,10 +457,6 @@ footer strong{
 
 <script>
 
-/* ===================================
-   CONFIGURAÇÃO DO SUPABASE
-=================================== */
-
 const SUPABASE_URL =
 "https://dmvjxxhrqbxlzrmbndaa.supabase.co";
 
@@ -683,33 +466,11 @@ const SUPABASE_KEY =
 const ADMIN_UID =
 "e104f507-f151-4b34-81be-f0df4bdbfcd3";
 
-let client;
-
-const $ = id => document.getElementById(id);
-
-/* ===================================
-   ATUALIZAR ÍCONES
-=================================== */
-
-function atualizarIcones(){
-
-    if(window.lucide){
-
-        lucide.createIcons();
-
-    }
-
-}
-
-/* ===================================
-   VERIFICAR ACESSO ADMINISTRATIVO
-=================================== */
-
 async function verificarAcesso(){
 
     try{
 
-        client = window.supabase.createClient(
+        const client = window.supabase.createClient(
             SUPABASE_URL,
             SUPABASE_KEY
         );
@@ -717,11 +478,8 @@ async function verificarAcesso(){
         const {data,error} =
         await client.auth.getUser();
 
-        if(
-            error ||
-            !data.user ||
-            data.user.id !== ADMIN_UID
-        ){
+        if(error || !data.user ||
+           data.user.id !== ADMIN_UID){
 
             window.location.replace("index.html");
 
@@ -729,418 +487,39 @@ async function verificarAcesso(){
 
         }
 
-        $("loading").hidden = true;
+        document.getElementById("loading").hidden = true;
 
-        $("sistema").hidden = false;
+        document.getElementById("conteudo").hidden = false;
 
-        client.auth.onAuthStateChange(
+        if(window.lucide){
+            lucide.createIcons();
+        }
 
-            (event,session)=>{
+        client.auth.onAuthStateChange((event,session)=>{
 
-                if(
-                    !session ||
-                    session.user.id !== ADMIN_UID
-                ){
+            if(!session || session.user.id !== ADMIN_UID){
 
-                    $("sistema").hidden = true;
+                document.getElementById("conteudo").hidden = true;
 
-                    window.location.replace("index.html");
-
-                }
+                window.location.replace("index.html");
 
             }
 
-        );
-
-        atualizarIcones();
+        });
 
     }catch(error){
 
-        $("loading").textContent =
+        document.getElementById("loading").textContent =
         "Não foi possível verificar o acesso. Atualize a página.";
 
     }
 
 }
 
-/* ===================================
-   DATA ATUAL
-=================================== */
-
-function dataAtual(){
-
-    const hoje = new Date();
-
-    const ano = hoje.getFullYear();
-
-    const mes =
-    String(hoje.getMonth()+1).padStart(2,"0");
-
-    const dia =
-    String(hoje.getDate()).padStart(2,"0");
-
-    return `${ano}-${mes}-${dia}`;
-
-}
-
-$("nascimento").max = dataAtual();
-
-/* ===================================
-   CALCULAR IDADE AUTOMATICAMENTE
-=================================== */
-
-function calcularIdade(){
-
-    const data = $("nascimento").value;
-
-    $("idade").value = "";
-
-    if(!data){
-
-        return null;
-
-    }
-
-    if(data > dataAtual()){
-
-        return null;
-
-    }
-
-    const [ano,mes,dia] =
-    data.split("-").map(Number);
-
-    const hoje = new Date();
-
-    let idade = hoje.getFullYear() - ano;
-
-    const diferencaMes =
-    hoje.getMonth()+1-mes;
-
-    if(
-        diferencaMes < 0 ||
-        (
-            diferencaMes === 0 &&
-            hoje.getDate() < dia
-        )
-    ){
-
-        idade--;
-
-    }
-
-    if(idade < 0){
-
-        return null;
-
-    }
-
-    $("idade").value =
-    idade + (idade === 1 ? " ano" : " anos");
-
-    return idade;
-
-}
-
-$("nascimento").addEventListener(
-    "input",
-    calcularIdade
-);
-
-$("nascimento").addEventListener(
-    "change",
-    calcularIdade
-);
-
-/* ===================================
-   MÁSCARA DE TELEFONE E WHATSAPP
-=================================== */
-
-function formatarTelefone(valor){
-
-    const numeros =
-    valor.replace(/\D/g,"").slice(0,11);
-
-    if(numeros.length === 0){
-
-        return "";
-
-    }
-
-    if(numeros.length <= 2){
-
-        return "(" + numeros;
-
-    }
-
-    const ddd = numeros.slice(0,2);
-
-    const restante = numeros.slice(2);
-
-    const tamanho =
-    numeros.length === 11 ? 5 : 4;
-
-    if(restante.length <= tamanho){
-
-        return "(" + ddd + ") " + restante;
-
-    }
-
-    return "(" + ddd + ") " +
-        restante.slice(0,tamanho) + "-" +
-        restante.slice(tamanho);
-
-}
-
-$("telefone").addEventListener(
-
-    "input",
-
-    event=>{
-
-        event.target.value =
-        formatarTelefone(event.target.value);
-
-    }
-
-);
-
-$("whatsapp").addEventListener(
-
-    "input",
-
-    event=>{
-
-        event.target.value =
-        formatarTelefone(event.target.value);
-
-    }
-
-);
-
-/* ===================================
-   EXIBIR MENSAGEM
-=================================== */
-
-function mostrarMensagem(texto,tipo){
-
-    const mensagem = $("mensagem");
-
-    mensagem.className =
-    "mensagem " + tipo;
-
-    mensagem.textContent = texto;
-
-    mensagem.hidden = false;
-
-}
-
-/* ===================================
-   CADASTRAR CLIENTE
-=================================== */
-
-$("formCliente").addEventListener(
-
-"submit",async event=>{
-
-    event.preventDefault();
-
-    if(!client) return;
-
-    const nome = $("nome").value.trim();
-
-    const genero = $("genero").value;
-
-    const nascimento =
-    $("nascimento").value;
-
-    const idade = calcularIdade();
-
-    const telefone =
-    $("telefone").value.replace(/\D/g,"");
-
-    const whatsapp =
-    $("whatsapp").value.replace(/\D/g,"");
-
-    const cidade =
-    $("cidade").value.trim();
-
-    const uf = $("uf").value;
-
-    /* VALIDAR CAMPOS */
-
-    if(!nome || !cidade || !uf){
-
-        mostrarMensagem(
-            "Preencha todos os campos obrigatórios.",
-            "erro"
-        );
-
-        return;
-
-    }
-
-    if(nascimento && idade === null){
-
-        mostrarMensagem(
-            "Informe uma data de nascimento válida.",
-            "erro"
-        );
-
-        return;
-
-    }
-
-    if(
-        telefone &&
-        ![10,11].includes(telefone.length)
-    ){
-
-        mostrarMensagem(
-            "Informe um telefone válido com DDD.",
-            "erro"
-        );
-
-        return;
-
-    }
-
-    if(
-        whatsapp &&
-        ![10,11].includes(whatsapp.length)
-    ){
-
-        mostrarMensagem(
-            "Informe um WhatsApp válido com DDD.",
-            "erro"
-        );
-
-        return;
-
-    }
-
-    $("btnSalvar").disabled = true;
-
-    $("btnLimpar").disabled = true;
-
-    $("btnSalvar").textContent =
-    "Cadastrando...";
-
-    $("mensagem").hidden = true;
-
-    try{
-
-        /* VERIFICAR ADMINISTRADORA */
-
-        const {data,error:erroAuth} =
-        await client.auth.getUser();
-
-        if(
-            erroAuth ||
-            !data.user ||
-            data.user.id !== ADMIN_UID
-        ){
-
-            window.location.replace("index.html");
-
-            return;
-
-        }
-
-        /* SALVAR NO SUPABASE */
-
-        const {error} = await client
-
-        .from("clientes")
-
-        .insert({
-
-            nome_completo:nome,
-
-            genero:genero || null,
-
-            data_nascimento:nascimento || null,
-
-            telefone:telefone || null,
-
-            whatsapp:whatsapp || null,
-
-            cidade:cidade,
-
-            uf:uf
-
-        });
-
-        if(error){
-
-            throw error;
-
-        }
-
-        $("formCliente").reset();
-
-        $("idade").value = "";
-
-        mostrarMensagem(
-            "Cliente cadastrado com sucesso!",
-            "sucesso"
-        );
-
-        $("nome").focus();
-
-    }catch(error){
-
-        console.error(error);
-
-        mostrarMensagem(
-            "Erro ao cadastrar cliente: " +
-            (error.message || "Verifique o Supabase."),
-            "erro"
-        );
-
-    }finally{
-
-        $("btnSalvar").disabled = false;
-
-        $("btnLimpar").disabled = false;
-
-        $("btnSalvar").innerHTML =
-        '<i data-lucide="save"></i> Cadastrar cliente';
-
-        atualizarIcones();
-
-    }
-
-});
-
-/* ===================================
-   LIMPAR FORMULÁRIO
-=================================== */
-
-$("formCliente").addEventListener(
-
-    "reset",
-
-    ()=>{
-
-        $("mensagem").hidden = true;
-
-        $("idade").value = "";
-
-    }
-
-);
-
-/* ===================================
-   INICIAR SISTEMA
-=================================== */
-
-atualizarIcones();
-
 verificarAcesso();
 
 </script>
 
 </body>
-
 </html>
+
