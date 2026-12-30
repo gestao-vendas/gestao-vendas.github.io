@@ -1,7 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a21caf">
@@ -84,6 +84,8 @@ small {
     font-size: 11px;
 }
 
+/* ÁREA PRINCIPAL */
+
 main {
     max-width: 850px;
     margin: 30px auto;
@@ -136,6 +138,8 @@ input[type=checkbox] {
     gap: 12px;
 }
 
+/* AUTORIZAÇÃO WHATSAPP */
+
 .consent {
     background: #f0fdf4;
     color: #166534;
@@ -156,6 +160,8 @@ input[type=checkbox] {
     font-size: 12px;
     line-height: 1.5;
 }
+
+/* BOTÕES */
 
 button {
     border: 0;
@@ -203,6 +209,8 @@ fieldset {
     margin: 0;
 }
 
+/* RESPONSIVIDADE ORIGINAL */
+
 @media(max-width:600px) {
 
     .grid {
@@ -216,6 +224,117 @@ fieldset {
 
     section, form {
         padding: 16px;
+    }
+
+}
+
+/* CORREÇÕES EXCLUSIVAS PARA CELULAR E IPHONE */
+
+@media(max-width:600px) {
+
+    #fields {
+
+        width: 100%;
+
+        min-width: 0;
+
+        min-inline-size: 0;
+
+        max-width: 100%;
+
+        overflow: hidden;
+
+    }
+
+    .grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .grid > div,
+    #compraBox {
+
+        width: 100%;
+
+        min-width: 0;
+
+        max-width: 100%;
+
+    }
+
+    input:not([type="checkbox"]),
+    select {
+
+        display: block;
+
+        box-sizing: border-box !important;
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        height: 46px;
+
+        padding: 11px;
+
+        margin: 0;
+
+        font-size: 16px;
+
+    }
+
+    input[type="date"] {
+
+        -webkit-appearance: none;
+
+        appearance: none;
+
+        -webkit-min-logical-width: 0;
+
+        background: white;
+
+        color: #333;
+
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+
+        text-align: left;
+
+        margin: 0;
+
+    }
+
+    #idade {
+
+        background: #f3f4f6;
+
+    }
+
+    .marca,
+    .result span {
+
+        min-width: 0;
+
+        overflow-wrap: anywhere;
+
+    }
+
+    .icone,
+    .voltar,
+    .result button {
+
+        flex-shrink: 0;
+
+    }
+
+    .voltar {
+
+        white-space: nowrap;
+
     }
 
 }
@@ -236,8 +355,15 @@ fieldset {
             </div>
 
             <div>
-                <h1 id="titulo">Cadastro de Clientes</h1>
-                <small>Sistema de Gestão Minhas Vendas</small>
+
+                <h1 id="titulo">
+                    Cadastro de Clientes
+                </h1>
+
+                <small>
+                    Sistema de Gestão Minhas Vendas
+                </small>
+
             </div>
 
         </div>
@@ -256,7 +382,9 @@ fieldset {
 
 <main>
 
-<p id="loading">Verificando acesso...</p>
+<p id="loading">
+    Verificando acesso...
+</p>
 
 <div id="app" hidden>
 
@@ -266,29 +394,47 @@ fieldset {
 
     <h2>Localizar cliente para edição</h2>
 
-    <label for="filter">Buscar por</label>
+    <label for="filter">
+        Buscar por
+    </label>
 
     <select id="filter">
-        <option value="nome_completo">Nome completo</option>
+
+        <option value="nome_completo">
+            Nome completo
+        </option>
+
         <option value="cpf">CPF</option>
+
         <option value="telefone">Telefone</option>
+
         <option value="celular">Celular</option>
+
         <option value="whatsapp">WhatsApp</option>
+
         <option value="cidade">Cidade</option>
+
         <option value="uf">UF</option>
+
     </select>
 
-    <label for="query">Pesquisa</label>
+    <label for="query">
+        Pesquisa
+    </label>
 
     <input id="query"
            placeholder="Digite os dados do cliente">
 
     <p>
+
         <button type="button"
                 class="pesquisar"
                 id="search">
+
             Pesquisar
+
         </button>
+
     </p>
 
     <div id="results"></div>
@@ -298,7 +444,9 @@ fieldset {
         <button type="button"
                 class="secondary"
                 id="prev">
+
             Anterior
+
         </button>
 
         <span id="page"></span>
@@ -306,7 +454,9 @@ fieldset {
         <button type="button"
                 class="secondary"
                 id="next">
+
             Próxima
+
         </button>
 
     </p>
@@ -321,32 +471,52 @@ fieldset {
 
     <h2>Dados do cliente</h2>
 
-    <label for="nome">Nome completo *</label>
+    <!-- NOME -->
+
+    <label for="nome">
+        Nome completo *
+    </label>
 
     <input id="nome"
            required
            maxlength="200"
            placeholder="Nome completo do cliente">
 
-    <label for="cpf">CPF</label>
+    <!-- CPF -->
+
+    <label for="cpf">
+        CPF
+    </label>
 
     <input id="cpf"
            inputmode="numeric"
            maxlength="14"
            placeholder="000.000.000-00">
 
+    <!-- GÊNERO E DATA DE NASCIMENTO -->
+
     <div class="grid">
 
         <div>
 
-            <label for="genero">Gênero</label>
+            <label for="genero">
+                Gênero
+            </label>
 
             <select id="genero">
-                <option value="">Não informado</option>
+
+                <option value="">
+                    Não informado
+                </option>
+
                 <option>Feminino</option>
+
                 <option>Masculino</option>
+
                 <option>Outro</option>
+
                 <option>Prefiro não informar</option>
+
             </select>
 
         </div>
@@ -357,31 +527,48 @@ fieldset {
                 Data de nascimento
             </label>
 
-            <input id="nascimento" type="date">
+            <input id="nascimento"
+                   type="date">
 
         </div>
 
     </div>
 
-    <label for="idade">Idade</label>
+    <!-- IDADE AUTOMÁTICA -->
+
+    <label for="idade">
+        Idade
+    </label>
 
     <input id="idade" readonly>
 
-    <label for="telefone">Telefone</label>
+    <!-- TELEFONE -->
+
+    <label for="telefone">
+        Telefone
+    </label>
 
     <input id="telefone"
            type="tel"
            maxlength="15"
            placeholder="(46) 3225-0000">
 
-    <label for="celular">Celular</label>
+    <!-- CELULAR -->
+
+    <label for="celular">
+        Celular
+    </label>
 
     <input id="celular"
            type="tel"
            maxlength="15"
            placeholder="(46) 99999-0000">
 
-    <label for="whatsapp">WhatsApp</label>
+    <!-- WHATSAPP -->
+
+    <label for="whatsapp">
+        WhatsApp
+    </label>
 
     <input id="whatsapp"
            type="tel"
@@ -392,11 +579,14 @@ fieldset {
 
     <div class="consent">
 
-        <strong>Autorização de ofertas pelo WhatsApp</strong>
+        <strong>
+            Autorização de ofertas pelo WhatsApp
+        </strong>
 
         <label>
 
-            <input id="consent" type="checkbox">
+            <input id="consent"
+                   type="checkbox">
 
             Cliente autoriza receber ofertas pelo WhatsApp.
 
@@ -413,9 +603,19 @@ fieldset {
     </label>
 
     <select id="primeira">
-        <option value="">Não informado</option>
-        <option value="true">Sim</option>
-        <option value="false">Não</option>
+
+        <option value="">
+            Não informado
+        </option>
+
+        <option value="true">
+            Sim
+        </option>
+
+        <option value="false">
+            Não
+        </option>
+
     </select>
 
     <div id="compraBox" hidden>
@@ -424,15 +624,20 @@ fieldset {
             Data da primeira compra comigo *
         </label>
 
-        <input id="compra" type="date">
+        <input id="compra"
+               type="date">
 
     </div>
+
+    <!-- CIDADE E UF -->
 
     <div class="grid">
 
         <div>
 
-            <label for="cidade">Cidade *</label>
+            <label for="cidade">
+                Cidade *
+            </label>
 
             <input id="cidade"
                    required
@@ -442,7 +647,9 @@ fieldset {
 
         <div>
 
-            <label for="uf">UF *</label>
+            <label for="uf">
+                UF *
+            </label>
 
             <select id="uf" required></select>
 
@@ -450,16 +657,22 @@ fieldset {
 
     </div>
 
+    <!-- BOTÕES -->
+
     <p>
 
         <button type="submit">
+
             Salvar cliente
+
         </button>
 
         <button type="button"
                 class="secondary"
                 id="clear">
+
             Limpar
+
         </button>
 
     </p>
@@ -468,7 +681,9 @@ fieldset {
 
 </form>
 
-<section id="status" role="status" hidden></section>
+<section id="status"
+         role="status"
+         hidden></section>
 
 </div>
 
@@ -476,10 +691,12 @@ fieldset {
 
 <script>
 
-// IDENTIFICA CADASTRO OU EDIÇÃO
+/* IDENTIFICAR CADASTRO OU EDIÇÃO */
 
 const EDIT = window.location.pathname
+
     .toLowerCase()
+
     .endsWith("editar-clientes.html");
 
 const ADMIN =
@@ -492,29 +709,42 @@ const SUPABASE_KEY =
 "sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
 
 const db = window.supabase.createClient(
+
     SUPABASE_URL,
+
     SUPABASE_KEY
+
 );
 
-const $ = id => document.getElementById(id);
+const $ = id =>
+    document.getElementById(id);
 
 let selected = null;
+
 let page = 0;
+
 let busy = false;
 
 const size = 50;
 
 const digits = v =>
+
     String(v || "").replace(/\D/g, "");
+
+/* DATA ATUAL */
 
 function today() {
 
     const d = new Date();
 
     return [
+
         d.getFullYear(),
+
         String(d.getMonth()+1).padStart(2,"0"),
+
         String(d.getDate()).padStart(2,"0")
+
     ].join("-");
 
 }
@@ -522,28 +752,40 @@ function today() {
 function msg(t) {
 
     $("status").hidden = !t;
+
     $("status").textContent = t;
 
 }
 
-// CPF
+/* FORMATAÇÃO DO CPF */
 
 function cpfMask(v) {
 
     return digits(v)
+
         .slice(0,11)
+
         .replace(/(\d{3})(\d)/,"$1.$2")
+
         .replace(/(\d{3})(\d)/,"$1.$2")
+
         .replace(/(\d{3})(\d{1,2})$/,"$1-$2");
 
 }
+
+/* VALIDAÇÃO DO CPF */
 
 function cpfOK(v) {
 
     const n = digits(v);
 
-    if(n.length !== 11 ||
-       /^(\d)\1{10}$/.test(n)) {
+    if(
+
+        n.length !== 11 ||
+
+        /^(\d)\1{10}$/.test(n)
+
+    ) {
 
         return false;
 
@@ -565,7 +807,7 @@ function cpfOK(v) {
 
 }
 
-// FORMATAÇÃO DE TELEFONES
+/* FORMATAÇÃO DOS TELEFONES */
 
 function phone(v) {
 
@@ -580,11 +822,12 @@ function phone(v) {
     }
 
     return "(" + n.slice(0,2) + ") " +
+
         n.slice(2,n.length-4) + "-" + n.slice(-4);
 
 }
 
-// CÁLCULO DA IDADE
+/* CÁLCULO AUTOMÁTICO DA IDADE */
 
 function age() {
 
@@ -593,6 +836,7 @@ function age() {
     if(!v || v > today()) {
 
         $("idade").value = "";
+
         return;
 
     }
@@ -602,12 +846,17 @@ function age() {
     const h = new Date(today()+"T00:00:00Z");
 
     let anos = h.getUTCFullYear() -
+
         n.getUTCFullYear();
 
     let aniversario = new Date(Date.UTC(
+
         n.getUTCFullYear()+anos,
+
         n.getUTCMonth(),
+
         n.getUTCDate()
+
     ));
 
     if(aniversario > h) {
@@ -615,79 +864,113 @@ function age() {
         anos--;
 
         aniversario = new Date(Date.UTC(
+
             n.getUTCFullYear()+anos,
+
             n.getUTCMonth(),
+
             n.getUTCDate()
+
         ));
 
     }
 
     const dias = Math.floor(
+
         (h-aniversario)/86400000
+
     );
 
     $("idade").value =
+
         anos+" anos e "+dias+" dias";
 
 }
 
-// PRIMEIRA COMPRA
+/* PRIMEIRA COMPRA */
 
 function purchase() {
 
-    const yes = $("primeira").value === "true";
+    const yes =
+        $("primeira").value === "true";
 
     $("compraBox").hidden = !yes;
+
     $("compra").required = yes;
+
     $("compra").disabled = !yes;
 
     if(!yes) $("compra").value = "";
 
 }
 
-// AUTORIZAÇÃO WHATSAPP
+/* AUTORIZAÇÃO WHATSAPP */
 
 function consentInfo() {
 
-    const yes = $("consent").checked;
+    const yes =
+        $("consent").checked;
 
     let t = yes
+
         ? "Autorização será registrada ao salvar."
+
         : "Cliente não receberá ofertas.";
 
     if(
+
         selected &&
+
         yes &&
+
         selected.receber_ofertas_whatsapp &&
+
         digits(selected.whatsapp) ===
+
             digits($("whatsapp").value) &&
+
         selected.data_autorizacao_whatsapp
+
     ) {
 
         t = "Autorizado em " +
+
             new Date(
+
                 selected.data_autorizacao_whatsapp
+
             ).toLocaleString("pt-BR");
 
     }
 
     if(
+
         selected &&
+
         !yes &&
+
         selected.receber_ofertas_whatsapp
+
     ) {
 
         t = "O cancelamento será registrado ao salvar.";
 
     } else if(
+
         selected &&
+
         !yes &&
+
         selected.data_cancelamento_whatsapp
+
     ) {
 
         t += " Cancelamento registrado em " +
+
             new Date(
+
                 selected.data_cancelamento_whatsapp
+
             ).toLocaleString("pt-BR");
 
     }
@@ -696,7 +979,7 @@ function consentInfo() {
 
 }
 
-// LIMPAR FORMULÁRIO
+/* LIMPAR FORMULÁRIO */
 
 function reset() {
 
@@ -713,29 +996,40 @@ function reset() {
     $("form").hidden = EDIT;
 
     age();
+
     purchase();
+
     consentInfo();
 
 }
 
-// CARREGAR CLIENTE PARA EDIÇÃO
+/* CARREGAR CLIENTE PARA EDIÇÃO */
 
 function fill(c) {
 
     selected = c;
 
-    $("nome").value = c.nome_completo || "";
+    $("nome").value =
+        c.nome_completo || "";
 
-    $("cpf").value = cpfMask(c.cpf);
+    $("cpf").value =
+        cpfMask(c.cpf);
 
     $("cpf").setCustomValidity("");
 
-    $("genero").value = c.genero || "";
+    $("genero").value =
+        c.genero || "";
 
     $("nascimento").value =
         c.data_nascimento || "";
 
-    for(const k of ["telefone","celular","whatsapp"]) {
+    for(const k of [
+
+        "telefone",
+        "celular",
+        "whatsapp"
+
+    ]) {
 
         $(k).value = phone(c[k]);
 
@@ -745,34 +1039,45 @@ function fill(c) {
         !!c.receber_ofertas_whatsapp;
 
     $("primeira").value =
+
         c.primeira_compra == null
+
         ? ""
+
         : String(c.primeira_compra);
 
     $("compra").value =
         c.data_primeira_compra || "";
 
-    $("cidade").value = c.cidade || "";
+    $("cidade").value =
+        c.cidade || "";
 
-    $("uf").value = c.uf || "PR";
+    $("uf").value =
+        c.uf || "PR";
 
     $("form").hidden = false;
 
     age();
+
     purchase();
+
     consentInfo();
 
     $("form").scrollIntoView({
+
         behavior:"smooth"
+
     });
 
 }
 
-// VERIFICAR AUTENTICAÇÃO
+/* AUTENTICAÇÃO */
 
 async function auth() {
 
-    const {data,error} = await db.auth.getUser();
+    const {data,error} =
+
+        await db.auth.getUser();
 
     if(error || data.user?.id !== ADMIN) {
 
@@ -786,7 +1091,7 @@ async function auth() {
 
 }
 
-// PESQUISAR CLIENTES
+/* PESQUISAR CLIENTES */
 
 async function search() {
 
@@ -799,17 +1104,25 @@ async function search() {
         if(!await auth()) return;
 
         let q = db.from("clientes")
+
             .select("*",{count:"exact"})
+
             .order("nome_completo")
+
             .order("id");
 
-        const f = $("filter").value;
+        const f =
+            $("filter").value;
 
-        let v = $("query").value.trim();
+        let v =
+            $("query").value.trim();
 
         if(
+
             ["cpf","telefone","celular","whatsapp"]
+
             .includes(f)
+
         ) {
 
             v = digits(v);
@@ -819,16 +1132,24 @@ async function search() {
         if(v) {
 
             q = q.ilike(
+
                 f,
+
                 "%" + v.replace(/[%_\\]/g,"\\$&") + "%"
+
             );
 
         }
 
-        const {data,error,count} = await q.range(
-            page*size,
-            (page+1)*size-1
-        );
+        const {data,error,count} =
+
+            await q.range(
+
+                page*size,
+
+                (page+1)*size-1
+
+            );
 
         if(error) throw error;
 
@@ -836,24 +1157,36 @@ async function search() {
 
         for(const c of data) {
 
-            const row = document.createElement("div");
+            const row =
+                document.createElement("div");
 
             row.className = "result";
 
-            const info = document.createElement("span");
+            const info =
+                document.createElement("span");
 
             info.textContent =
+
                 c.nome_completo + " | " +
+
                 (cpfMask(c.cpf) || "CPF não informado") +
+
                 " | " + c.cidade + "/" + c.uf +
+
                 " | " +
+
                 (c.whatsapp || c.celular || c.telefone || "") +
+
                 " | " +
+
                 (c.receber_ofertas_whatsapp
+
                     ? "Ofertas autorizadas"
+
                     : "Ofertas não autorizadas");
 
-            const b = document.createElement("button");
+            const b =
+                document.createElement("button");
 
             b.type = "button";
 
@@ -874,17 +1207,23 @@ async function search() {
         if(!data.length) {
 
             $("results").textContent =
+
                 "Nenhum cliente encontrado.";
 
         }
 
         $("page").textContent =
+
             (page+1)+" / "+
+
             Math.max(1,Math.ceil(count/size));
 
-        $("prev").disabled = page === 0;
+        $("prev").disabled =
+
+            page === 0;
 
         $("next").disabled =
+
             (page+1)*size >= count;
 
     } catch(e) {
@@ -899,7 +1238,7 @@ async function search() {
 
 }
 
-// SALVAR CLIENTE
+/* SALVAR CLIENTE */
 
 $("form").onsubmit = async e => {
 
@@ -907,17 +1246,25 @@ $("form").onsubmit = async e => {
 
     if(busy || EDIT && !selected) return;
 
-    const cpf = digits($("cpf").value);
+    const cpf =
+        digits($("cpf").value);
 
-    const nasc = $("nascimento").value;
+    const nasc =
+        $("nascimento").value;
 
-    const first = $("primeira").value;
+    const first =
+        $("primeira").value;
 
-    const compra = $("compra").value;
+    const compra =
+        $("compra").value;
 
-    const yes = $("consent").checked;
+    const yes =
+        $("consent").checked;
 
-    const wa = digits($("whatsapp").value);
+    const wa =
+        digits($("whatsapp").value);
+
+    /* VALIDAR CPF */
 
     if(cpf && !cpfOK(cpf)) {
 
@@ -925,7 +1272,15 @@ $("form").onsubmit = async e => {
 
     }
 
-    for(const k of ["telefone","celular","whatsapp"]) {
+    /* VALIDAR TELEFONES */
+
+    for(const k of [
+
+        "telefone",
+        "celular",
+        "whatsapp"
+
+    ]) {
 
         const n = digits($(k).value);
 
@@ -940,16 +1295,25 @@ $("form").onsubmit = async e => {
     if(yes && !wa) {
 
         return msg(
+
             "Informe o WhatsApp para autorizar ofertas."
+
         );
 
     }
 
+    /* VALIDAR DATAS */
+
     if(
+
         nasc > today() ||
+
         first === "true" &&
+
         (!compra || compra > today() ||
+
         nasc && compra < nasc)
+
     ) {
 
         return msg("Verifique as datas informadas.");
@@ -957,83 +1321,114 @@ $("form").onsubmit = async e => {
     }
 
     if(
+
         !$("nome").value.trim() ||
+
         !$("cidade").value.trim()
+
     ) {
 
         return msg("Preencha nome e cidade.");
 
     }
 
-    const now = new Date().toISOString();
+    const now =
+        new Date().toISOString();
 
     const old = selected;
 
     const changed =
+
         old && digits(old.whatsapp) !== wa;
 
     if(
+
         yes &&
+
         changed &&
+
         old.receber_ofertas_whatsapp &&
+
         !confirm(
+
             "O número mudou. O cliente autorizou ofertas neste novo número?"
+
         )
+
     ) {
 
         return;
 
     }
 
+    /* DADOS DO CLIENTE */
+
     const dados = {
 
         nome_completo:
+
             $("nome").value.trim(),
 
         cpf:
+
             cpf || null,
 
         genero:
+
             $("genero").value || null,
 
         data_nascimento:
+
             nasc || null,
 
         telefone:
+
             digits($("telefone").value) || null,
 
         celular:
+
             digits($("celular").value) || null,
 
         whatsapp:
+
             wa || null,
 
         primeira_compra:
+
             first === "" ? null : first === "true",
 
         data_primeira_compra:
+
             first === "true" ? compra : null,
 
         cidade:
+
             $("cidade").value.trim(),
 
         uf:
+
             $("uf").value,
 
         receber_ofertas_whatsapp:
+
             yes,
 
         data_autorizacao_whatsapp:
 
             yes
+
             ? (
+
                 old?.receber_ofertas_whatsapp &&
+
                 !changed &&
+
                 old.data_autorizacao_whatsapp
 
                 ? old.data_autorizacao_whatsapp
 
                 : now
+
               )
 
             : (old?.data_autorizacao_whatsapp || null),
@@ -1045,9 +1440,13 @@ $("form").onsubmit = async e => {
             ? null
 
             : (
+
                 old?.receber_ofertas_whatsapp
+
                 ? now
+
                 : old?.data_cancelamento_whatsapp || null
+
               )
 
     };
@@ -1065,16 +1464,23 @@ $("form").onsubmit = async e => {
         if(EDIT) {
 
             r = await db.from("clientes")
+
                 .update(dados)
+
                 .eq("id",old.id)
+
                 .select("*")
+
                 .single();
 
         } else {
 
             r = await db.from("clientes")
+
                 .insert(dados)
+
                 .select("id")
+
                 .single();
 
         }
@@ -1092,17 +1498,25 @@ $("form").onsubmit = async e => {
         }
 
         msg(
+
             EDIT
+
             ? "Cliente atualizado com sucesso."
+
             : "Cliente cadastrado com sucesso."
+
         );
 
     } catch(e) {
 
         msg(
+
             e.code === "23505"
+
             ? "CPF já cadastrado."
+
             : e.message
+
         );
 
     } finally {
@@ -1117,11 +1531,12 @@ $("form").onsubmit = async e => {
 
 };
 
-// EVENTOS DOS CAMPOS
+/* EVENTOS DOS CAMPOS */
 
 $("cpf").oninput = () => {
 
-    $("cpf").value = cpfMask($("cpf").value);
+    $("cpf").value =
+        cpfMask($("cpf").value);
 
     $("cpf").setCustomValidity(
 
@@ -1135,7 +1550,13 @@ $("cpf").oninput = () => {
 
 };
 
-for(const k of ["telefone","celular","whatsapp"]) {
+for(const k of [
+
+    "telefone",
+    "celular",
+    "whatsapp"
+
+]) {
 
     $(k).oninput = () => {
 
@@ -1153,6 +1574,8 @@ $("primeira").onchange = purchase;
 
 $("consent").onchange = consentInfo;
 
+/* LIMPAR */
+
 $("clear").onclick = () => {
 
     reset();
@@ -1161,6 +1584,8 @@ $("clear").onclick = () => {
 
 };
 
+/* PESQUISAR */
+
 $("search").onclick = () => {
 
     page = 0;
@@ -1168,6 +1593,8 @@ $("search").onclick = () => {
     search();
 
 };
+
+/* PAGINAÇÃO */
 
 $("prev").onclick = () => {
 
@@ -1207,9 +1634,10 @@ $("query").onkeydown = e => {
 
 };
 
-// ESTADOS BRASILEIROS
+/* ESTADOS BRASILEIROS */
 
 const estados =
+
 "AC AL AP AM BA CE DF ES GO MA MT MS PA PB PR PE PI RJ RN RS RO RR SC SP SE TO";
 
 for(const uf of estados.split(" ")) {
@@ -1218,26 +1646,33 @@ for(const uf of estados.split(" ")) {
 
 }
 
+/* LIMITAR DATAS */
+
 $("nascimento").max = today();
 
 $("compra").max = today();
 
-// CONFIGURAR PÁGINA
+/* CONFIGURAR PÁGINA */
 
 if(EDIT) {
 
-    $("titulo").textContent = "Editar Clientes";
+    $("titulo").textContent =
+        "Editar Clientes";
 
-    document.title = "Editar Clientes | Minhas Vendas";
+    document.title =
+        "Editar Clientes | Minhas Vendas";
 
     $("icone").innerHTML =
+
         '<i data-lucide="user-pen"></i>';
 
-    $("clear").textContent = "Cancelar edição";
+    $("clear").textContent =
+        "Cancelar edição";
 
 } else {
 
-    document.title = "Cadastro de Clientes | Minhas Vendas";
+    document.title =
+        "Cadastro de Clientes | Minhas Vendas";
 
 }
 
@@ -1247,7 +1682,7 @@ if(window.lucide) {
 
 }
 
-// INICIALIZAÇÃO
+/* INICIALIZAÇÃO */
 
 async function init() {
 
@@ -1280,6 +1715,7 @@ async function init() {
     } catch(e) {
 
         $("loading").textContent =
+
             "Falha de conexão: " + e.message;
 
     }
@@ -1292,5 +1728,3 @@ init();
 
 </body>
 </html>
-
-
