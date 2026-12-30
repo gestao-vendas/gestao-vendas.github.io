@@ -1,16 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#6d28d9">
-
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#a21caf">
 
 <title>Vendas - Gestão de Vendas</title>
+
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
@@ -18,279 +16,215 @@
 <style>
 
 *{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+box-sizing:border-box;
+margin:0;
+padding:0;
 }
 
 [hidden]{
-    display:none!important;
+display:none!important;
 }
 
 body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:#6d28d9;
-    color:#1e293b;
-    min-height:100vh;
+font-family:Arial,Helvetica,sans-serif;
+background:#a21caf;
+color:white;
+min-height:100vh;
 }
 
 header{
-    background:#6d28d9;
-    color:white;
-    padding:22px 5%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:20px;
-    border-bottom:1px solid #ffffff30;
+padding:20px 5%;
+border-bottom:1px solid #ffffff30;
+}
+
+.topo{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
 }
 
 .brand{
-    display:flex;
-    align-items:center;
-    gap:15px;
+display:flex;
+align-items:center;
+gap:12px;
 }
 
 .brand-icon{
-    width:55px;
-    height:55px;
-    background:#ffffff20;
-    border-radius:14px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+width:44px;
+height:44px;
+background:#ffffff20;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
 }
 
 .brand-icon svg{
-    width:30px;
-    height:30px;
+width:27px;
+height:27px;
 }
 
 .brand h1{
-    font-size:25px;
+font-size:24px;
 }
 
 .brand p{
-    color:#ede9fe;
-    font-size:13px;
-    margin-top:6px;
+font-size:12px;
+color:#fae8ff;
+margin-top:5px;
 }
 
-.admin-info{
-    text-align:right;
-    font-size:13px;
-}
-
-.admin-info small{
-    display:block;
-    color:#ede9fe;
-    margin-top:5px;
-}
-
-main{
-    max-width:1000px;
-    margin:auto;
-    padding:35px 20px;
-    min-height:78vh;
+.admin{
+font-size:13px;
+margin-top:16px;
 }
 
 .voltar{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    background:#ffffff20;
-    border:1px solid #ffffff40;
-    color:white;
-    padding:12px 18px;
-    border-radius:8px;
-    text-decoration:none;
-    font-size:13px;
-    margin-bottom:25px;
+display:inline-flex;
+align-items:center;
+gap:5px;
+background:#ffffff20;
+border:1px solid #ffffff30;
+color:white;
+padding:7px 10px;
+border-radius:6px;
+text-decoration:none;
+font-size:11px;
+white-space:nowrap;
+}
+
+.voltar svg{
+width:14px;
+height:14px;
 }
 
 .voltar:hover{
-    background:#ffffff40;
+background:#ffffff40;
 }
 
-.welcome{
-    color:white;
-    margin-bottom:25px;
-}
-
-.welcome h2{
-    font-size:24px;
-    margin-bottom:10px;
-}
-
-.welcome p{
-    color:#ede9fe;
-    font-size:14px;
+main{
+max-width:490px;
+margin:auto;
+padding:40px 20px;
 }
 
 .modules{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:20px;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:30px;
 }
 
 .module{
-    background:white;
-    border-radius:15px;
-    border-top:5px solid var(--color);
-    padding:30px 20px;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    box-shadow:0 5px 15px #0002;
-    transition:.2s;
+background:white;
+border-radius:13px;
+height:110px;
+padding:12px;
+text-decoration:none;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:12px;
+box-shadow:0 4px 12px #0002;
+transition:.2s;
 }
 
 .module:hover{
-    transform:translateY(-5px);
+transform:translateY(-4px);
+box-shadow:0 8px 18px #0003;
+}
+
+.module:active{
+transform:scale(.97);
+}
+
+.module:focus-visible{
+outline:3px solid white;
+outline-offset:4px;
 }
 
 .module-icon{
-    width:75px;
-    height:75px;
-    border-radius:18px;
-    background:var(--light);
-    color:var(--color);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-bottom:20px;
+width:44px;
+height:44px;
+border-radius:11px;
+background:var(--light);
+color:var(--color);
+display:flex;
+align-items:center;
+justify-content:center;
 }
 
 .module-icon svg{
-    width:38px;
-    height:38px;
+width:26px;
+height:26px;
 }
 
 .module h3{
-    font-size:18px;
-    color:var(--color);
-    margin-bottom:12px;
-}
-
-.module p{
-    font-size:13px;
-    line-height:1.6;
-    color:#64748b;
-    margin-bottom:25px;
-    flex:1;
-}
-
-.module a{
-    width:100%;
-    padding:13px;
-    background:var(--color);
-    color:var(--text,white);
-    border-radius:8px;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:bold;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:8px;
-}
-
-.module a:hover{
-    filter:brightness(.9);
-}
-
-.module a svg{
-    width:16px;
-    height:16px;
+font-size:14px;
+color:var(--color);
+text-align:center;
 }
 
 .cadastrar{
-    --color:#9333ea;
-    --light:#f3e8ff;
+--color:#9333ea;
+--light:#f3e8ff;
 }
 
 .editar{
-    --color:#2563eb;
-    --light:#dbeafe;
+--color:#2563eb;
+--light:#dbeafe;
 }
 
 .localizar{
-    --color:#facc15;
-    --light:#fef9c3;
-    --text:#422006;
-}
-
-.localizar h3,
-.localizar .module-icon{
-    color:#a16207;
+--color:#a16207;
+--light:#fef9c3;
 }
 
 .excluir{
-    --color:#ea580c;
-    --light:#ffedd5;
-}
-
-footer{
-    background:#6d28d9;
-    color:#ede9fe;
-    padding:22px;
-    text-align:center;
-    font-size:12px;
-    line-height:1.8;
-    border-top:1px solid #ffffff30;
-}
-
-footer strong{
-    color:white;
+--color:#ea580c;
+--light:#ffedd5;
 }
 
 #loading{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:white;
-    padding:20px;
-    text-align:center;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+text-align:center;
 }
 
 @media(max-width:500px){
 
-    .modules{
-        gap:12px;
-    }
+header{
+padding:18px 15px;
+}
 
-    .module{
-        padding:20px 10px;
-    }
+.brand h1{
+font-size:20px;
+}
 
-    .module h3{
-        font-size:15px;
-    }
+.brand p{
+font-size:10px;
+}
 
-    .module p{
-        font-size:12px;
-    }
+.admin{
+font-size:12px;
+}
 
-    .module-icon{
-        width:58px;
-        height:58px;
-    }
+main{
+padding:30px 18px;
+}
 
-    .module-icon svg{
-        width:30px;
-        height:30px;
-    }
+.modules{
+gap:30px;
+}
 
-    .brand h1{
-        font-size:20px;
-    }
-
-    .admin-info{
-        text-align:left;
-    }
+.module h3{
+font-size:12px;
+}
 
 }
 
@@ -300,158 +234,88 @@ footer strong{
 <body>
 
 <div id="loading">
-    Verificando acesso...
+Verificando acesso...
 </div>
 
 <div id="conteudo" hidden>
 
 <header>
 
-    <div class="brand">
+<div class="topo">
 
-        <div class="brand-icon">
-            <i data-lucide="shopping-cart"></i>
-        </div>
+<div class="brand">
 
-        <div>
-            <h1>Vendas</h1>
-            <p>Sistema de Gestão Minhas Vendas</p>
-        </div>
+<div class="brand-icon">
+<i data-lucide="shopping-cart"></i>
+</div>
 
-    </div>
+<div>
+<h1>Vendas</h1>
+<p>Sistema de Gestão Minhas Vendas</p>
+</div>
 
-    <div class="admin-info">
+</div>
 
-        <strong>
-            Suzana Conceição Enrique Bordim
-        </strong>
+<a href="index.html" class="voltar">
+<i data-lucide="arrow-left"></i>
+Voltar
+</a>
 
-        <small>Administradora</small>
+</div>
 
-    </div>
+<div class="admin">
+<strong>Suzana Conceição Enrique Bordim</strong>
+</div>
 
 </header>
 
 <main>
 
-    <a href="index.html" class="voltar">
-        <i data-lucide="arrow-left"></i>
-        Voltar ao painel
-    </a>
+<div class="modules">
 
-    <div class="welcome">
+<a href="cadastro-vendas.html" class="module cadastrar">
 
-        <h2>Gerenciamento de Vendas</h2>
+<div class="module-icon">
+<i data-lucide="shopping-cart"></i>
+</div>
 
-        <p>Selecione a operação desejada.</p>
+<h3>Cadastrar Venda</h3>
 
-    </div>
+</a>
 
-    <div class="modules">
+<a href="editar-vendas.html" class="module editar">
 
-        <!-- CADASTRAR VENDA -->
+<div class="module-icon">
+<i data-lucide="pencil"></i>
+</div>
 
-        <div class="module cadastrar">
+<h3>Editar Venda</h3>
 
-            <div class="module-icon">
-                <i data-lucide="shopping-cart"></i>
-            </div>
+</a>
 
-            <h3>Cadastrar Venda</h3>
+<a href="localizar-vendas.html" class="module localizar">
 
-            <p>
-                Registrar novas vendas,
-                produtos, valores e clientes.
-            </p>
+<div class="module-icon">
+<i data-lucide="search"></i>
+</div>
 
-            <a href="cadastro-vendas.html">
-                Acessar
-                <i data-lucide="arrow-right"></i>
-            </a>
+<h3>Localizar Venda</h3>
 
-        </div>
+</a>
 
-        <!-- EDITAR VENDA -->
+<a href="excluir-vendas.html" class="module excluir">
 
-        <div class="module editar">
+<div class="module-icon">
+<i data-lucide="trash-2"></i>
+</div>
 
-            <div class="module-icon">
-                <i data-lucide="pencil"></i>
-            </div>
+<h3>Excluir Venda</h3>
 
-            <h3>Editar Venda</h3>
+</a>
 
-            <p>
-                Alterar e atualizar as informações
-                das vendas registradas.
-            </p>
-
-            <a href="editar-vendas.html">
-                Acessar
-                <i data-lucide="arrow-right"></i>
-            </a>
-
-        </div>
-
-        <!-- LOCALIZAR VENDA -->
-
-        <div class="module localizar">
-
-            <div class="module-icon">
-                <i data-lucide="search"></i>
-            </div>
-
-            <h3>Localizar Venda</h3>
-
-            <p>
-                Pesquisar e consultar o histórico
-                das vendas realizadas.
-            </p>
-
-            <a href="localizar-vendas.html">
-                Acessar
-                <i data-lucide="arrow-right"></i>
-            </a>
-
-        </div>
-
-        <!-- EXCLUIR VENDA -->
-
-        <div class="module excluir">
-
-            <div class="module-icon">
-                <i data-lucide="trash-2"></i>
-            </div>
-
-            <h3>Excluir Venda</h3>
-
-            <p>
-                Localizar e excluir registros
-                de vendas cadastradas.
-            </p>
-
-            <a href="excluir-vendas.html">
-                Acessar
-                <i data-lucide="arrow-right"></i>
-            </a>
-
-        </div>
-
-    </div>
+</div>
 
 </main>
-
-<footer>
-
-    <strong>Gestão de Vendas</strong>
-
-    <p>Sistema de Gestão Minhas Vendas</p>
-
-    <p>Suzana Conceição Enrique Bordim</p>
-
-    <p>Área de acesso administrativo</p>
-
-</footer>
 
 </div>
 
@@ -468,51 +332,46 @@ const ADMIN_UID =
 
 async function verificarAcesso(){
 
-    try{
+try{
 
-        const client = window.supabase.createClient(
-            SUPABASE_URL,
-            SUPABASE_KEY
-        );
+const client=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-        const {data,error} =
-        await client.auth.getUser();
+const {data,error}=await client.auth.getUser();
 
-        if(error || !data.user ||
-           data.user.id !== ADMIN_UID){
+if(error||!data.user||data.user.id!==ADMIN_UID){
 
-            window.location.replace("index.html");
+window.location.replace("index.html");
+return;
 
-            return;
+}
 
-        }
+document.getElementById("loading").hidden=true;
+document.getElementById("conteudo").hidden=false;
 
-        document.getElementById("loading").hidden = true;
+if(window.lucide){
+lucide.createIcons();
+}
 
-        document.getElementById("conteudo").hidden = false;
+client.auth.onAuthStateChange((event,session)=>{
 
-        if(window.lucide){
-            lucide.createIcons();
-        }
+if(!session||session.user.id!==ADMIN_UID){
 
-        client.auth.onAuthStateChange((event,session)=>{
+document.getElementById("conteudo").hidden=true;
+window.location.replace("index.html");
 
-            if(!session || session.user.id !== ADMIN_UID){
+}
 
-                document.getElementById("conteudo").hidden = true;
+});
 
-                window.location.replace("index.html");
+}catch(error){
 
-            }
+document.getElementById("loading").textContent=
+"Não foi possível verificar o acesso. Atualize a página.";
 
-        });
-
-    }catch(error){
-
-        document.getElementById("loading").textContent =
-        "Não foi possível verificar o acesso. Atualize a página.";
-
-    }
+}
 
 }
 
