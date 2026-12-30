@@ -1,0 +1,1700 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6d28d9">
+
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<title>Cadastro de Clientes - Gestão de Vendas</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+/* ===================================
+   CONFIGURAÇÕES GERAIS
+=================================== */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#6d28d9;
+    color:#1e293b;
+    min-height:100vh;
+}
+
+button,input,select{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+/* ===================================
+   CABEÇALHO
+=================================== */
+
+header{
+    background:#6d28d9;
+    color:white;
+    padding:22px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    border-bottom:1px solid #ffffff30;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.brand-icon{
+    width:55px;
+    height:55px;
+    background:#ffffff20;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.brand-icon svg{
+    width:30px;
+    height:30px;
+}
+
+.brand h1{
+    font-size:25px;
+}
+
+.brand p{
+    color:#ede9fe;
+    font-size:13px;
+    margin-top:6px;
+}
+
+.admin-info{
+    text-align:right;
+    font-size:13px;
+}
+
+.admin-info strong{
+    color:white;
+}
+
+.admin-info small{
+    display:block;
+    color:#ede9fe;
+    margin-top:5px;
+}
+
+/* ===================================
+   ÁREA PRINCIPAL
+=================================== */
+
+main{
+    max-width:900px;
+    margin:auto;
+    padding:35px 20px;
+    min-height:78vh;
+}
+
+.navigation{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.voltar{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#ffffff20;
+    border:1px solid #ffffff40;
+    color:white;
+    padding:12px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.voltar:hover{
+    background:#ffffff40;
+}
+
+.voltar svg{
+    width:18px;
+    height:18px;
+}
+
+/* ===================================
+   FORMULÁRIO
+=================================== */
+
+.form-card{
+    background:white;
+    border-radius:16px;
+    border-top:5px solid #2563eb;
+    padding:30px;
+    box-shadow:0 8px 25px #0002;
+}
+
+.form-title{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding-bottom:20px;
+    margin-bottom:25px;
+    border-bottom:1px solid #e2e8f0;
+}
+
+.form-icon{
+    width:60px;
+    height:60px;
+    background:#dbeafe;
+    color:#2563eb;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.form-icon svg{
+    width:32px;
+    height:32px;
+}
+
+.form-title h2{
+    color:#2563eb;
+    font-size:23px;
+}
+
+.form-title p{
+    font-size:13px;
+    color:#64748b;
+    margin-top:6px;
+}
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:15px;
+    color:#6d28d9;
+    margin:25px 0 18px;
+    padding-bottom:10px;
+    border-bottom:1px solid #e2e8f0;
+}
+
+.section-title svg{
+    width:20px;
+    height:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-width:0;
+}
+
+.full-width{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    font-size:13px;
+    font-weight:bold;
+    color:#334155;
+}
+
+.required{
+    color:#dc2626;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    min-width:0;
+    padding:13px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    background:white;
+    color:#1e293b;
+    font-size:16px;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:#7c3aed;
+    box-shadow:0 0 0 3px #ede9fe;
+}
+
+.form-group input[readonly]{
+    background:#f1f5f9;
+    color:#475569;
+    cursor:default;
+}
+
+.form-group small{
+    font-size:11px;
+    color:#64748b;
+}
+
+/* ===================================
+   PRIMEIRA COMPRA
+=================================== */
+
+.radio-options{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.radio-option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    padding:14px 25px;
+    cursor:pointer;
+}
+
+.radio-option input{
+    width:18px;
+    height:18px;
+    accent-color:#7c3aed;
+    cursor:pointer;
+}
+
+.radio-option:has(input:checked){
+    background:#f3e8ff;
+    border-color:#9333ea;
+    color:#6d28d9;
+}
+
+/* ===================================
+   BOTÕES
+=================================== */
+
+.actions{
+    display:flex;
+    gap:12px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    padding:15px 22px;
+    border:none;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.btn svg{
+    width:19px;
+    height:19px;
+}
+
+.btn-save{
+    background:#16a34a;
+    color:white;
+    flex:1;
+}
+
+.btn-save:hover{
+    background:#15803d;
+}
+
+.btn-clear{
+    background:#e2e8f0;
+    color:#334155;
+}
+
+.btn-clear:hover{
+    background:#cbd5e1;
+}
+
+/* ===================================
+   MENSAGENS
+=================================== */
+
+.message{
+    padding:15px;
+    margin-top:20px;
+    border-radius:9px;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.success{
+    background:#dcfce7;
+    color:#166534;
+    border:1px solid #86efac;
+}
+
+.error{
+    background:#fee2e2;
+    color:#991b1b;
+    border:1px solid #fca5a5;
+}
+
+/* ===================================
+   RODAPÉ
+=================================== */
+
+footer{
+    background:#6d28d9;
+    color:#ede9fe;
+    padding:22px;
+    text-align:center;
+    font-size:12px;
+    line-height:1.8;
+    border-top:1px solid #ffffff30;
+}
+
+footer strong{
+    color:white;
+}
+
+/* ===================================
+   CARREGAMENTO
+=================================== */
+
+#loading{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+/* ===================================
+   RESPONSIVIDADE
+=================================== */
+
+@media(max-width:600px){
+
+    main{
+        padding:25px 12px;
+    }
+
+    .form-card{
+        padding:20px 15px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .brand h1{
+        font-size:20px;
+    }
+
+    .admin-info{
+        text-align:left;
+    }
+
+    .form-title h2{
+        font-size:20px;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .radio-option{
+        flex:1;
+        justify-content:center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CARREGAMENTO -->
+
+<div id="loading">
+    Verificando acesso...
+</div>
+
+<div id="conteudo" hidden>
+
+<!-- ===================================
+     CABEÇALHO
+=================================== -->
+
+<header>
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i data-lucide="users"></i>
+        </div>
+
+        <div>
+
+            <h1>Cadastro de Clientes</h1>
+
+            <p>Sistema de Gestão Minhas Vendas</p>
+
+        </div>
+
+    </div>
+
+    <div class="admin-info">
+
+        <strong>
+            Suzana Conceição Enrique Bordim
+        </strong>
+
+        <small>Administradora</small>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- NAVEGAÇÃO -->
+
+    <div class="navigation">
+
+        <a href="clientes.html" class="voltar">
+
+            <i data-lucide="arrow-left"></i>
+
+            Voltar para Clientes
+
+        </a>
+
+        <a href="index.html" class="voltar">
+
+            <i data-lucide="house"></i>
+
+            Painel principal
+
+        </a>
+
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-title">
+
+            <div class="form-icon">
+
+                <i data-lucide="user-plus"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Novo cliente</h2>
+
+                <p>Preencha as informações do cliente.</p>
+
+            </div>
+
+        </div>
+
+        <form id="clienteForm">
+
+            <!-- ===================================
+                 DADOS PESSOAIS
+            =================================== -->
+
+            <h3 class="section-title">
+
+                <i data-lucide="user"></i>
+
+                Dados pessoais
+
+            </h3>
+
+            <div class="form-grid">
+
+                <!-- NOME COMPLETO -->
+
+                <div class="form-group full-width">
+
+                    <label for="nome">
+
+                        Nome completo do cliente
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        placeholder="Digite o nome completo"
+                        maxlength="200"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+                <!-- GÊNERO -->
+
+                <div class="form-group full-width">
+
+                    <label for="genero">Gênero</label>
+
+                    <select id="genero">
+
+                        <option value="">
+                            Selecione
+                        </option>
+
+                        <option value="Feminino">
+                            Feminino
+                        </option>
+
+                        <option value="Masculino">
+                            Masculino
+                        </option>
+
+                        <option value="Outro">
+                            Outro
+                        </option>
+
+                        <option value="Prefiro não informar">
+                            Prefiro não informar
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- DATA DE NASCIMENTO -->
+
+                <div class="form-group">
+
+                    <label for="nascimento">
+
+                        Data de nascimento
+
+                    </label>
+
+                    <input
+                        type="date"
+                        id="nascimento"
+                        autocomplete="bday"
+                    >
+
+                </div>
+
+                <!-- IDADE AUTOMÁTICA -->
+
+                <div class="form-group">
+
+                    <label for="idade">
+
+                        Idade
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="idade"
+                        placeholder="Anos e dias"
+                        readonly
+                    >
+
+                    <small>
+                        Calculada automaticamente.
+                    </small>
+
+                </div>
+
+            </div>
+
+            <!-- ===================================
+                 CONTATOS
+            =================================== -->
+
+            <h3 class="section-title">
+
+                <i data-lucide="phone"></i>
+
+                Informações de contato
+
+            </h3>
+
+            <div class="form-grid">
+
+                <!-- TELEFONE -->
+
+                <div class="form-group">
+
+                    <label for="telefone">
+
+                        Telefone
+
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="telefone"
+                        placeholder="(46) 3225-0000"
+                        maxlength="15"
+                        inputmode="tel"
+                    >
+
+                </div>
+
+                <!-- CELULAR -->
+
+                <div class="form-group">
+
+                    <label for="celular">
+
+                        Celular
+
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="celular"
+                        placeholder="(46) 99999-0000"
+                        maxlength="15"
+                        inputmode="tel"
+                    >
+
+                </div>
+
+                <!-- WHATSAPP -->
+
+                <div class="form-group full-width">
+
+                    <label for="whatsapp">
+
+                        WhatsApp
+
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="whatsapp"
+                        placeholder="(46) 99999-0000"
+                        maxlength="15"
+                        inputmode="tel"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- ===================================
+                 PRIMEIRA COMPRA COMIGO
+            =================================== -->
+
+            <h3 class="section-title">
+
+                <i data-lucide="shopping-cart"></i>
+
+                Informações comerciais
+
+            </h3>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+
+                    <label>
+
+                        Primeira compra comigo
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+
+                            <input
+                                type="radio"
+                                name="primeiraCompra"
+                                value="sim"
+                                id="compraSim"
+                                required
+                            >
+
+                            Sim
+
+                        </label>
+
+                        <label class="radio-option">
+
+                            <input
+                                type="radio"
+                                name="primeiraCompra"
+                                value="nao"
+                                id="compraNao"
+                                checked
+                            >
+
+                            Não
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- DATA DA PRIMEIRA COMPRA -->
+
+                <div
+                    class="form-group full-width"
+                    id="campoDataCompra"
+                    hidden
+                >
+
+                    <label for="dataCompra">
+
+                        Data da primeira compra comigo
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dataCompra"
+                        disabled
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- ===================================
+                 LOCALIZAÇÃO
+            =================================== -->
+
+            <h3 class="section-title">
+
+                <i data-lucide="map-pin"></i>
+
+                Localização
+
+            </h3>
+
+            <div class="form-grid">
+
+                <!-- CIDADE -->
+
+                <div class="form-group">
+
+                    <label for="cidade">
+
+                        Cidade
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cidade"
+                        value="Pato Branco"
+                        maxlength="150"
+                        required
+                    >
+
+                </div>
+
+                <!-- UF -->
+
+                <div class="form-group">
+
+                    <label for="uf">
+
+                        UF
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <select id="uf" required>
+
+                        <option value="">Selecione</option>
+
+                        <option value="AC">AC - Acre</option>
+
+                        <option value="AL">AL - Alagoas</option>
+
+                        <option value="AP">AP - Amapá</option>
+
+                        <option value="AM">AM - Amazonas</option>
+
+                        <option value="BA">BA - Bahia</option>
+
+                        <option value="CE">CE - Ceará</option>
+
+                        <option value="DF">DF - Distrito Federal</option>
+
+                        <option value="ES">ES - Espírito Santo</option>
+
+                        <option value="GO">GO - Goiás</option>
+
+                        <option value="MA">MA - Maranhão</option>
+
+                        <option value="MT">MT - Mato Grosso</option>
+
+                        <option value="MS">MS - Mato Grosso do Sul</option>
+
+                        <option value="MG">MG - Minas Gerais</option>
+
+                        <option value="PA">PA - Pará</option>
+
+                        <option value="PB">PB - Paraíba</option>
+
+                        <option value="PR" selected>PR - Paraná</option>
+
+                        <option value="PE">PE - Pernambuco</option>
+
+                        <option value="PI">PI - Piauí</option>
+
+                        <option value="RJ">RJ - Rio de Janeiro</option>
+
+                        <option value="RN">RN - Rio Grande do Norte</option>
+
+                        <option value="RS">RS - Rio Grande do Sul</option>
+
+                        <option value="RO">RO - Rondônia</option>
+
+                        <option value="RR">RR - Roraima</option>
+
+                        <option value="SC">SC - Santa Catarina</option>
+
+                        <option value="SP">SP - São Paulo</option>
+
+                        <option value="SE">SE - Sergipe</option>
+
+                        <option value="TO">TO - Tocantins</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- ===================================
+                 BOTÕES
+            =================================== -->
+
+            <div class="actions">
+
+                <button
+                    type="submit"
+                    class="btn btn-save"
+                    id="salvarButton"
+                >
+
+                    <i data-lucide="save"></i>
+
+                    Cadastrar cliente
+
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-clear"
+                    id="limparButton"
+                >
+
+                    <i data-lucide="eraser"></i>
+
+                    Limpar campos
+
+                </button>
+
+            </div>
+
+            <div
+                id="mensagem"
+                class="message"
+                role="status"
+                hidden
+            ></div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<!-- ===================================
+     RODAPÉ
+=================================== -->
+
+<footer>
+
+    <strong>Gestão de Vendas</strong>
+
+    <p>Sistema de Gestão Minhas Vendas</p>
+
+    <p>Suzana Conceição Enrique Bordim</p>
+
+    <p>Área de acesso administrativo</p>
+
+</footer>
+
+</div>
+
+<script>
+
+/* ===================================
+   CONFIGURAÇÃO DO SUPABASE
+=================================== */
+
+const SUPABASE_URL =
+"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
+
+const ADMIN_UID =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
+
+const $ = id => document.getElementById(id);
+
+let client;
+
+/* ===================================
+   ATUALIZAR ÍCONES
+=================================== */
+
+function atualizarIcones(){
+
+    if(window.lucide){
+
+        lucide.createIcons();
+
+    }
+
+}
+
+/* ===================================
+   VERIFICAR ACESSO
+=================================== */
+
+async function verificarAcesso(){
+
+    try{
+
+        client = window.supabase.createClient(
+
+            SUPABASE_URL,
+
+            SUPABASE_KEY
+
+        );
+
+        const {data,error} =
+        await client.auth.getUser();
+
+        if(
+            error ||
+            !data.user ||
+            data.user.id !== ADMIN_UID
+        ){
+
+            window.location.replace("index.html");
+
+            return;
+
+        }
+
+        $("loading").hidden = true;
+
+        $("conteudo").hidden = false;
+
+        atualizarIcones();
+
+        client.auth.onAuthStateChange(
+
+            (event,session)=>{
+
+                if(
+                    !session ||
+                    session.user.id !== ADMIN_UID
+                ){
+
+                    $("conteudo").hidden = true;
+
+                    window.location.replace("index.html");
+
+                }
+
+            }
+
+        );
+
+    }catch(error){
+
+        $("loading").textContent =
+        "Não foi possível verificar o acesso. Atualize a página.";
+
+    }
+
+}
+
+/* ===================================
+   DATA ATUAL
+=================================== */
+
+function dataAtual(){
+
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+
+    const mes = String(
+        hoje.getMonth()+1
+    ).padStart(2,"0");
+
+    const dia = String(
+        hoje.getDate()
+    ).padStart(2,"0");
+
+    return `${ano}-${mes}-${dia}`;
+
+}
+
+$("nascimento").max = dataAtual();
+
+$("dataCompra").max = dataAtual();
+
+/* ===================================
+   CALCULAR IDADE EM ANOS E DIAS
+=================================== */
+
+function calcularIdade(){
+
+    const valor = $("nascimento").value;
+
+    if(!valor){
+
+        $("idade").value = "";
+
+        return;
+
+    }
+
+    const nascimento =
+    new Date(valor+"T00:00:00Z");
+
+    const hoje =
+    new Date(dataAtual()+"T00:00:00Z");
+
+    if(
+        isNaN(nascimento.getTime()) ||
+        nascimento > hoje
+    ){
+
+        $("idade").value = "Data inválida";
+
+        return;
+
+    }
+
+    let anos =
+    hoje.getUTCFullYear() -
+    nascimento.getUTCFullYear();
+
+    let aniversario = new Date(
+        Date.UTC(
+            nascimento.getUTCFullYear()+anos,
+            nascimento.getUTCMonth(),
+            nascimento.getUTCDate()
+        )
+    );
+
+    if(aniversario > hoje){
+
+        anos--;
+
+        aniversario = new Date(
+            Date.UTC(
+                nascimento.getUTCFullYear()+anos,
+                nascimento.getUTCMonth(),
+                nascimento.getUTCDate()
+            )
+        );
+
+    }
+
+    const dias = Math.floor(
+
+        (hoje-aniversario) /
+
+        (1000*60*60*24)
+
+    );
+
+    const textoAnos =
+    anos === 1 ? "ano" : "anos";
+
+    const textoDias =
+    dias === 1 ? "dia" : "dias";
+
+    $("idade").value =
+
+    `${anos} ${textoAnos} e ${dias} ${textoDias}`;
+
+}
+
+$("nascimento").addEventListener(
+
+    "input",
+
+    calcularIdade
+
+);
+
+/* ===================================
+   FORMATAÇÃO DE TELEFONE
+=================================== */
+
+function formatarTelefone(valor){
+
+    let numeros = valor
+
+        .replace(/\D/g,"")
+
+        .slice(0,11);
+
+    if(numeros.length === 0){
+
+        return "";
+
+    }
+
+    if(numeros.length <= 2){
+
+        return "(" + numeros;
+
+    }
+
+    if(numeros.length <= 6){
+
+        return "(" +
+
+        numeros.slice(0,2) +
+
+        ") " +
+
+        numeros.slice(2);
+
+    }
+
+    if(numeros.length <= 10){
+
+        return "(" +
+
+        numeros.slice(0,2) +
+
+        ") " +
+
+        numeros.slice(2,6) +
+
+        "-" +
+
+        numeros.slice(6);
+
+    }
+
+    return "(" +
+
+    numeros.slice(0,2) +
+
+    ") " +
+
+    numeros.slice(2,7) +
+
+    "-" +
+
+    numeros.slice(7);
+
+}
+
+["telefone","celular","whatsapp"].forEach(id=>{
+
+    $(id).addEventListener("input",event=>{
+
+        event.target.value =
+
+        formatarTelefone(event.target.value);
+
+    });
+
+});
+
+/* ===================================
+   VALIDAR TELEFONES
+=================================== */
+
+function somenteNumeros(valor){
+
+    return valor.replace(/\D/g,"");
+
+}
+
+function validarTelefone(valor){
+
+    const numeros = somenteNumeros(valor);
+
+    if(numeros.length === 0){
+
+        return true;
+
+    }
+
+    return (
+
+        numeros.length === 10 ||
+
+        numeros.length === 11
+
+    );
+
+}
+
+/* ===================================
+   PRIMEIRA COMPRA COMIGO
+=================================== */
+
+function atualizarPrimeiraCompra(){
+
+    const realizouCompra =
+
+    $("compraSim").checked;
+
+    $("campoDataCompra").hidden =
+
+    !realizouCompra;
+
+    $("dataCompra").required =
+
+    realizouCompra;
+
+    $("dataCompra").disabled =
+
+    !realizouCompra;
+
+    if(!realizouCompra){
+
+        $("dataCompra").value = "";
+
+    }
+
+}
+
+$("compraSim").addEventListener(
+
+    "change",
+
+    atualizarPrimeiraCompra
+
+);
+
+$("compraNao").addEventListener(
+
+    "change",
+
+    atualizarPrimeiraCompra
+
+);
+
+/* ===================================
+   MOSTRAR MENSAGENS
+=================================== */
+
+function mostrarMensagem(texto,tipo){
+
+    const mensagem = $("mensagem");
+
+    mensagem.textContent = texto;
+
+    mensagem.className = "message " + tipo;
+
+    mensagem.hidden = false;
+
+}
+
+function ocultarMensagem(){
+
+    $("mensagem").hidden = true;
+
+    $("mensagem").textContent = "";
+
+}
+
+/* ===================================
+   LIMPAR FORMULÁRIO
+=================================== */
+
+function limparFormulario(){
+
+    $("clienteForm").reset();
+
+    $("idade").value = "";
+
+    $("cidade").value = "Pato Branco";
+
+    $("uf").value = "PR";
+
+    $("compraNao").checked = true;
+
+    atualizarPrimeiraCompra();
+
+    ocultarMensagem();
+
+}
+
+$("limparButton").onclick = ()=>{
+
+    limparFormulario();
+
+};
+
+/* ===================================
+   CADASTRAR CLIENTE
+=================================== */
+
+$("clienteForm").addEventListener(
+
+"submit",async event=>{
+
+    event.preventDefault();
+
+    ocultarMensagem();
+
+    const nome = $("nome").value.trim();
+
+    const genero = $("genero").value;
+
+    const nascimento = $("nascimento").value;
+
+    const telefone = $("telefone").value;
+
+    const celular = $("celular").value;
+
+    const whatsapp = $("whatsapp").value;
+
+    const primeiraCompra =
+
+    $("compraSim").checked;
+
+    const dataCompra = $("dataCompra").value;
+
+    const cidade = $("cidade").value.trim();
+
+    const uf = $("uf").value;
+
+    /* VALIDAR CAMPOS OBRIGATÓRIOS */
+
+    if(!nome || !cidade || !uf){
+
+        mostrarMensagem(
+
+            "Preencha os campos obrigatórios.",
+
+            "error"
+
+        );
+
+        return;
+
+    }
+
+    /* VALIDAR NASCIMENTO */
+
+    if(nascimento && nascimento > dataAtual()){
+
+        mostrarMensagem(
+
+            "A data de nascimento não pode ser futura.",
+
+            "error"
+
+        );
+
+        return;
+
+    }
+
+    /* VALIDAR TELEFONE */
+
+    if(!validarTelefone(telefone)){
+
+        mostrarMensagem(
+
+            "Informe um telefone válido com DDD.",
+
+            "error"
+
+        );
+
+        return;
+
+    }
+
+    /* VALIDAR CELULAR */
+
+    if(!validarTelefone(celular)){
+
+        mostrarMensagem(
+
+            "Informe um celular válido com DDD.",
+
+            "error"
+
+        );
+
+        return;
+
+    }
+
+    /* VALIDAR WHATSAPP */
+
+    if(!validarTelefone(whatsapp)){
+
+        mostrarMensagem(
+
+            "Informe um WhatsApp válido com DDD.",
+
+            "error"
+
+        );
+
+        return;
+
+    }
+
+    /* VALIDAR PRIMEIRA COMPRA */
+
+    if(primeiraCompra && !dataCompra){
+
+        mostrarMensagem(
+
+            "Informe a data da primeira compra comigo.",
+
+            "error"
+
+        );
+
+        return;
+
+    }
+
+    if(primeiraCompra && dataCompra > dataAtual()){
+
+        mostrarMensagem(
+
+            "A data da primeira compra não pode ser futura.",
+
+            "error"
+
+        );
+
+        return;
+
+    }
+
+    if(
+        primeiraCompra &&
+        nascimento &&
+        dataCompra < nascimento
+    ){
+
+        mostrarMensagem(
+
+            "A primeira compra não pode ser anterior ao nascimento.",
+
+            "error"
+
+        );
+
+        return;
+
+    }
+
+    $("salvarButton").disabled = true;
+
+    $("limparButton").disabled = true;
+
+    $("salvarButton").textContent =
+
+    "Cadastrando...";
+
+    try{
+
+        /* CONFIRMAR ADMINISTRADORA */
+
+        const {data:authData,error:authError} =
+
+        await client.auth.getUser();
+
+        if(
+
+            authError ||
+
+            !authData.user ||
+
+            authData.user.id !== ADMIN_UID
+
+        ){
+
+            window.location.replace("index.html");
+
+            return;
+
+        }
+
+        /* ENVIAR DADOS AO SUPABASE */
+
+        const {error} = await client
+
+            .from("clientes")
+
+            .insert({
+
+                nome_completo:nome,
+
+                genero:genero || null,
+
+                data_nascimento:nascimento || null,
+
+                telefone:somenteNumeros(telefone) || null,
+
+                celular:somenteNumeros(celular) || null,
+
+                whatsapp:somenteNumeros(whatsapp) || null,
+
+                primeira_compra:primeiraCompra,
+
+                data_primeira_compra:
+
+                primeiraCompra ? dataCompra : null,
+
+                cidade:cidade,
+
+                uf:uf
+
+            });
+
+        if(error){
+
+            throw error;
+
+        }
+
+        limparFormulario();
+
+        mostrarMensagem(
+
+            "Cliente cadastrado com sucesso!",
+
+            "success"
+
+        );
+
+    }catch(error){
+
+        console.error("Erro no cadastro:",error);
+
+        mostrarMensagem(
+
+            "Não foi possível cadastrar o cliente. " +
+
+            (error.message || "Verifique a conexão."),
+
+            "error"
+
+        );
+
+    }finally{
+
+        $("salvarButton").disabled = false;
+
+        $("limparButton").disabled = false;
+
+        $("salvarButton").innerHTML =
+
+        '<i data-lucide="save"></i> Cadastrar cliente';
+
+        atualizarIcones();
+
+    }
+
+});
+
+/* ===================================
+   INICIALIZAR
+=================================== */
+
+atualizarPrimeiraCompra();
+
+verificarAcesso();
+
+</script>
+
+</body>
+</html>
