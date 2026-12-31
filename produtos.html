@@ -1,1 +1,332 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a21caf">
+
+<title>Produtos | Minhas Vendas</title>
+
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #a21caf;
+    min-height: 100vh;
+}
+
+/* CABEÇALHO */
+
+header {
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    border-bottom: 1px solid #ffffff30;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+.voltar {
+    background: #ffffff20;
+    color: white;
+    border: 1px solid #ffffff30;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* MENU PRINCIPAL */
+
+main {
+    max-width: 550px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+/* CAIXAS */
+
+.caixa {
+    height: 110px;
+    background: white;
+    border-radius: 13px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px #0002;
+    transition: .2s;
+}
+
+.caixa:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px #0003;
+}
+
+.caixa:active {
+    transform: scale(.97);
+}
+
+.caixa svg {
+    width: 30px;
+    height: 30px;
+}
+
+.caixa h3 {
+    font-size: 15px;
+}
+
+/* CORES */
+
+.roxo {
+    color: #9333ea;
+}
+
+.azul {
+    color: #2563eb;
+}
+
+.amarelo {
+    color: #a16207;
+}
+
+.laranja {
+    color: #ea580c;
+}
+
+#loading {
+    text-align: center;
+    color: white;
+    padding: 25px;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 20px 15px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    main {
+        width: 100%;
+        padding: 30px 18px;
+    }
+
+    .menu {
+        gap: 25px;
+    }
+
+    .caixa {
+        height: 110px;
+        min-width: 0;
+    }
+
+    .caixa h3 {
+        font-size: 14px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<p id="loading">
+    Verificando acesso...
+</p>
+
+<div id="conteudo" hidden>
+
+<header>
+
+    <h1>Produtos</h1>
+
+    <a href="index.html" class="voltar">
+        ← Voltar
+    </a>
+
+</header>
+
+<main>
+
+    <div class="menu">
+
+        <!-- CADASTRAR -->
+
+        <a href="cadastro-produtos.html"
+           class="caixa roxo">
+
+            <i data-lucide="package-plus"></i>
+
+            <h3>Cadastrar</h3>
+
+        </a>
+
+        <!-- EDITAR -->
+
+        <a href="editar-produtos.html"
+           class="caixa azul">
+
+            <i data-lucide="square-pen"></i>
+
+            <h3>Editar</h3>
+
+        </a>
+
+        <!-- LOCALIZAR -->
+
+        <a href="localizar-produtos.html"
+           class="caixa amarelo">
+
+            <i data-lucide="search"></i>
+
+            <h3>Localizar</h3>
+
+        </a>
+
+        <!-- EXCLUIR -->
+
+        <a href="excluir-produtos.html"
+           class="caixa laranja">
+
+            <i data-lucide="trash-2"></i>
+
+            <h3>Excluir</h3>
+
+        </a>
+
+    </div>
+
+</main>
+
+</div>
+
+<script>
+
+/* CONEXÃO SUPABASE */
+
+const SUPABASE_URL =
+"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
+
+const ADMIN_UID =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
+
+const client = window.supabase.createClient(
+
+    SUPABASE_URL,
+
+    SUPABASE_KEY
+
+);
+
+/* VERIFICAR ACESSO */
+
+async function iniciar() {
+
+    try {
+
+        const { data, error } =
+            await client.auth.getUser();
+
+        if (
+
+            error ||
+
+            data.user?.id !== ADMIN_UID
+
+        ) {
+
+            location.replace("index.html");
+
+            return;
+
+        }
+
+        document.getElementById("loading").hidden = true;
+
+        document.getElementById("conteudo").hidden = false;
+
+        client.auth.onAuthStateChange(
+
+            (event, session) => {
+
+                if (
+
+                    !session ||
+
+                    session.user.id !== ADMIN_UID
+
+                ) {
+
+                    location.replace("index.html");
+
+                }
+
+            }
+
+        );
+
+        if (window.lucide) {
+
+            lucide.createIcons();
+
+        }
+
+    } catch (error) {
+
+        document.getElementById("loading").textContent =
+
+            "Não foi possível conectar ao sistema.";
+
+    }
+
+}
+
+iniciar();
+
+</script>
+
+</body>
+
+</html>
