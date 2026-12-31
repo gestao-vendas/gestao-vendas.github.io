@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a21caf">
+
+<title>Produtos | Minhas Vendas</title>
+
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #a21caf;
+    color: #334155;
+    min-height: 100vh;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: #a21caf;
+    color: white;
+    padding: 22px 5%;
+    border-bottom: 1px solid #ffffff30;
+}
+
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.icone {
+    width: 44px;
+    height: 44px;
+    background: #ffffff20;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+header small {
+    font-size: 12px;
+    color: #fae8ff;
+}
+
+.admin {
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+.voltar {
+    color: white;
+    background: #ffffff20;
+    border: 1px solid #ffffff30;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* ÁREA PRINCIPAL */
+
+main {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    padding: 30px 18px;
+}
+
+.painel {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+h2 {
+    color: #86198f;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.campos > div {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.total {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 12px;
+    margin: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    background: white;
+    color: #334155;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #9333ea;
+    box-shadow: 0 0 0 3px #f3e8ff;
+}
+
+/* CAMPO DE DATA NO IPHONE */
+
+input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    -webkit-min-logical-width: 0;
+    height: 46px;
+}
+
+input::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
+}
+
+/* BOTÕES */
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.salvar {
+    background: #9333ea;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.pesquisar {
+    background: #2563eb;
+    margin-top: 18px;
+}
+
+.editar {
+    background: #2563eb;
+}
+
+.visualizar {
+    background: #a16207;
+}
+
+.excluir {
+    background: #dc2626;
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.cancelar {
+    background: #64748b;
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* RESULTADOS */
+
+.registro {
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #9333ea;
+    background: #fafafa;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.registro h3 {
+    color: #86198f;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.registro p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+.registro button {
+    margin-top: 12px;
+}
+
+/* INFORMAÇÕES */
+
+.dado {
+    background: #f3f4f6;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 46px;
+    overflow-wrap: anywhere;
+}
+
+.aviso {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#confirmacao {
+    margin-bottom: 15px;
+}
+
+.mensagem {
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    margin-top: 15px;
+}
+
+#loading {
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+#paginacao {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#page {
+    margin: 0 8px;
+}
+
+/* RESPONSIVIDADE PARA CELULAR */
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 18px 15px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    main {
+        width: 100%;
+        padding: 20px 12px;
+    }
+
+    .painel {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        padding: 18px;
+    }
+
+    .campos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .campos > div {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        padding: 1px;
+    }
+
+    input, select {
+        display: block;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 46px;
+        font-size: 16px;
+        padding: 12px;
+        margin: 0;
+    }
+
+    input[type="date"] {
+        -webkit-appearance: none;
+        appearance: none;
+        -webkit-min-logical-width: 0;
+    }
+
+    label {
+        font-size: 13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<p id="loading">
+    Verificando acesso...
+</p>
+
+<div id="app" hidden>
+
+<header>
+
+    <div class="topo">
+
+        <div class="marca">
+
+            <div class="icone" id="icone">
+
+                <i data-lucide="package"></i>
+
+            </div>
+
+            <div>
+
+                <h1 id="tituloPagina">Produtos</h1>
+
+                <small>
+                    Sistema de Gestão Minhas Vendas
+                </small>
+
+            </div>
+
+        </div>
+
+        <a href="produtos.html" class="voltar">
+
+            ← Voltar
+
+        </a>
+
+    </div>
+
+    <div class="admin">
+
+        Suzana Conceição Enrique Bordim
+
+    </div>
+
+</header>
+
+<main>
+
+<!-- PESQUISA -->
+
+<section class="painel" id="painelPesquisa" hidden>
+
+    <h2>Pesquisar produto</h2>
+
+    <div class="campos">
+
+        <div class="total">
+
+            <label for="filter">Buscar por</label>
+
+            <select id="filter">
+
+                <option value="nome_produto">
+                    Nome do produto
+                </option>
+
+                <option value="tipo">
+                    Tipo de produto
+                </option>
+
+                <option value="genero">
+                    Gênero
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="total">
+
+            <label for="query">Pesquisa</label>
+
+            <input type="search"
+                   id="query"
+                   placeholder="Digite os dados do produto">
+
+        </div>
+
+    </div>
+
+    <button type="button"
+            class="pesquisar"
+            id="search">
+
+        Pesquisar
+
+    </button>
+
+    <p id="mensagemLista"
+       class="mensagem"
+       role="status"></p>
+
+    <div id="results"></div>
+
+    <div id="paginacao" hidden>
+
+        <button type="button"
+                class="secondary"
+                id="prev">
+
+            Anterior
+
+        </button>
+
+        <span id="page"></span>
+
+        <button type="button"
+                class="secondary"
+                id="next">
+
+            Próxima
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CADASTRO E EDIÇÃO -->
+
+<section class="painel" id="painelFormulario" hidden>
+
+    <h2>Dados do produto</h2>
+
+    <form id="formulario">
+
+        <div class="campos">
+
+            <!-- NOME DO PRODUTO -->
+
+            <div class="total">
+
+                <label for="nome">
+                    Nome do produto
+                </label>
+
+                <input type="text"
+                       id="nome"
+                       maxlength="200"
+                       placeholder="Digite o nome do produto"
+                       required>
+
+            </div>
+
+            <!-- DATA DE CADASTRO -->
+
+            <div class="total">
+
+                <label for="dataCadastro">
+                    Data de cadastro
+                </label>
+
+                <input type="date"
+                       id="dataCadastro"
+                       required>
+
+            </div>
+
+            <!-- TIPO DE PRODUTO -->
+
+            <div>
+
+                <label for="tipo">
+                    Tipo de produto
+                </label>
+
+                <select id="tipo" required>
+
+                    <option value="">
+                        Selecione
+                    </option>
+
+                    <option>Perfumaria</option>
+
+                    <option>Cosméticos</option>
+
+                    <option>Maquiagem</option>
+
+                    <option>Cuidados com a pele</option>
+
+                    <option>Cuidados com os cabelos</option>
+
+                    <option>Cuidados corporais</option>
+
+                    <option>Higiene pessoal</option>
+
+                    <option>Banho</option>
+
+                    <option>Desodorantes</option>
+
+                    <option>Protetores solares</option>
+
+                    <option>Acessórios de beleza</option>
+
+                    <option>Kits e presentes</option>
+
+                    <option>Outros</option>
+
+                </select>
+
+            </div>
+
+            <!-- GÊNERO -->
+
+            <div>
+
+                <label for="genero">
+                    Gênero
+                </label>
+
+                <select id="genero" required>
+
+                    <option value="">
+                        Selecione
+                    </option>
+
+                    <option value="Masculino">
+                        Masculino
+                    </option>
+
+                    <option value="Feminino">
+                        Feminino
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button type="submit"
+                class="salvar"
+                id="botaoSalvar">
+
+            Salvar produto
+
+        </button>
+
+        <button type="button"
+                class="cancelar"
+                id="botaoCancelar">
+
+            Limpar
+
+        </button>
+
+        <p id="mensagemFormulario"
+           class="mensagem"
+           role="status"></p>
+
+    </form>
+
+</section>
+
+<!-- DETALHES E EXCLUSÃO -->
+
+<section class="painel" id="painelDetalhes" hidden>
+
+    <h2>Informações do produto</h2>
+
+    <div class="campos">
+
+        <div class="total">
+
+            <label>Nome do produto</label>
+
+            <div class="dado" id="detNome"></div>
+
+        </div>
+
+        <div class="total">
+
+            <label>Data de cadastro</label>
+
+            <div class="dado" id="detData"></div>
+
+        </div>
+
+        <div>
+
+            <label>Tipo de produto</label>
+
+            <div class="dado" id="detTipo"></div>
+
+        </div>
+
+        <div>
+
+            <label>Gênero</label>
+
+            <div class="dado" id="detGenero"></div>
+
+        </div>
+
+    </div>
+
+    <div id="confirmarExclusao" hidden>
+
+        <div class="aviso">
+
+            Atenção! A exclusão do produto é permanente.
+
+        </div>
+
+        <label for="confirmacao">
+
+            Digite EXCLUIR para confirmar
+
+        </label>
+
+        <input type="text"
+               id="confirmacao"
+               autocomplete="off"
+               placeholder="EXCLUIR">
+
+        <button type="button"
+                class="excluir"
+                id="botaoExcluir"
+                disabled>
+
+            Excluir definitivamente
+
+        </button>
+
+    </div>
+
+    <button type="button"
+            class="cancelar"
+            id="fechar">
+
+        Voltar à pesquisa
+
+    </button>
+
+    <p id="mensagemDetalhes"
+       class="mensagem"
+       role="status"></p>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+
+/* CONEXÃO SUPABASE */
+
+const SUPABASE_URL =
+"https://dmvjxxhrqbxlzrmbndaa.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_QUMvLFcjM1xETcx0Z-BDOg_YQJGwZp3";
+
+const ADMIN_UID =
+"e104f507-f151-4b34-81be-f0df4bdbfcd3";
+
+const client = window.supabase.createClient(
+
+    SUPABASE_URL,
+
+    SUPABASE_KEY
+
+);
+
+const $ = id =>
+    document.getElementById(id);
+
+/* IDENTIFICAR PÁGINA */
+
+const arquivo =
+    location.pathname.split("/").pop().toLowerCase();
+
+const modos = {
+
+    "cadastro-produtos.html": "cadastro",
+
+    "editar-produtos.html": "editar",
+
+    "localizar-produtos.html": "localizar",
+
+    "excluir-produtos.html": "excluir"
+
+};
+
+const modo = modos[arquivo];
+
+const titulos = {
+
+    cadastro: "Cadastrar Produtos",
+
+    editar: "Editar Produtos",
+
+    localizar: "Localizar Produtos",
+
+    excluir: "Excluir Produtos"
+
+};
+
+const icones = {
+
+    cadastro: "package-plus",
+
+    editar: "square-pen",
+
+    localizar: "search",
+
+    excluir: "trash-2"
+
+};
+
+let selecionado = null;
+
+let busy = false;
+
+let page = 0;
+
+const size = 50;
+
+/* DATA ATUAL */
+
+function hoje() {
+
+    const partes = new Intl.DateTimeFormat(
+
+        "en-CA",
+
+        {
+
+            timeZone: "America/Sao_Paulo",
+
+            year: "numeric",
+
+            month: "2-digit",
+
+            day: "2-digit"
+
+        }
+
+    ).formatToParts(new Date());
+
+    const p = Object.fromEntries(
+
+        partes.map(x => [x.type, x.value])
+
+    );
+
+    return p.year + "-" + p.month + "-" + p.day;
+
+}
+
+function dataBR(data) {
+
+    return data
+
+        ? data.split("-").reverse().join("/")
+
+        : "Não informado";
+
+}
+
+/* MENSAGENS */
+
+function mensagem(id, texto, sucesso = false) {
+
+    $(id).textContent = texto;
+
+    $(id).style.color =
+
+        sucesso ? "#16a34a" : "#dc2626";
+
+}
+
+/* AUTENTICAÇÃO */
+
+async function auth() {
+
+    const {data,error} =
+        await client.auth.getUser();
+
+    if(error || data.user?.id !== ADMIN_UID) {
+
+        location.replace("index.html");
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+/* LIMPAR FORMULÁRIO */
+
+function limparFormulario() {
+
+    $("formulario").reset();
+
+    $("dataCadastro").value = hoje();
+
+    $("mensagemFormulario").textContent = "";
+
+}
+
+/* LIMPAR PESQUISA */
+
+function limparResultados() {
+
+    $("results").replaceChildren();
+
+    $("paginacao").hidden = true;
+
+    $("page").textContent = "";
+
+    $("prev").disabled = true;
+
+    $("next").disabled = true;
+
+}
+
+/* VOLTAR À PESQUISA */
+
+function voltarPesquisa() {
+
+    selecionado = null;
+
+    page = 0;
+
+    $("painelFormulario").hidden = true;
+
+    $("painelDetalhes").hidden = true;
+
+    $("painelPesquisa").hidden = false;
+
+    $("query").value = "";
+
+    $("filter").value = "nome_produto";
+
+    $("confirmacao").value = "";
+
+    $("botaoExcluir").disabled = true;
+
+    $("mensagemLista").textContent = "";
+
+    $("mensagemDetalhes").textContent = "";
+
+    limparResultados();
+
+    limparFormulario();
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+/* CADASTRAR OU EDITAR PRODUTO */
+
+$("formulario").addEventListener(
+
+    "submit",
+
+    async event => {
+
+        event.preventDefault();
+
+        if(busy) return;
+
+        if(modo !== "cadastro" && modo !== "editar") return;
+
+        if(modo === "editar" && !selecionado) return;
+
+        const dados = {
+
+            nome_produto:
+
+                $("nome").value.trim(),
+
+            data_cadastro:
+
+                $("dataCadastro").value,
+
+            tipo:
+
+                $("tipo").value,
+
+            genero:
+
+                $("genero").value
+
+        };
+
+        if(
+
+            !dados.nome_produto ||
+
+            !dados.data_cadastro ||
+
+            !dados.tipo ||
+
+            !dados.genero
+
+        ) {
+
+            mensagem(
+
+                "mensagemFormulario",
+
+                "Preencha todos os campos."
+
+            );
+
+            return;
+
+        }
+
+        busy = true;
+
+        $("botaoSalvar").disabled = true;
+
+        $("botaoCancelar").disabled = true;
+
+        $("botaoSalvar").textContent = "Salvando...";
+
+        try {
+
+            if(!await auth()) return;
+
+            let resultado;
+
+            if(modo === "cadastro") {
+
+                resultado = await client
+
+                    .from("produtos")
+
+                    .insert(dados)
+
+                    .select("id")
+
+                    .single();
+
+            } else {
+
+                resultado = await client
+
+                    .from("produtos")
+
+                    .update(dados)
+
+                    .eq("id", selecionado.id)
+
+                    .select("id")
+
+                    .single();
+
+            }
+
+            if(resultado.error || !resultado.data) {
+
+                throw resultado.error ||
+
+                    new Error("Produto não salvo.");
+
+            }
+
+            if(modo === "cadastro") {
+
+                limparFormulario();
+
+                mensagem(
+
+                    "mensagemFormulario",
+
+                    "Produto cadastrado com sucesso!",
+
+                    true
+
+                );
+
+            } else {
+
+                voltarPesquisa();
+
+                mensagem(
+
+                    "mensagemLista",
+
+                    "Produto atualizado com sucesso!",
+
+                    true
+
+                );
+
+            }
+
+        } catch(error) {
+
+            console.error(error);
+
+            mensagem(
+
+                "mensagemFormulario",
+
+                "Não foi possível salvar o produto."
+
+            );
+
+        } finally {
+
+            busy = false;
+
+            $("botaoSalvar").disabled = false;
+
+            $("botaoCancelar").disabled = false;
+
+            $("botaoSalvar").textContent =
+
+                modo === "editar"
+
+                ? "Salvar alterações"
+
+                : "Salvar produto";
+
+        }
+
+    }
+
+);
+
+/* PESQUISAR PRODUTOS */
+
+async function pesquisar() {
+
+    if(busy) return;
+
+    const campo = $("filter").value;
+
+    const busca = $("query").value.trim();
+
+    if(!busca) {
+
+        limparResultados();
+
+        mensagem(
+
+            "mensagemLista",
+
+            "Digite uma informação para pesquisar."
+
+        );
+
+        return;
+
+    }
+
+    busy = true;
+
+    $("search").disabled = true;
+
+    $("filter").disabled = true;
+
+    $("query").disabled = true;
+
+    $("search").textContent = "Pesquisando...";
+
+    limparResultados();
+
+    $("mensagemLista").textContent = "";
+
+    try {
+
+        if(!await auth()) return;
+
+        const {data,error,count} = await client
+
+            .from("produtos")
+
+            .select("*", {count:"exact"})
+
+            .ilike(
+
+                campo,
+
+                "%" + busca.replace(/[%_\\]/g,"\\$&") + "%"
+
+            )
+
+            .order("nome_produto")
+
+            .order("id")
+
+            .range(
+
+                page * size,
+
+                (page + 1) * size - 1
+
+            );
+
+        if(error) throw error;
+
+        if(!data.length) {
+
+            $("mensagemLista").textContent =
+
+                "Nenhum produto encontrado.";
+
+            return;
+
+        }
+
+        $("mensagemLista").style.color = "#475569";
+
+        $("mensagemLista").textContent =
+
+            count + " produto(s) encontrado(s).";
+
+        for(const produto of data) {
+
+            const card = document.createElement("article");
+
+            card.className = "registro";
+
+            const titulo = document.createElement("h3");
+
+            titulo.textContent = produto.nome_produto;
+
+            card.append(titulo);
+
+            const informacoes = [
+
+                "Data de cadastro: " +
+
+                    dataBR(produto.data_cadastro),
+
+                "Tipo: " + produto.tipo,
+
+                "Gênero: " + produto.genero
+
+            ];
+
+            for(const texto of informacoes) {
+
+                const p = document.createElement("p");
+
+                p.textContent = texto;
+
+                card.append(p);
+
+            }
+
+            const botao = document.createElement("button");
+
+            botao.type = "button";
+
+            if(modo === "editar") {
+
+                botao.className = "editar";
+
+                botao.textContent = "Editar";
+
+                botao.onclick = () => {
+
+                    if(!busy) editarProduto(produto);
+
+                };
+
+            } else {
+
+                botao.className =
+
+                    modo === "excluir"
+
+                    ? "excluir"
+
+                    : "visualizar";
+
+                botao.textContent =
+
+                    modo === "excluir"
+
+                    ? "Selecionar"
+
+                    : "Visualizar";
+
+                botao.onclick = () => {
+
+                    if(!busy) visualizarProduto(produto);
+
+                };
+
+            }
+
+            card.append(botao);
+
+            $("results").append(card);
+
+        }
+
+        $("page").textContent =
+
+            (page + 1) + " / " +
+
+            Math.max(1, Math.ceil(count / size));
+
+        $("prev").disabled = page === 0;
+
+        $("next").disabled =
+
+            (page + 1) * size >= count;
+
+        $("paginacao").hidden = count <= size;
+
+    } catch(error) {
+
+        console.error(error);
+
+        mensagem(
+
+            "mensagemLista",
+
+            "Não foi possível pesquisar os produtos."
+
+        );
+
+    } finally {
+
+        busy = false;
+
+        $("search").disabled = false;
+
+        $("filter").disabled = false;
+
+        $("query").disabled = false;
+
+        $("search").textContent = "Pesquisar";
+
+    }
+
+}
+
+/* EDITAR PRODUTO */
+
+function editarProduto(produto) {
+
+    selecionado = produto;
+
+    $("nome").value =
+
+        produto.nome_produto;
+
+    $("dataCadastro").value =
+
+        produto.data_cadastro;
+
+    $("tipo").value = produto.tipo;
+
+    $("genero").value = produto.genero;
+
+    limparResultados();
+
+    $("painelPesquisa").hidden = true;
+
+    $("painelFormulario").hidden = false;
+
+    $("botaoSalvar").textContent =
+
+        "Salvar alterações";
+
+    $("botaoCancelar").textContent =
+
+        "Cancelar edição";
+
+    $("mensagemFormulario").textContent = "";
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+/* VISUALIZAR PRODUTO */
+
+function visualizarProduto(produto) {
+
+    selecionado = produto;
+
+    $("detNome").textContent =
+
+        produto.nome_produto;
+
+    $("detData").textContent =
+
+        dataBR(produto.data_cadastro);
+
+    $("detTipo").textContent = produto.tipo;
+
+    $("detGenero").textContent = produto.genero;
+
+    limparResultados();
+
+    $("painelPesquisa").hidden = true;
+
+    $("painelDetalhes").hidden = false;
+
+    $("confirmarExclusao").hidden =
+
+        modo !== "excluir";
+
+    $("confirmacao").value = "";
+
+    $("botaoExcluir").disabled = true;
+
+    $("mensagemDetalhes").textContent = "";
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+/* CONFIRMAÇÃO PARA EXCLUIR */
+
+$("confirmacao").oninput = () => {
+
+    $("botaoExcluir").disabled =
+
+        modo !== "excluir" ||
+
+        !selecionado ||
+
+        busy ||
+
+        $("confirmacao").value.trim().toUpperCase()
+
+        !== "EXCLUIR";
+
+};
+
+/* EXCLUIR PRODUTO */
+
+$("botaoExcluir").onclick = async () => {
+
+    if(modo !== "excluir" || !selecionado || busy) return;
+
+    if(
+
+        $("confirmacao").value.trim().toUpperCase()
+
+        !== "EXCLUIR"
+
+    ) return;
+
+    if(!confirm(
+
+        "Deseja excluir definitivamente o produto " +
+
+        selecionado.nome_produto + "?"
+
+    )) return;
+
+    busy = true;
+
+    $("botaoExcluir").disabled = true;
+
+    $("fechar").disabled = true;
+
+    $("confirmacao").disabled = true;
+
+    $("botaoExcluir").textContent = "Excluindo...";
+
+    try {
+
+        if(!await auth()) return;
+
+        const {data,error} = await client
+
+            .from("produtos")
+
+            .delete()
+
+            .eq("id", selecionado.id)
+
+            .select("id")
+
+            .single();
+
+        if(error || !data) {
+
+            throw error ||
+
+                new Error("Produto não excluído.");
+
+        }
+
+        voltarPesquisa();
+
+        mensagem(
+
+            "mensagemLista",
+
+            "Produto excluído com sucesso!",
+
+            true
+
+        );
+
+    } catch(error) {
+
+        console.error(error);
+
+        mensagem(
+
+            "mensagemDetalhes",
+
+            error.code === "23503"
+
+            ? "O produto possui registros vinculados."
+
+            : "Não foi possível excluir o produto."
+
+        );
+
+    } finally {
+
+        busy = false;
+
+        $("fechar").disabled = false;
+
+        $("confirmacao").disabled = false;
+
+        $("botaoExcluir").textContent =
+
+            "Excluir definitivamente";
+
+        $("botaoExcluir").disabled =
+
+            !selecionado ||
+
+            $("confirmacao").value.trim().toUpperCase()
+
+            !== "EXCLUIR";
+
+    }
+
+};
+
+/* BOTÃO CANCELAR */
+
+$("botaoCancelar").onclick = () => {
+
+    if(busy) return;
+
+    if(modo === "cadastro") {
+
+        limparFormulario();
+
+    } else {
+
+        voltarPesquisa();
+
+    }
+
+};
+
+/* FECHAR DETALHES */
+
+$("fechar").onclick = () => {
+
+    if(!busy) voltarPesquisa();
+
+};
+
+/* INICIAR PESQUISA */
+
+$("search").onclick = () => {
+
+    page = 0;
+
+    pesquisar();
+
+};
+
+$("filter").onchange = () => {
+
+    $("query").value = "";
+
+    page = 0;
+
+    limparResultados();
+
+    $("mensagemLista").textContent = "";
+
+};
+
+$("query").oninput = () => {
+
+    page = 0;
+
+    limparResultados();
+
+    $("mensagemLista").textContent = "";
+
+};
+
+$("query").onkeydown = event => {
+
+    if(event.key === "Enter") {
+
+        event.preventDefault();
+
+        page = 0;
+
+        pesquisar();
+
+    }
+
+};
+
+/* PAGINAÇÃO */
+
+$("prev").onclick = () => {
+
+    if(page > 0 && !busy) {
+
+        page--;
+
+        pesquisar();
+
+    }
+
+};
+
+$("next").onclick = () => {
+
+    if(!busy && !$("next").disabled) {
+
+        page++;
+
+        pesquisar();
+
+    }
+
+};
+
+/* INICIALIZAÇÃO */
+
+async function iniciar() {
+
+    try {
+
+        if(!modo) {
+
+            $("loading").textContent =
+
+                "Nome do arquivo HTML incorreto.";
+
+            return;
+
+        }
+
+        if(!await auth()) return;
+
+        $("tituloPagina").textContent =
+
+            titulos[modo];
+
+        document.title =
+
+            titulos[modo] + " | Minhas Vendas";
+
+        $("icone").innerHTML =
+
+            '<i data-lucide="' + icones[modo] + '"></i>';
+
+        client.auth.onAuthStateChange(
+
+            (event, session) => {
+
+                if(
+
+                    !session ||
+
+                    session.user.id !== ADMIN_UID
+
+                ) {
+
+                    $("app").hidden = true;
+
+                    location.replace("index.html");
+
+                }
+
+            }
+
+        );
+
+        $("loading").hidden = true;
+
+        $("app").hidden = false;
+
+        if(modo === "cadastro") {
+
+            $("painelFormulario").hidden = false;
+
+            limparFormulario();
+
+        } else {
+
+            voltarPesquisa();
+
+        }
+
+        if(window.lucide) {
+
+            lucide.createIcons();
+
+        }
+
+    } catch(error) {
+
+        $("loading").hidden = false;
+
+        $("loading").textContent =
+
+            "Não foi possível conectar ao sistema.";
+
+    }
+
+}
+
+iniciar();
+
+</script>
+
+</body>
+
+</html>
