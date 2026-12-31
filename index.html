@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#a21caf">
@@ -13,6 +15,7 @@
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -298,7 +301,7 @@ main {
     text-align: center;
 }
 
-/* CORES */
+/* CORES DOS MÓDULOS */
 
 .blue {
     --color: #2563eb;
@@ -454,9 +457,10 @@ main {
     color: white;
 }
 
-/* CELULAR */
+/* RESPONSIVIDADE */
 
 @media(max-width: 900px) {
+
     main {
         display: flex;
         flex-direction: column;
@@ -466,9 +470,11 @@ main {
     .modules, .agenda {
         width: 100%;
     }
+
 }
 
 @media(max-width: 650px) {
+
     main {
         max-width: 490px;
         padding: 30px 18px;
@@ -494,9 +500,11 @@ main {
     header {
         padding: 18px 15px;
     }
+
 }
 
 </style>
+
 </head>
 
 <body>
@@ -525,18 +533,24 @@ main {
         <form id="loginForm">
 
             <div class="form-group">
-                <label for="email">E-mail</label>
+
+                <label for="email">
+                    E-mail
+                </label>
 
                 <input type="email"
                        id="email"
                        autocomplete="username"
                        placeholder="Digite seu e-mail"
                        required>
+
             </div>
 
             <div class="form-group">
 
-                <label for="password">Senha</label>
+                <label for="password">
+                    Senha
+                </label>
 
                 <div class="password-container">
 
@@ -569,7 +583,8 @@ main {
 
         </form>
 
-        <p id="loginMessage" role="status"></p>
+        <p id="loginMessage"
+           role="status"></p>
 
         <p class="restricted">
             Acesso exclusivo
@@ -594,23 +609,32 @@ main {
             </div>
 
             <div>
+
                 <h1>Gestão de Vendas</h1>
+
                 <p>Sistema de Gestão Minhas Vendas</p>
+
             </div>
 
         </div>
 
-        <button class="logout" id="logoutButton">
+        <button class="logout"
+                id="logoutButton">
+
             <i data-lucide="log-out"></i>
+
             Sair
+
         </button>
 
     </div>
 
     <div class="admin">
+
         <strong>
             Suzana Conceição Enrique Bordim
         </strong>
+
     </div>
 
 </header>
@@ -619,81 +643,148 @@ main {
 
 <div class="modules">
 
+    <!-- CLIENTES -->
+
     <a href="clientes.html" class="module blue">
+
         <div class="module-icon">
             <i data-lucide="users"></i>
         </div>
+
         <h3>Clientes</h3>
+
     </a>
 
+    <!-- VENDAS -->
+
     <a href="vendas.html" class="module green">
+
         <div class="module-icon">
             <i data-lucide="shopping-cart"></i>
         </div>
+
         <h3>Vendas</h3>
+
     </a>
 
+    <!-- OFERTAS -->
+
     <a href="ofertas.html" class="module purple">
+
         <div class="module-icon">
             <i data-lucide="tags"></i>
         </div>
+
         <h3>Ofertas</h3>
+
     </a>
 
+    <!-- ALERTA DE OFERTAS -->
+
     <a href="alerta-ofertas.html" class="module orange">
+
         <div class="module-icon">
             <i data-lucide="bell-ring"></i>
         </div>
+
         <h3>Alerta Ofertas</h3>
+
     </a>
 
+    <!-- ÍNDICES -->
+
     <a href="indices.html" class="module cyan">
+
         <div class="module-icon">
             <i data-lucide="gauge"></i>
         </div>
+
         <h3>Índices</h3>
+
     </a>
 
+    <!-- RELATÓRIOS -->
+
     <a href="relatorios.html" class="module slate">
+
         <div class="module-icon">
             <i data-lucide="file-text"></i>
         </div>
+
         <h3>Relatórios</h3>
+
     </a>
 
+    <!-- ESTATÍSTICA -->
+
     <a href="estatistica.html" class="module pink">
+
         <div class="module-icon">
             <i data-lucide="chart-no-axes-combined"></i>
         </div>
+
         <h3>Estatística</h3>
+
     </a>
 
+    <!-- CLIENTES PREMIUM -->
+
     <a href="clientes-premium.html" class="module gold">
+
         <div class="module-icon">
             <i data-lucide="gem"></i>
         </div>
+
         <h3>Clientes Premium</h3>
+
     </a>
 
+    <!-- CLIENTE DO MÊS -->
+
     <a href="cliente-do-mes.html" class="module red">
+
         <div class="module-icon">
             <i data-lucide="trophy"></i>
         </div>
+
         <h3>Cliente do Mês</h3>
+
     </a>
 
+    <!-- PERFIL DO CLIENTE -->
+
     <a href="perfil-cliente.html" class="module teal">
+
         <div class="module-icon">
             <i data-lucide="contact"></i>
         </div>
+
         <h3>Perfil do Cliente</h3>
+
     </a>
 
+    <!-- COMPROMISSOS -->
+
     <a href="compromissos.html" class="module purple">
+
         <div class="module-icon">
             <i data-lucide="calendar-check"></i>
         </div>
+
         <h3>Compromissos</h3>
+
+    </a>
+
+    <!-- PRODUTOS -->
+
+    <a href="produtos.html" class="module teal">
+
+        <div class="module-icon">
+            <i data-lucide="package"></i>
+        </div>
+
+        <h3>Produtos</h3>
+
     </a>
 
 </div>
@@ -705,8 +796,11 @@ main {
     <div class="agenda-top">
 
         <h2>
+
             <i data-lucide="calendar-days"></i>
+
             Próximos compromissos
+
         </h2>
 
         <a href="cadastro-compromissos.html">
@@ -736,6 +830,8 @@ main {
 
 <script>
 
+/* CONEXÃO SUPABASE */
+
 const SUPABASE_URL =
 "https://dmvjxxhrqbxlzrmbndaa.supabase.co";
 
@@ -745,13 +841,23 @@ const SUPABASE_KEY =
 const ADMIN_UID =
 "e104f507-f151-4b34-81be-f0df4bdbfcd3";
 
-const $ = id => document.getElementById(id);
+const $ = id =>
+    document.getElementById(id);
 
 let client;
+
 let agendaRequisicao = 0;
 
+/* ATUALIZAR ÍCONES */
+
 function atualizarIcones() {
-    if (window.lucide) lucide.createIcons();
+
+    if (window.lucide) {
+
+        lucide.createIcons();
+
+    }
+
 }
 
 /* DATAS */
@@ -759,45 +865,70 @@ function atualizarIcones() {
 function diaLocal(delta = 0) {
 
     const partes = new Intl.DateTimeFormat(
+
         "en-CA",
+
         {
+
             timeZone: "America/Sao_Paulo",
+
             year: "numeric",
+
             month: "2-digit",
+
             day: "2-digit"
+
         }
+
     ).formatToParts(new Date());
 
     const p = Object.fromEntries(
+
         partes.map(x => [x.type, x.value])
+
     );
 
     const dia = new Date(
+
         Date.UTC(
+
             +p.year,
+
             +p.month - 1,
+
             +p.day + delta
+
         )
+
     );
 
     return dia.toISOString().slice(0, 10);
+
 }
+
+/* FORMATAR DATA */
 
 function dataBR(data) {
+
     return data.split("-").reverse().join("/");
+
 }
 
-/* AGENDA */
+/* MENSAGEM DA AGENDA */
 
 function mensagemAgenda(mensagem) {
 
     const p = document.createElement("p");
 
     p.className = "agenda-vazia";
+
     p.textContent = mensagem;
 
     $("agendaLista").replaceChildren(p);
+
 }
+
+/* CARREGAR COMPROMISSOS DA SEMANA */
 
 async function carregarAgenda() {
 
@@ -806,29 +937,45 @@ async function carregarAgenda() {
     const requisicao = ++agendaRequisicao;
 
     const hoje = diaLocal();
+
     const amanha = diaLocal(1);
+
     const fim = diaLocal(6);
 
     $("agendaPeriodo").textContent =
+
         dataBR(hoje) + " a " + dataBR(fim);
 
     try {
 
         const { data, error } = await client
+
             .from("compromissos")
+
             .select("titulo,categoria,data_compromisso,horario,prioridade")
+
             .eq("situacao", "pendente")
+
             .gte("data_compromisso", hoje)
+
             .lte("data_compromisso", fim)
+
             .order("data_compromisso")
+
             .order("horario", {
+
                 ascending: true,
+
                 nullsFirst: false
+
             });
 
         if (
+
             requisicao !== agendaRequisicao ||
+
             $("dashboard").hidden
+
         ) return;
 
         if (error) throw error;
@@ -836,17 +983,22 @@ async function carregarAgenda() {
         if (!data.length) {
 
             mensagemAgenda(
+
                 "Nenhum compromisso pendente nos próximos sete dias."
+
             );
 
             return;
+
         }
 
-        const lista = document.createDocumentFragment();
+        const lista =
+            document.createDocumentFragment();
 
         for (const item of data) {
 
-            const card = document.createElement("article");
+            const card =
+                document.createElement("article");
 
             card.className = "agenda-item";
 
@@ -855,44 +1007,67 @@ async function carregarAgenda() {
             if (item.data_compromisso === hoje) {
 
                 card.classList.add("hoje");
+
                 prefixo = "Hoje · ";
 
-            } else if (item.data_compromisso === amanha) {
+            } else if (
+
+                item.data_compromisso === amanha
+
+            ) {
 
                 card.classList.add("amanha");
+
                 prefixo = "Amanhã · ";
 
             }
 
-            const dataItem = document.createElement("div");
+            const dataItem =
+                document.createElement("div");
 
             dataItem.className = "agenda-data";
 
             dataItem.textContent =
+
                 prefixo +
+
                 dataBR(item.data_compromisso) +
+
                 (
+
                     item.horario
+
                     ? " às " + item.horario.slice(0, 5)
+
                     : ""
+
                 );
 
-            const titulo = document.createElement("strong");
+            const titulo =
+                document.createElement("strong");
 
-            titulo.textContent = item.titulo;
+            titulo.textContent =
+                item.titulo;
 
-            const info = document.createElement("small");
+            const info =
+                document.createElement("small");
 
             info.textContent = [
+
                 item.categoria,
+
                 item.prioridade === "alta"
+
                     ? "Prioridade alta"
+
                     : ""
+
             ].filter(Boolean).join(" · ");
 
             card.append(dataItem, titulo, info);
 
             lista.append(card);
+
         }
 
         $("agendaLista").replaceChildren(lista);
@@ -900,86 +1075,124 @@ async function carregarAgenda() {
     } catch (error) {
 
         if (
+
             requisicao === agendaRequisicao &&
+
             !$("dashboard").hidden
+
         ) {
 
             mensagemAgenda(
+
                 "Não foi possível carregar os compromissos."
+
             );
 
         }
 
     }
+
 }
 
-/* LOGIN */
+/* MOSTRAR LOGIN */
 
 function mostrarLogin(mensagem = "") {
 
     $("loading").hidden = true;
+
     $("dashboard").hidden = true;
+
     $("loginScreen").hidden = false;
 
     agendaRequisicao++;
 
-    mensagemAgenda("Carregando compromissos...");
+    mensagemAgenda(
+        "Carregando compromissos..."
+    );
 
-    $("loginMessage").textContent = mensagem;
+    $("loginMessage").textContent =
+        mensagem;
+
     $("password").value = "";
+
     $("password").type = "password";
 
     $("showPassword").innerHTML =
+
         '<i data-lucide="eye"></i>';
 
     atualizarIcones();
+
 }
+
+/* MOSTRAR PAINEL PRINCIPAL */
 
 function mostrarPainel() {
 
     $("loading").hidden = true;
+
     $("loginScreen").hidden = true;
+
     $("dashboard").hidden = false;
 
     $("password").value = "";
+
     $("loginMessage").textContent = "";
 
     atualizarIcones();
 
     carregarAgenda();
+
 }
+
+/* VALIDAR ADMINISTRADORA */
 
 async function validarAcesso(user) {
 
     if (!user) {
+
         mostrarLogin();
+
         return;
+
     }
 
     if (user.id !== ADMIN_UID) {
 
-        mostrarLogin("Acesso não autorizado.");
+        mostrarLogin(
+            "Acesso não autorizado."
+        );
 
         await client.auth.signOut();
 
-        mostrarLogin("Acesso não autorizado.");
+        mostrarLogin(
+            "Acesso não autorizado."
+        );
 
         return;
+
     }
 
     mostrarPainel();
+
 }
+
+/* INICIAR SISTEMA */
 
 async function iniciar() {
 
     try {
 
         client = window.supabase.createClient(
+
             SUPABASE_URL,
+
             SUPABASE_KEY
+
         );
 
         const { data, error } =
+
             await client.auth.getUser();
 
         if (error || !data.user) {
@@ -993,6 +1206,7 @@ async function iniciar() {
         }
 
         client.auth.onAuthStateChange(
+
             (event, session) => {
 
                 if (!session) {
@@ -1000,49 +1214,71 @@ async function iniciar() {
                     mostrarLogin();
 
                 } else if (
+
                     session.user.id !== ADMIN_UID
+
                 ) {
 
                     mostrarLogin(
+
                         "Acesso não autorizado."
+
                     );
 
                     setTimeout(
+
                         () => client.auth.signOut(),
+
                         0
+
                     );
 
                 }
 
             }
+
         );
 
     } catch (error) {
 
-        mostrarLogin("Falha na conexão.");
+        mostrarLogin(
+            "Falha na conexão."
+        );
 
     }
+
 }
 
+/* REALIZAR LOGIN */
+
 $("loginForm").addEventListener(
+
     "submit",
+
     async event => {
 
         event.preventDefault();
 
         if (!client) {
-            mostrarLogin("Conexão indisponível.");
+
+            mostrarLogin(
+                "Conexão indisponível."
+            );
+
             return;
+
         }
 
         $("loginButton").disabled = true;
 
         $("loginButton").textContent =
+
             "Entrando...";
 
         try {
 
             const { data, error } =
+
                 await client.auth.signInWithPassword({
 
                     email: $("email").value.trim(),
@@ -1058,7 +1294,9 @@ $("loginForm").addEventListener(
         } catch (error) {
 
             mostrarLogin(
+
                 "E-mail ou senha incorretos, ou falha de conexão."
+
             );
 
         } finally {
@@ -1066,27 +1304,41 @@ $("loginForm").addEventListener(
             $("loginButton").disabled = false;
 
             $("loginButton").textContent =
+
                 "Entrar no sistema";
 
         }
 
     }
+
 );
+
+/* MOSTRAR OU OCULTAR SENHA */
 
 $("showPassword").onclick = () => {
 
-    const campo = $("password");
+    const campo =
+        $("password");
 
-    const mostrar = campo.type === "password";
+    const mostrar =
+        campo.type === "password";
 
-    campo.type = mostrar ? "text" : "password";
+    campo.type =
+        mostrar ? "text" : "password";
 
-    $("showPassword").innerHTML = mostrar
+    $("showPassword").innerHTML =
+
+        mostrar
+
         ? '<i data-lucide="eye-off"></i>'
+
         : '<i data-lucide="eye"></i>';
 
     atualizarIcones();
+
 };
+
+/* SAIR DO SISTEMA */
 
 $("logoutButton").onclick = async () => {
 
@@ -1095,6 +1347,7 @@ $("logoutButton").onclick = async () => {
     try {
 
         const { error } =
+
             await client.auth.signOut();
 
         if (error) throw error;
@@ -1103,39 +1356,63 @@ $("logoutButton").onclick = async () => {
 
     } catch (error) {
 
-        alert("Não foi possível sair.");
+        alert(
+            "Não foi possível sair."
+        );
 
     } finally {
 
         $("logoutButton").disabled = false;
 
     }
+
 };
 
-/* ATUALIZAÇÃO AUTOMÁTICA */
+/* ATUALIZAÇÃO AUTOMÁTICA DA AGENDA */
 
 window.addEventListener(
+
     "focus",
+
     carregarAgenda
+
 );
 
 window.addEventListener(
+
     "pageshow",
+
     carregarAgenda
+
 );
 
 document.addEventListener(
+
     "visibilitychange",
+
     () => {
-        if (!document.hidden) carregarAgenda();
+
+        if (!document.hidden) {
+
+            carregarAgenda();
+
+        }
+
     }
+
 );
 
 setInterval(() => {
 
-    if (!document.hidden) carregarAgenda();
+    if (!document.hidden) {
+
+        carregarAgenda();
+
+    }
 
 }, 60000);
+
+/* INICIALIZAÇÃO */
 
 atualizarIcones();
 
@@ -1145,6 +1422,3 @@ iniciar();
 
 </body>
 </html>
-
-
-
