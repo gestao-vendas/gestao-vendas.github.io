@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a21caf">
 
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Excluir Clientes | Minhas Vendas</title>
 
-<title>Clientes | Minhas Vendas</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
@@ -162,23 +162,23 @@ button:disabled {
     background: #2563eb;
 }
 
-.visualizar {
-    background: #a16207;
-}
-
 .excluir {
     background: #dc2626;
+}
+
+.excluir:hover {
+    background: #b91c1c;
 }
 
 .secondary {
     background: #64748b;
 }
 
-.acoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
+#botaoExcluir {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    font-size: 15px;
 }
 
 /* RESULTADOS */
@@ -216,11 +216,11 @@ button:disabled {
     margin-top: 4px;
 }
 
-/* DADOS DO CLIENTE */
+/* INFORMAÇÕES DO CLIENTE */
 
 .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
 }
 
@@ -242,20 +242,6 @@ button:disabled {
     line-height: 1.5;
 }
 
-/* AVISO DE EXCLUSÃO */
-
-.aviso {
-    background: #fef2f2;
-    color: #991b1b;
-    border: 1px solid #fecaca;
-    border-radius: 8px;
-    padding: 15px;
-    margin-top: 20px;
-    line-height: 1.6;
-}
-
-/* AUTORIZAÇÃO WHATSAPP */
-
 .autorizado {
     color: #166534;
     font-weight: bold;
@@ -271,7 +257,7 @@ button:disabled {
     line-height: 1.6;
 }
 
-/* RESPONSIVIDADE PARA IPHONE */
+/* RESPONSIVIDADE PARA CELULAR */
 
 @media(max-width:600px) {
 
@@ -327,10 +313,6 @@ button:disabled {
         font-size: 12px;
     }
 
-    .acoes button {
-        width: 100%;
-    }
-
 }
 
 </style>
@@ -345,15 +327,15 @@ button:disabled {
 
         <div class="marca">
 
-            <div class="icone" id="icone">
-                <i data-lucide="search"></i>
+            <div class="icone">
+
+                <i data-lucide="trash-2"></i>
+
             </div>
 
             <div>
 
-                <h1 id="tituloPagina">
-                    Clientes
-                </h1>
+                <h1>Excluir Clientes</h1>
 
                 <small>
                     Sistema de Gestão Minhas Vendas
@@ -364,13 +346,17 @@ button:disabled {
         </div>
 
         <a href="clientes.html" class="voltar">
+
             ← Voltar
+
         </a>
 
     </div>
 
     <div class="admin">
+
         Suzana Conceição Enrique Bordim
+
     </div>
 
 </header>
@@ -387,13 +373,9 @@ button:disabled {
 
 <section id="searchPanel">
 
-    <h2 id="tituloPesquisa">
-        Pesquisar cliente
-    </h2>
+    <h2>Localizar cliente para exclusão</h2>
 
-    <label for="filter">
-        Buscar por
-    </label>
+    <label for="filter">Buscar por</label>
 
     <select id="filter">
 
@@ -415,9 +397,7 @@ button:disabled {
 
     </select>
 
-    <label for="query">
-        Pesquisa
-    </label>
+    <label for="query">Pesquisa</label>
 
     <input id="query"
            type="search"
@@ -461,13 +441,11 @@ button:disabled {
 
 </section>
 
-<!-- INFORMAÇÕES DO CLIENTE -->
+<!-- CLIENTE SELECIONADO -->
 
 <section id="detalhes" hidden>
 
-    <h2 id="tituloDetalhes">
-        Informações do cliente
-    </h2>
+    <h2>Cliente selecionado</h2>
 
     <div class="grid">
 
@@ -601,56 +579,15 @@ button:disabled {
 
     </div>
 
-    <!-- CONFIRMAÇÃO DE EXCLUSÃO -->
+    <!-- BOTÃO ÚNICO -->
 
-    <div id="painelExclusao" hidden>
+    <button type="button"
+            class="excluir"
+            id="botaoExcluir">
 
-        <div class="aviso">
+        Excluir
 
-            <strong>Atenção!</strong>
-
-            A exclusão é permanente.
-
-            Confira os dados antes de continuar.
-
-            Vendas vinculadas podem impedir a exclusão.
-
-        </div>
-
-        <label for="confirmacao">
-
-            Digite EXCLUIR para confirmar
-
-        </label>
-
-        <input type="text"
-               id="confirmacao"
-               autocomplete="off"
-               placeholder="EXCLUIR">
-
-    </div>
-
-    <div class="acoes">
-
-        <button type="button"
-                class="excluir"
-                id="botaoExcluir"
-                hidden
-                disabled>
-
-            Excluir definitivamente
-
-        </button>
-
-        <button type="button"
-                class="secondary"
-                id="fechar">
-
-            Voltar à pesquisa
-
-        </button>
-
-    </div>
+    </button>
 
 </section>
 
@@ -685,17 +622,6 @@ const db = window.supabase.createClient(
 
 const $ = id =>
     document.getElementById(id);
-
-/* IDENTIFICAR O ARQUIVO */
-
-const arquivo =
-    location.pathname.split("/").pop().toLowerCase();
-
-const EXCLUIR =
-    arquivo === "excluir-clientes.html";
-
-const LOCALIZAR =
-    arquivo === "localizar-clientes.html";
 
 let selected = null;
 
@@ -735,7 +661,7 @@ function cpfMask(v) {
 
 }
 
-/* TELEFONES */
+/* TELEFONE */
 
 function phone(v) {
 
@@ -775,8 +701,6 @@ function today() {
 
 }
 
-/* FORMATAR DATA */
-
 function dataBR(v) {
 
     return v
@@ -786,8 +710,6 @@ function dataBR(v) {
         : "Não informado";
 
 }
-
-/* FORMATAR DATA E HORA */
 
 function dataHoraBR(v) {
 
@@ -857,11 +779,12 @@ function calcularIdade(v) {
 
 }
 
-/* PREENCHER INFORMAÇÕES */
+/* EXIBIR INFORMAÇÕES */
 
 function info(id, valor) {
 
     $(id).textContent =
+
         valor || "Não informado";
 
 }
@@ -902,7 +825,7 @@ function limparResultados() {
 
 }
 
-/* VOLTAR PARA PESQUISA */
+/* RETORNAR AUTOMATICAMENTE À PESQUISA */
 
 function voltarPesquisa() {
 
@@ -913,10 +836,6 @@ function voltarPesquisa() {
     $("detalhes").hidden = true;
 
     $("searchPanel").hidden = false;
-
-    $("confirmacao").value = "";
-
-    $("botaoExcluir").disabled = true;
 
     $("filter").value = "nome_completo";
 
@@ -934,17 +853,15 @@ function voltarPesquisa() {
 
 }
 
-/* PESQUISAR */
+/* PESQUISAR CLIENTES */
 
 async function search() {
 
     if(busy) return;
 
-    const f =
-        $("filter").value;
+    const f = $("filter").value;
 
-    let v =
-        $("query").value.trim();
+    let v = $("query").value.trim();
 
     if(
 
@@ -958,14 +875,14 @@ async function search() {
 
     }
 
-    /* NÃO PERMITIR LISTAGEM AUTOMÁTICA */
-
     if(!v) {
 
         limparResultados();
 
         msg(
+
             "Digite uma informação para pesquisar o cliente."
+
         );
 
         return;
@@ -980,8 +897,7 @@ async function search() {
 
     $("query").disabled = true;
 
-    $("search").textContent =
-        "Pesquisando...";
+    $("search").textContent = "Pesquisando...";
 
     limparResultados();
 
@@ -1022,6 +938,7 @@ async function search() {
         if(!data.length) {
 
             $("results").textContent =
+
                 "Nenhum cliente encontrado.";
 
             return;
@@ -1031,22 +948,27 @@ async function search() {
         for(const c of data) {
 
             const row =
+
                 document.createElement("div");
 
             row.className = "result";
 
             const dados =
+
                 document.createElement("span");
 
             const nome =
+
                 document.createElement("span");
 
             nome.className = "nomeCliente";
 
             nome.textContent =
+
                 c.nome_completo;
 
             const resumo =
+
                 document.createElement("span");
 
             resumo.className = "infoCliente";
@@ -1070,25 +992,14 @@ async function search() {
             dados.append(nome,resumo);
 
             const botao =
+
                 document.createElement("button");
 
             botao.type = "button";
 
-            botao.className =
+            botao.className = "excluir";
 
-                EXCLUIR
-
-                ? "excluir"
-
-                : "visualizar";
-
-            botao.textContent =
-
-                EXCLUIR
-
-                ? "Selecionar"
-
-                : "Visualizar";
+            botao.textContent = "Selecionar";
 
             botao.onclick = () => {
 
@@ -1108,21 +1019,22 @@ async function search() {
 
             Math.max(1,Math.ceil(count/size));
 
-        $("prev").disabled =
-            page === 0;
+        $("prev").disabled = page === 0;
 
         $("next").disabled =
+
             (page+1)*size >= count;
 
-        $("paginacao").hidden =
-            count <= size;
+        $("paginacao").hidden = count <= size;
 
     } catch(e) {
 
         console.error(e);
 
         msg(
+
             "Não foi possível pesquisar os clientes."
+
         );
 
     } finally {
@@ -1135,14 +1047,13 @@ async function search() {
 
         $("query").disabled = false;
 
-        $("search").textContent =
-            "Pesquisar";
+        $("search").textContent = "Pesquisar";
 
     }
 
 }
 
-/* VISUALIZAR CLIENTE */
+/* SELECIONAR CLIENTE */
 
 function visualizarCliente(c) {
 
@@ -1187,13 +1098,19 @@ function visualizarCliente(c) {
         );
 
     info(
+
         "dataAutorizacao",
+
         dataHoraBR(c.data_autorizacao_whatsapp)
+
     );
 
     info(
+
         "dataCancelamento",
+
         dataHoraBR(c.data_cancelamento_whatsapp)
+
     );
 
     info(
@@ -1212,10 +1129,7 @@ function visualizarCliente(c) {
 
     );
 
-    info(
-        "compra",
-        dataBR(c.data_primeira_compra)
-    );
+    info("compra",dataBR(c.data_primeira_compra));
 
     info("cidade",c.cidade);
 
@@ -1223,17 +1137,13 @@ function visualizarCliente(c) {
 
     info("cadastro",dataHoraBR(c.criado_em));
 
-    /* ESCONDER LISTA DE CLIENTES */
-
     limparResultados();
 
     $("searchPanel").hidden = true;
 
     $("detalhes").hidden = false;
 
-    $("confirmacao").value = "";
-
-    $("botaoExcluir").disabled = true;
+    $("botaoExcluir").disabled = false;
 
     msg("");
 
@@ -1247,47 +1157,21 @@ function visualizarCliente(c) {
 
 }
 
-/* HABILITAR EXCLUSÃO */
-
-$("confirmacao").oninput = () => {
-
-    $("botaoExcluir").disabled =
-
-        !EXCLUIR ||
-
-        !selected ||
-
-        busy ||
-
-        $("confirmacao").value.trim().toUpperCase()
-
-        !== "EXCLUIR";
-
-};
-
-/* EXCLUIR CLIENTE */
+/* EXCLUIR COM UM ÚNICO BOTÃO */
 
 $("botaoExcluir").onclick = async () => {
 
-    if(!EXCLUIR || !selected || busy) return;
-
-    if(
-
-        $("confirmacao").value.trim().toUpperCase()
-
-        !== "EXCLUIR"
-
-    ) return;
+    if(!selected || busy) return;
 
     const cliente = selected;
 
     const confirmar = confirm(
 
-        "Deseja excluir definitivamente o cliente:\n\n" +
+        "Deseja excluir o cliente " +
 
         cliente.nome_completo +
 
-        "?\n\nEsta ação não poderá ser desfeita."
+        "?"
 
     );
 
@@ -1297,11 +1181,8 @@ $("botaoExcluir").onclick = async () => {
 
     $("botaoExcluir").disabled = true;
 
-    $("fechar").disabled = true;
-
-    $("confirmacao").disabled = true;
-
     $("botaoExcluir").textContent =
+
         "Excluindo...";
 
     try {
@@ -1323,6 +1204,7 @@ $("botaoExcluir").onclick = async () => {
         if(error || !data) {
 
             throw error ||
+
                 new Error("Cliente não excluído.");
 
         }
@@ -1330,7 +1212,9 @@ $("botaoExcluir").onclick = async () => {
         voltarPesquisa();
 
         msg(
+
             "Cliente excluído com sucesso."
+
         );
 
     } catch(e) {
@@ -1348,7 +1232,9 @@ $("botaoExcluir").onclick = async () => {
         } else {
 
             msg(
+
                 "Não foi possível excluir o cliente."
+
             );
 
         }
@@ -1357,34 +1243,15 @@ $("botaoExcluir").onclick = async () => {
 
         busy = false;
 
-        $("fechar").disabled = false;
-
-        $("confirmacao").disabled = false;
-
         $("botaoExcluir").textContent =
-            "Excluir definitivamente";
+
+            "Excluir";
 
         $("botaoExcluir").disabled =
 
-            !selected ||
-
-            $("confirmacao").value.trim().toUpperCase()
-
-            !== "EXCLUIR";
+            !selected;
 
     }
-
-};
-
-/* FECHAR CLIENTE */
-
-$("fechar").onclick = () => {
-
-    if(busy) return;
-
-    voltarPesquisa();
-
-    msg("");
 
 };
 
@@ -1460,42 +1327,6 @@ $("next").onclick = () => {
 
 };
 
-/* CONFIGURAR O HTML */
-
-if(EXCLUIR) {
-
-    $("tituloPagina").textContent =
-        "Excluir Clientes";
-
-    $("tituloPesquisa").textContent =
-        "Localizar cliente para exclusão";
-
-    $("tituloDetalhes").textContent =
-        "Cliente selecionado";
-
-    $("icone").innerHTML =
-        '<i data-lucide="trash-2"></i>';
-
-    $("painelExclusao").hidden = false;
-
-    $("botaoExcluir").hidden = false;
-
-    document.title =
-        "Excluir Clientes | Minhas Vendas";
-
-} else {
-
-    $("tituloPagina").textContent =
-        "Localizar Clientes";
-
-    $("tituloPesquisa").textContent =
-        "Pesquisar clientes";
-
-    document.title =
-        "Localizar Clientes | Minhas Vendas";
-
-}
-
 if(window.lucide) {
 
     lucide.createIcons();
@@ -1507,15 +1338,6 @@ if(window.lucide) {
 async function init() {
 
     try {
-
-        if(!EXCLUIR && !LOCALIZAR) {
-
-            $("loading").textContent =
-                "Nome do arquivo HTML incorreto.";
-
-            return;
-
-        }
 
         if(!await auth()) return;
 
@@ -1535,8 +1357,6 @@ async function init() {
 
         $("app").hidden = false;
 
-        /* NÃO CARREGAR CLIENTES AUTOMATICAMENTE */
-
         voltarPesquisa();
 
     } catch(e) {
@@ -1554,4 +1374,5 @@ init();
 </script>
 
 </body>
+
 </html>
